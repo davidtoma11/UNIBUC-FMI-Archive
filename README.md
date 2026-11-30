@@ -41,53 +41,53 @@ Documents have been converted to **PDF** so they can be read directly on GitHub,
 
 ### 🧮 Theory & Mathematics
 
-| Folder | Course | Romanian name | Highlights |
-|:--|:--|:--|:--|
-| [`CC`](CC) | Computability and Complexity | Calculabilitate și Complexitate | Lecture notes, 2023 exam paper |
-| [`LFA`](LFA) | Formal Languages and Automata | Limbaje Formale și Automate | Seminars, CYK parsing algorithm in Python |
-| [`PS`](PS) | Probability and Statistics | Probabilități și Statistică | Lecture notes, past exams with solutions |
+| Folder | Course | Highlights |
+|:--|:--|:--|
+| [`CC`](CC) | Computability and Complexity | Lecture notes, 2023 exam paper |
+| [`LFA`](LFA) | Formal Languages and Automata | Seminars, CYK parsing algorithm in Python |
+| [`PS`](PS) | Probability and Statistics | Lecture notes, past exams with solutions |
 
 ### 🧠 Algorithms & Data Structures
 
-| Folder | Course | Romanian name | Highlights |
-|:--|:--|:--|:--|
-| [`AF`](AF) | Fundamental Algorithms | Algoritmi Fundamentali | Dynamic programming solutions |
-| [`SD`](SD) | Data Structures | Structuri de Date | Sorting algorithms and advanced data structures in Python |
-| [`SDA`](SDA) | Advanced Data Structures | Structuri de Date Avansate | Paper on *Fibonacci Heaps Revisited* + C++ implementation |
+| Folder | Course | Highlights |
+|:--|:--|:--|
+| [`AF`](AF) | Fundamental Algorithms | Dynamic programming solutions |
+| [`SD`](SD) | Data Structures | Sorting algorithms and advanced data structures in Python |
+| [`SDA`](SDA) | Advanced Data Structures | Paper on *Fibonacci Heaps Revisited* + C++ implementation |
 
 ### 💻 Programming
 
-| Folder | Course | Romanian name | Highlights |
-|:--|:--|:--|:--|
-| [`POO`](POO) | Object-Oriented Programming | Programare Orientată pe Obiecte | C++ projects, including a Bank Management System |
-| [`PAO`](PAO) | Advanced Object-Oriented Programming | Programare Avansată pe Obiecte | Java labs, the *BOOKSTER* project |
-| [`PF`](PF) | Functional Programming | Programare Funcțională | Lecture and lab materials |
-| [`Linux`](Linux) | Linux Programming | Programare în Linux | 15-puzzle game and a shared-memory chat app in C |
+| Folder | Course | Highlights |
+|:--|:--|:--|
+| [`POO`](POO) | Object-Oriented Programming | C++ projects, including a Bank Management System |
+| [`PAO`](PAO) | Advanced Object-Oriented Programming | Java labs, the *BOOKSTER* project |
+| [`PF`](PF) | Functional Programming | Lecture and lab materials |
+| [`Linux`](Linux) | Linux Programming | 15-puzzle game and a shared-memory chat app in C |
 
 ### ⚙️ Systems, Networks & Security
 
-| Folder | Course | Romanian name | Highlights |
-|:--|:--|:--|:--|
-| [`ASC`](ASC) | Computer Architecture | Arhitectura Sistemelor de Calcul | Lectures, seminars, 2020–2023 finals, MIPS processor notes |
-| [`SO`](SO) | Operating Systems | Sisteme de Operare | Assignments |
-| [`Retele`](Retele) | Computer Networks | Rețele de Calculatoare | Python traceroute project, seminar assignments |
-| [`SSI`](SSI) | Information Systems Security | Securitatea Sistemelor Informatice | Assignments 1–7 |
+| Folder | Course | Highlights |
+|:--|:--|:--|
+| [`ASC`](ASC) | Computer Architecture | Lectures, seminars, 2020–2023 finals, MIPS processor notes |
+| [`SO`](SO) | Operating Systems | Assignments |
+| [`Retele`](Retele) | Computer Networks | Python traceroute project, seminar assignments |
+| [`SSI`](SSI) | Information Systems Security | Assignments 1–7 |
 
 ### 🗄️ Databases, Software Engineering & Web
 
-| Folder | Course | Romanian name | Highlights |
-|:--|:--|:--|:--|
-| [`SGBD`](SGBD) | Database Management Systems | Sisteme de Gestiune a Bazelor de Date | Assignments and final project |
-| [`MDS`](MDS) | Software Development Methods | Metode de Dezvoltare Software | PHP online store with tests |
-| [`TW`](TW) | Web Technologies | Tehnici Web | Website project, assignments, exam solutions |
+| Folder | Course | Highlights |
+|:--|:--|:--|
+| [`SGBD`](SGBD) | Database Management Systems | Assignments and final project |
+| [`MDS`](MDS) | Software Development Methods | PHP online store with tests |
+| [`TW`](TW) | Web Technologies | Website project, assignments, exam solutions |
 
 ### 🤖 AI, Robotics & Graphics
 
-| Folder | Course | Romanian name | Highlights |
-|:--|:--|:--|:--|
-| [`CAVA`](CAVA) | Computer Vision: Concepts and Applications | Concepte și Aplicații în Vederea Artificială | Exam solution in Python |
-| [`SPER`](SPER) | Robotics / Multi-Agent Systems | — | Potential-field agents and multi-agent path planning in Python |
-| [`GRAFICA`](GRAFICA) | Computer Graphics | Grafică pe Calculator | C++ labs |
+| Folder | Course | Highlights |
+|:--|:--|:--|
+| [`CAVA`](CAVA) | Computer Vision: Concepts and Applications | Exam solution in Python |
+| [`SPER`](SPER) | Robotics / Multi-Agent Systems | Potential-field agents and multi-agent path planning in Python |
+| [`GRAFICA`](GRAFICA) | Computer Graphics | C++ labs |
 
 ### 🏁 Final Exam
 
