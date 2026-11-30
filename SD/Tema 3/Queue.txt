@@ -1,0 +1,62 @@
+#include <fstream>
+#include <bits/stdc++.h>
+using namespace std;
+
+
+int main()
+{
+    ifstream f("queue.in");
+    ofstream g("queue.out");
+
+    stack<int> s1, s2;
+
+    char cmd[100];
+    int n, nr;
+
+    f >> n;
+
+    for(int i = 1; i <= n; i++)
+    {
+        f >> cmd;
+        g << i << ": ";
+
+        if(cmd[1] == 'u')
+        {
+            nr = 0;
+            for(int j = 10; cmd[j] != ')'; j++)
+                nr = nr * 10 + (cmd[j] - '0');
+
+            g << "read(" << nr << ") ";
+            g << "push(1," << nr << ") ";
+            s1.push(nr);
+        }
+        else
+        {
+            if(s2.empty() == 1)
+            {
+                while(s1.empty() == 0)
+                {
+                    s2.push(s1.top());
+                    s1.pop();
+
+                    if(s1.empty() == 0)
+                        g << "pop(1) push(2," << s2.top() << ") ";
+                }
+
+                g << "pop(1) write(" << s2.top() << ") ";
+                s2.pop();
+            }
+            else
+            {
+                g << "pop(2) write(" << s2.top() << ") ";
+                s2.pop();
+            }
+        }
+
+        g << '\n';
+    }
+
+    f.close();
+    g.close();
+    return 0;
+}

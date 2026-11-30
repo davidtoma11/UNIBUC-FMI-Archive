@@ -1,0 +1,1731 @@
+# POO / PAO – Programare Orientata pe Obiecte
+
+## Set 1: Intrebarile 1–25
+
+---
+
+## Intrebarea 1
+
+Ce reprezinta o clasa in programarea orientata pe obiecte?
+
+A) O variabila care poate retine doar numere intregi
+B) Un sablon pe baza caruia pot fi create obiecte
+C) O functie care se executa automat la finalul programului
+D) O structura folosita exclusiv pentru stocarea fisierelor
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. O clasa este un sablon care descrie proprietatile si comportamentele unor obiecte. Ea contine atribute si metode.
+
+De exemplu, o clasa `Student` poate avea atribute precum `nume`, `grupa`, `medie` si metode precum `afiseazaDate()`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece o clasa nu este o simpla variabila.
+* **C** este gresita deoarece descrie mai degraba un destructor sau o metoda speciala, nu o clasa.
+* **D** este gresita deoarece o clasa nu este folosita exclusiv pentru fisiere.
+
+**Concept verificat:** Clase si obiecte
+**Nivel:** Usor
+
+---
+
+## Intrebarea 2
+
+Ce este un obiect?
+
+A) O instanta concreta a unei clase
+B) O metoda statica obligatorie
+C) Un fisier executabil
+D) O variabila globala accesibila din orice clasa
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Un obiect este o instanta a unei clase. Daca o clasa este sablonul, obiectul este exemplarul concret creat pe baza acelui sablon.
+
+De exemplu:
+
+```java
+Student s = new Student();
+```
+
+`Student` este clasa, iar `s` este obiectul.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece un obiect nu este o metoda.
+* **C** este gresita deoarece un obiect exista in memoria programului, nu este un fisier executabil.
+* **D** este gresita deoarece un obiect nu este acelasi lucru cu o variabila globala.
+
+**Concept verificat:** Clase si obiecte
+**Nivel:** Usor
+
+---
+
+## Intrebarea 3
+
+Care este rolul principal al constructorului?
+
+A) Sterge obiectul din memorie
+B) Initializeaza obiectul la creare
+C) Copiaza automat toate fisierele din proiect
+D) Opreste executia programului
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Constructorul este o metoda speciala apelata automat la crearea unui obiect. Rolul lui este sa initializeze starea obiectului.
+
+Exemplu:
+
+```java
+class Student {
+    String nume;
+
+    Student(String n) {
+        nume = n;
+    }
+}
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece stergerea obiectului este asociata cu destructorul sau garbage collector-ul.
+* **C** este gresita deoarece constructorul nu copiaza fisiere.
+* **D** este gresita deoarece constructorul nu opreste programul.
+
+**Concept verificat:** Constructori
+**Nivel:** Usor
+
+---
+
+## Intrebarea 4
+
+Care afirmatie despre constructor este corecta?
+
+A) Are mereu tip de returnare `void`
+B) Are acelasi nume ca metoda `main`
+C) Are acelasi nume ca si clasa
+D) Poate fi apelat doar dupa distrugerea obiectului
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. In limbaje precum C++ si Java, constructorul are acelasi nume ca si clasa.
+
+De exemplu, pentru clasa `Masina`, constructorul se numeste tot `Masina`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece un constructor nu are tip de returnare, nici macar `void`.
+* **B** este gresita deoarece `main` este punctul de intrare al programului, nu numele constructorului.
+* **D** este gresita deoarece constructorul se apeleaza la crearea obiectului.
+
+**Concept verificat:** Constructori
+**Nivel:** Usor
+
+---
+
+## Intrebarea 5
+
+Ce reprezinta incapsularea?
+
+A) Ascunderea datelor interne si oferirea accesului controlat prin metode
+B) Mostenirea tuturor claselor dintr-o singura clasa
+C) Executarea metodelor in ordine alfabetica
+D) Stergerea automata a atributelor private
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Incapsularea inseamna protejarea datelor interne ale unui obiect si accesarea lor prin metode publice, cum ar fi getteri si setteri.
+
+Exemplu:
+
+```java
+private int varsta;
+
+public int getVarsta() {
+    return varsta;
+}
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** descrie gresit mostenirea, nu incapsularea.
+* **C** nu are legatura cu POO.
+* **D** este gresita deoarece atributul privat nu este sters automat.
+
+**Concept verificat:** Incapsulare
+**Nivel:** Usor
+
+---
+
+## Intrebarea 6
+
+Ce efect are modificatorul de acces `private`?
+
+A) Permite accesul din orice clasa
+B) Permite accesul doar din interiorul clasei in care este declarat
+C) Permite accesul doar din clase aflate in alt pachet
+D) Face metoda obligatoriu statica
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Un membru `private` poate fi accesat direct doar din interiorul clasei in care este definit.
+
+Astfel se protejeaza datele interne ale obiectului.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** descrie `public`, nu `private`.
+* **C** este gresita deoarece `private` nu permite acces direct din alte clase.
+* **D** este gresita deoarece `private` controleaza accesul, nu caracterul static.
+
+**Concept verificat:** Modificatori de acces
+**Nivel:** Usor
+
+---
+
+## Intrebarea 7
+
+Ce efect are modificatorul de acces `public`?
+
+A) Membrul poate fi accesat din orice alta clasa, daca exista referinta potrivita
+B) Membrul poate fi accesat doar din clasa curenta
+C) Membrul poate fi folosit doar in constructor
+D) Membrul devine automat abstract
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Un membru `public` este accesibil din exteriorul clasei, daca se respecta regulile limbajului si exista o referinta valida.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** descrie `private`.
+* **C** este gresita deoarece `public` nu limiteaza folosirea la constructor.
+* **D** este gresita deoarece `public` nu transforma automat metoda sau clasa in abstracta.
+
+**Concept verificat:** Modificatori de acces
+**Nivel:** Usor
+
+---
+
+## Intrebarea 8
+
+Ce reprezinta mostenirea?
+
+A) Posibilitatea unei clase de a prelua atribute si metode de la alta clasa
+B) Posibilitatea unei metode de a fi apelata o singura data
+C) Transformarea automata a tuturor atributelor in constante
+D) Stergerea obiectelor nefolosite
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Mostenirea permite definirea unei clase noi pornind de la o clasa existenta. Clasa derivata poate reutiliza si extinde comportamentul clasei de baza.
+
+Exemplu:
+
+```java
+class Animal { }
+
+class Caine extends Animal { }
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** nu are legatura cu mostenirea.
+* **C** este gresita deoarece mostenirea nu transforma atributele in constante.
+* **D** descrie mai degraba mecanisme de gestionare a memoriei.
+
+**Concept verificat:** Mostenire
+**Nivel:** Usor
+
+---
+
+## Intrebarea 9
+
+In relatia de mostenire, clasa care este extinsa se numeste:
+
+A) clasa derivata
+B) clasa copil
+C) clasa de baza / superclasa
+D) obiect temporar
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Clasa extinsa se numeste clasa de baza, clasa parinte sau superclasa. Clasa care mosteneste se numeste clasa derivata, clasa copil sau subclasa.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este clasa care mosteneste, nu cea mostenita.
+* **B** este sinonim pentru clasa derivata.
+* **D** nu are legatura cu mostenirea.
+
+**Concept verificat:** Mostenire, terminologie
+**Nivel:** Usor
+
+---
+
+## Intrebarea 10
+
+Ce reprezinta suprascrierea unei metode?
+
+A) Definirea in subclasa a unei metode cu aceeasi semnatura ca in superclasa
+B) Definirea mai multor metode cu acelasi nume, dar parametri diferiti
+C) Stergerea metodei din memorie
+D) Apelarea metodei de doua ori consecutiv
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Suprascrierea, numita si overriding, apare cand o subclasa redefinește o metoda mostenita de la superclasa, folosind aceeasi semnatura.
+
+Exemplu:
+
+```java
+class Animal {
+    void sunet() { }
+}
+
+class Caine extends Animal {
+    @Override
+    void sunet() { }
+}
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** descrie supraincarcarea, adica overloading.
+* **C** este gresita deoarece metoda nu este stearsa din memorie.
+* **D** nu are legatura cu overriding.
+
+**Concept verificat:** Mostenire, overriding
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 11
+
+Ce reprezinta supraincarcarea unei metode?
+
+A) Definirea mai multor metode cu acelasi nume, dar liste diferite de parametri
+B) Redefinirea unei metode din clasa de baza cu aceeasi semnatura
+C) Stergerea unei metode private
+D) Transformarea unei metode in atribut
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Supraincarcarea, numita si overloading, inseamna definirea mai multor metode cu acelasi nume, dar cu parametri diferiti ca numar, tip sau ordine.
+
+Exemplu:
+
+```java
+void afiseaza(int x) { }
+void afiseaza(String s) { }
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** descrie overriding, nu overloading.
+* **C** nu are legatura cu supraincarcarea.
+* **D** este imposibila conceptual: o metoda nu devine atribut prin overloading.
+
+**Concept verificat:** Overloading
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 12
+
+Care este diferenta principala dintre overloading si overriding?
+
+A) Overloading inseamna metode cu acelasi nume si parametri diferiti; overriding inseamna redefinirea unei metode mostenite
+B) Overloading se face doar la clase abstracte; overriding doar la clase finale
+C) Overloading sterge metodele vechi; overriding sterge clasa de baza
+D) Nu exista nicio diferenta
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Overloading apare in aceeasi clasa sau in clase inrudite, cand metodele au acelasi nume, dar parametri diferiti. Overriding apare in mostenire, cand o subclasa redefineste metoda superclasei.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece overloading si overriding nu sunt limitate astfel.
+* **C** este gresita deoarece niciuna dintre tehnici nu sterge automat metode sau clase.
+* **D** este gresita deoarece sunt concepte diferite.
+
+**Concept verificat:** Overloading vs overriding
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 13
+
+Ce este polimorfismul?
+
+A) Capacitatea aceluiasi apel de metoda de a avea comportamente diferite in functie de obiectul real
+B) Capacitatea unei variabile de a fi doar de tip intreg
+C) Transformarea automata a unei clase in interfata
+D) Stergerea tuturor constructorilor
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Polimorfismul permite tratarea obiectelor diferite printr-un tip comun, dar comportamentul efectiv depinde de tipul real al obiectului.
+
+Exemplu:
+
+```java
+Animal a = new Caine();
+a.sunet();
+```
+
+Daca `sunet()` este suprascrisa, se apeleaza versiunea din `Caine`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** nu are legatura cu polimorfismul.
+* **C** este gresita deoarece clasele nu devin automat interfete.
+* **D** este gresita deoarece polimorfismul nu sterge constructori.
+
+**Concept verificat:** Polimorfism
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 14
+
+Ce reprezinta late binding in contextul polimorfismului?
+
+A) Decizia privind metoda apelata se ia la compilare
+B) Decizia privind metoda apelata se ia la runtime, in functie de tipul real al obiectului
+C) Programul asteapta terminarea tuturor constructorilor inainte de compilare
+D) Obiectele sunt create doar dupa terminarea programului
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Late binding, sau legarea tarzie, inseamna ca metoda apelata este determinata la momentul executiei, in functie de obiectul real, nu doar de tipul referintei.
+
+Este mecanismul care permite polimorfismul dinamic.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** descrie early binding.
+* **C** este o formulare fara sens in contextul polimorfismului.
+* **D** este gresita deoarece obiectele sunt create in timpul executiei, nu dupa terminarea programului.
+
+**Concept verificat:** Late binding
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 15
+
+Ce este o clasa abstracta?
+
+A) O clasa care nu poate fi instantiata direct
+B) O clasa care nu poate avea metode
+C) O clasa care poate contine doar atribute publice
+D) O clasa folosita exclusiv pentru fisiere
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. O clasa abstracta este o clasa care nu poate fi instantiata direct. Ea poate contine metode abstracte si metode concrete.
+
+Exemplu:
+
+```java
+abstract class Forma {
+    abstract double arie();
+}
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece o clasa abstracta poate avea metode.
+* **C** este gresita deoarece poate avea atribute cu diferiti modificatori de acces.
+* **D** nu are legatura cu clasele abstracte.
+
+**Concept verificat:** Clase abstracte
+**Nivel:** Usor
+
+---
+
+## Intrebarea 16
+
+Ce este o metoda abstracta?
+
+A) O metoda declarata fara implementare, care trebuie implementata in subclase concrete
+B) O metoda care are obligatoriu corp gol `{}`
+C) O metoda care nu poate fi mostenita
+D) O metoda care se executa automat la fiecare secunda
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. O metoda abstracta este declarata fara corp si trebuie implementata de clasele derivate concrete.
+
+Exemplu:
+
+```java
+abstract void deseneaza();
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece o metoda abstracta nu are corp.
+* **C** este gresita deoarece metodele abstracte sunt tocmai destinate implementarii in subclase.
+* **D** nu are legatura cu metodele abstracte.
+
+**Concept verificat:** Metode abstracte
+**Nivel:** Usor
+
+---
+
+## Intrebarea 17
+
+Ce se intampla daca o clasa contine o metoda abstracta?
+
+A) Clasa trebuie declarata abstracta
+B) Clasa devine automat finala
+C) Clasa nu mai poate avea constructor
+D) Clasa nu poate avea atribute
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Daca o clasa contine cel putin o metoda abstracta, clasa trebuie declarata abstracta, deoarece nu este complet implementata.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece `final` si `abstract` sunt concepte opuse in contextul mostenirii.
+* **C** este gresita deoarece o clasa abstracta poate avea constructor.
+* **D** este gresita deoarece o clasa abstracta poate avea atribute.
+
+**Concept verificat:** Clase abstracte
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 18
+
+In Java, ce cuvant-cheie se foloseste pentru mostenirea unei clase?
+
+A) `implements`
+B) `extends`
+C) `inherits`
+D) `instanceof`
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. In Java, o clasa mosteneste alta clasa folosind `extends`.
+
+Exemplu:
+
+```java
+class Caine extends Animal { }
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** se foloseste pentru implementarea unei interfete.
+* **C** nu este cuvant-cheie Java.
+* **D** este operator folosit pentru verificarea tipului unui obiect.
+
+**Concept verificat:** Java, mostenire
+**Nivel:** Usor
+
+---
+
+## Intrebarea 19
+
+In Java, ce cuvant-cheie se foloseste pentru implementarea unei interfete?
+
+A) `extends`
+B) `implements`
+C) `abstract`
+D) `super`
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. O clasa implementeaza o interfata folosind `implements`.
+
+Exemplu:
+
+```java
+class Caine implements AnimalDeCompanie { }
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** se foloseste pentru mostenirea unei clase sau pentru extinderea unei interfete de catre alta interfata.
+* **C** declara o clasa sau metoda abstracta.
+* **D** este folosit pentru referirea la membrii superclasei.
+
+**Concept verificat:** Java, interfete
+**Nivel:** Usor
+
+---
+
+## Intrebarea 20
+
+Ce rol are cuvantul-cheie `super` in Java?
+
+A) Face clasa imposibil de mostenit
+B) Permite referirea la constructorul sau membrii clasei parinte
+C) Creeaza automat o interfata
+D) Sterge obiectul curent din memorie
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. `super` este folosit pentru a apela constructorul clasei parinte sau pentru a accesa metode/atribute din superclasa.
+
+Exemplu:
+
+```java
+super();
+super.metoda();
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** descrie `final`, nu `super`.
+* **C** este gresita deoarece `super` nu creeaza interfete.
+* **D** este gresita deoarece Java gestioneaza memoria prin garbage collector.
+
+**Concept verificat:** Java, `super`
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 21
+
+Ce rol are cuvantul-cheie `this` in Java?
+
+A) Se refera la obiectul curent
+B) Se refera mereu la clasa parinte
+C) Sterge obiectul curent
+D) Face metoda abstracta
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. `this` se refera la obiectul curent. Este folosit adesea pentru a diferentia intre atributele clasei si parametrii metodei sau constructorului.
+
+Exemplu:
+
+```java
+class Student {
+    String nume;
+
+    Student(String nume) {
+        this.nume = nume;
+    }
+}
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** descrie mai degraba `super`.
+* **C** este gresita deoarece `this` nu sterge obiectul.
+* **D** este gresita deoarece `this` nu are legatura cu metodele abstracte.
+
+**Concept verificat:** Java, `this`
+**Nivel:** Usor
+
+---
+
+## Intrebarea 22
+
+Ce se intampla daca o exceptie este aruncata intr-o metoda si nu este prinsa in acea metoda?
+
+A) Programul continua obligatoriu normal
+B) Exceptia se propaga catre metoda apelanta
+C) Exceptia este ignorata automat
+D) Metoda este transformata in constructor
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Daca o exceptie nu este prinsa intr-o metoda, ea se propaga catre metoda care a apelat metoda curenta. Procesul continua pe stiva de apeluri pana cand exceptia este prinsa sau programul se opreste.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece o exceptie neprinsa poate opri programul.
+* **C** este gresita deoarece exceptiile nu sunt ignorate automat.
+* **D** nu are legatura cu mecanismul exceptiilor.
+
+**Concept verificat:** Exceptii
+**Nivel:** Usor
+
+---
+
+## Intrebarea 23
+
+Care bloc este folosit pentru tratarea unei exceptii in Java?
+
+A) `try-catch`
+B) `for-while`
+C) `class-object`
+D) `public-private`
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. In Java, o exceptie se trateaza folosind blocuri `try-catch`.
+
+Exemplu:
+
+```java
+try {
+    // cod care poate arunca exceptie
+} catch (Exception e) {
+    // tratare exceptie
+}
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** combina doua structuri repetitive, nu trateaza exceptii.
+* **C** sunt concepte POO, nu mecanism de tratare.
+* **D** sunt modificatori de acces, nu blocuri pentru exceptii.
+
+**Concept verificat:** Exceptii, try-catch
+**Nivel:** Usor
+
+---
+
+## Intrebarea 24
+
+Ce rol are blocul `finally` in Java?
+
+A) Se executa de obicei indiferent daca apare sau nu o exceptie
+B) Se executa doar daca nu exista exceptii
+C) Se executa doar la compilare
+D) Inlocuieste constructorul clasei
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Blocul `finally` este folosit pentru cod care trebuie executat indiferent daca a aparut sau nu o exceptie, de exemplu inchiderea unei resurse.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece `finally` se executa si cand apare exceptie, in mod normal.
+* **C** este gresita deoarece se executa la runtime, nu la compilare.
+* **D** este gresita deoarece nu are legatura cu constructorii.
+
+**Concept verificat:** Exceptii, finally
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 25
+
+Ce este constructorul de copiere in C++?
+
+A) Un constructor care creeaza un obiect nou ca o copie a unui obiect existent
+B) O metoda care sterge automat obiectele duplicate
+C) O functie care copiaza codul sursa al clasei
+D) O metoda care poate fi apelata doar pentru clase abstracte
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Constructorul de copiere creeaza un obiect nou pornind de la un alt obiect de acelasi tip.
+
+Exemplu in C++:
+
+```cpp
+Student(const Student& altStudent) {
+    // copiere campuri
+}
+```
+
+Este important mai ales cand obiectul gestioneaza resurse dinamice.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece constructorul de copiere nu sterge obiecte.
+* **C** este gresita deoarece nu copiaza cod sursa.
+* **D** este gresita deoarece nu este limitat la clase abstracte.
+
+**Concept verificat:** Constructor de copiere
+**Nivel:** Mediu
+
+---
+
+# Recapitulare raspunsuri POO / PAO 1–25
+
+| Intrebare | Raspuns |
+| --------: | :-----: |
+|         1 |    B    |
+|         2 |    A    |
+|         3 |    B    |
+|         4 |    C    |
+|         5 |    A    |
+|         6 |    B    |
+|         7 |    A    |
+|         8 |    A    |
+|         9 |    C    |
+|        10 |    A    |
+|        11 |    A    |
+|        12 |    A    |
+|        13 |    A    |
+|        14 |    B    |
+|        15 |    A    |
+|        16 |    A    |
+|        17 |    A    |
+|        18 |    B    |
+|        19 |    B    |
+|        20 |    B    |
+|        21 |    A    |
+|        22 |    B    |
+|        23 |    A    |
+|        24 |    A    |
+|        25 |    A    |
+# POO / PAO – Programare Orientata pe Obiecte
+
+## Set 2: Intrebarile 26–50
+
+---
+
+## Intrebarea 26
+
+Ce se intampla daca o clasa Java nu defineste niciun constructor?
+
+A) Programul nu compileaza
+B) Java genereaza automat un constructor implicit fara parametri
+C) Clasa devine abstracta automat
+D) Obiectele clasei nu pot fi create niciodata
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Daca o clasa nu declara niciun constructor, compilatorul Java genereaza automat un constructor implicit fara parametri.
+
+Exemplu:
+
+```java
+class Student {
+    String nume;
+}
+```
+
+Pentru aceasta clasa, se poate face:
+
+```java
+Student s = new Student();
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece lipsa unui constructor explicit nu produce eroare.
+* **C** este gresita deoarece o clasa nu devine abstracta automat.
+* **D** este gresita deoarece obiectele pot fi create folosind constructorul implicit.
+
+**Concept verificat:** Constructor implicit
+**Nivel:** Usor
+
+---
+
+## Intrebarea 27
+
+Ce se intampla in Java daca o clasa defineste un constructor cu parametri, dar nu defineste explicit constructor fara parametri?
+
+A) Java genereaza automat si constructorul fara parametri
+B) Constructorul fara parametri nu mai este generat automat
+C) Clasa nu poate avea obiecte
+D) Toate atributele devin `static`
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. In Java, constructorul implicit fara parametri este generat automat doar daca nu exista niciun constructor declarat. Daca definim un constructor cu parametri, constructorul fara parametri trebuie scris explicit daca avem nevoie de el.
+
+Exemplu:
+
+```java
+class Student {
+    Student(String nume) { }
+}
+```
+
+Apelul:
+
+```java
+new Student();
+```
+
+nu va compila, deoarece nu exista constructor fara parametri.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece Java nu mai genereaza constructor implicit dupa ce exista un constructor definit.
+* **C** este gresita deoarece obiectele pot fi create folosind constructorul cu parametri.
+* **D** este gresita deoarece constructorii nu schimba atributele in `static`.
+
+**Concept verificat:** Constructori in Java
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 28
+
+Ce reprezinta un membru `static` intr-o clasa?
+
+A) Un membru care apartine clasei, nu fiecarei instante separat
+B) Un membru care poate fi accesat doar din constructor
+C) Un membru care este sters dupa fiecare apel de metoda
+D) Un membru care nu poate avea valoare
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Un membru `static` apartine clasei, nu unui obiect individual. Toate obiectele clasei impart acelasi membru static.
+
+Exemplu:
+
+```java
+class Student {
+    static int nrStudenti;
+}
+```
+
+`nrStudenti` este comun pentru toate instantele clasei `Student`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece un membru static poate fi accesat si din alte metode.
+* **C** este gresita deoarece un membru static nu este sters dupa fiecare apel.
+* **D** este gresita deoarece un membru static poate avea valoare.
+
+**Concept verificat:** Membri statici
+**Nivel:** Usor
+
+---
+
+## Intrebarea 29
+
+Ce restrictie importanta are o metoda `static` in Java?
+
+A) Nu poate accesa direct membrii non-statici ai clasei fara un obiect
+B) Nu poate avea parametri
+C) Nu poate returna valori
+D) Nu poate fi apelata din `main`
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. O metoda `static` apartine clasei, nu unui obiect concret. De aceea, ea nu poate accesa direct atribute sau metode non-statice, deoarece acestea apartin unei instante.
+
+Exemplu gresit:
+
+```java
+class Test {
+    int x;
+
+    static void f() {
+        System.out.println(x); // eroare
+    }
+}
+```
+
+Pentru acces la `x`, este nevoie de un obiect.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece metodele statice pot avea parametri.
+* **C** este gresita deoarece pot returna valori.
+* **D** este gresita deoarece `main` este chiar o metoda statica.
+
+**Concept verificat:** `static` in Java
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 30
+
+Ce reprezinta o interfata in Java?
+
+A) Un contract care specifica metode ce trebuie implementate de clase
+B) O clasa care poate fi instantiata direct mereu
+C) O variabila privata globala
+D) Un constructor special pentru clase abstracte
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. O interfata defineste un contract. Clasele care implementeaza interfata trebuie sa ofere implementari pentru metodele cerute, daca nu sunt abstracte.
+
+Exemplu:
+
+```java
+interface Desenabil {
+    void deseneaza();
+}
+```
+
+O clasa poate implementa aceasta interfata:
+
+```java
+class Cerc implements Desenabil {
+    public void deseneaza() { }
+}
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece interfetele nu se instantiaza direct.
+* **C** este gresita deoarece o interfata nu este o variabila.
+* **D** este gresita deoarece interfata nu este constructor.
+
+**Concept verificat:** Interfete Java
+**Nivel:** Usor
+
+---
+
+## Intrebarea 31
+
+Care afirmatie despre interfetele Java este corecta?
+
+A) O clasa poate implementa mai multe interfete
+B) O clasa poate extinde mai multe clase concrete folosind `extends`
+C) O interfata nu poate contine nicio metoda
+D) Interfetele sunt identice cu obiectele
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. In Java, o clasa poate implementa mai multe interfete, ceea ce permite o forma de mostenire multipla la nivel de comportament.
+
+Exemplu:
+
+```java
+class Robot implements Desenabil, Programabil {
+}
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece Java nu permite mostenire multipla de clase.
+* **C** este gresita deoarece interfetele pot contine metode.
+* **D** este gresita deoarece interfata este un tip/contract, nu o instanta concreta.
+
+**Concept verificat:** Interfete, mostenire multipla de comportament
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 32
+
+Ce se intampla daca o clasa concreta implementeaza o interfata, dar nu implementeaza toate metodele abstracte ale interfetei?
+
+A) Clasa trebuie declarata abstracta sau apare eroare de compilare
+B) Metodele lipsa sunt ignorate automat
+C) Interfata este stearsa automat
+D) Clasa devine `static`
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. O clasa concreta trebuie sa implementeze toate metodele abstracte mostenite din interfata. Daca nu le implementeaza, clasa trebuie declarata `abstract`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece metodele lipsa nu sunt ignorate.
+* **C** este gresita deoarece interfata nu este stearsa.
+* **D** este gresita deoarece lipsa implementarii nu transforma clasa in `static`.
+
+**Concept verificat:** Interfete si clase concrete
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 33
+
+Ce reprezinta operatorul `instanceof` in Java?
+
+A) Verifica daca un obiect este instanta unui anumit tip
+B) Creeaza un obiect nou
+C) Apeleaza constructorul clasei parinte
+D) Sterge o instanta din memorie
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Operatorul `instanceof` verifica daca un obiect este instanta unei clase sau a unei interfete.
+
+Exemplu:
+
+```java
+if (a instanceof Caine) {
+    // a poate fi tratat ca un Caine
+}
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece obiectele se creeaza cu `new`.
+* **C** este gresita deoarece constructorul parintelui se apeleaza cu `super`.
+* **D** este gresita deoarece Java nu sterge explicit obiecte cu `instanceof`.
+
+**Concept verificat:** Java, `instanceof`
+**Nivel:** Usor
+
+---
+
+## Intrebarea 34
+
+Ce reprezinta conversia descendenta, adica downcasting?
+
+A) Conversia unei referinte de tip superclasa catre un tip subclasa
+B) Conversia unei clase in interfata la compilare
+C) Transformarea automata a unui obiect in constructor
+D) Copierea tuturor metodelor statice intr-o clasa noua
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Downcasting inseamna conversia unei referinte de tip mai general catre un tip mai specific.
+
+Exemplu:
+
+```java
+Animal a = new Caine();
+Caine c = (Caine) a;
+```
+
+Downcasting-ul trebuie facut cu atentie, deoarece poate produce eroare la runtime daca obiectul real nu este de tipul dorit.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** nu descrie downcasting.
+* **C** este gresita deoarece obiectul nu devine constructor.
+* **D** nu are legatura cu conversiile de tip.
+
+**Concept verificat:** Polimorfism, downcasting
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 35
+
+Ce este upcasting-ul?
+
+A) Conversia unei referinte de tip subclasa catre un tip superclasa
+B) Conversia unei metode in atribut
+C) Transformarea unei clase concrete in fisier text
+D) Apelarea unei metode private din exteriorul clasei
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Upcasting-ul inseamna tratarea unui obiect de tip subclasa ca obiect de tip superclasa.
+
+Exemplu:
+
+```java
+Caine c = new Caine();
+Animal a = c;
+```
+
+Acest lucru este sigur si se face automat.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** nu are legatura cu tipurile.
+* **C** este fara sens in context POO.
+* **D** este interzis de regulile de acces daca metoda este `private`.
+
+**Concept verificat:** Polimorfism, upcasting
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 36
+
+Se considera codul Java:
+
+```java
+class Animal {
+    void sunet() {
+        System.out.println("Animal");
+    }
+}
+
+class Caine extends Animal {
+    void sunet() {
+        System.out.println("Caine");
+    }
+}
+
+Animal a = new Caine();
+a.sunet();
+```
+
+Ce se afiseaza?
+
+A) Animal
+B) Caine
+C) Eroare, deoarece tipul referintei este Animal
+D) Nu se afiseaza nimic
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Desi referinta este de tip `Animal`, obiectul real este de tip `Caine`. Deoarece metoda `sunet()` este suprascrisa, se aplica late binding si se apeleaza metoda din `Caine`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece metoda este aleasa dupa tipul real al obiectului.
+* **C** este gresita deoarece upcasting-ul este permis.
+* **D** este gresita deoarece metoda se executa si afiseaza text.
+
+**Concept verificat:** Polimorfism, late binding
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 37
+
+Se considera codul Java:
+
+```java
+class A {
+    void f() {
+        System.out.println("A");
+    }
+}
+
+class B extends A {
+    void f() {
+        System.out.println("B");
+    }
+}
+
+A x = new B();
+```
+
+Care afirmatie este corecta pentru apelul `x.f()`?
+
+A) Se apeleaza metoda din `A`, deoarece referinta este de tip `A`
+B) Se apeleaza metoda din `B`, deoarece obiectul real este de tip `B`
+C) Apelul este invalid deoarece `B` mosteneste `A`
+D) Se apeleaza ambele metode automat
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. La metodele suprascrise, Java foloseste legare dinamica. Metoda apelata este determinata dupa tipul real al obiectului, adica `B`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece ignora polimorfismul dinamic.
+* **C** este gresita deoarece o referinta de tip superclasa poate indica un obiect de tip subclasa.
+* **D** este gresita deoarece nu se apeleaza automat ambele metode.
+
+**Concept verificat:** Late binding
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 38
+
+Ce se intampla daca o metoda este declarata `final` in Java?
+
+A) Nu poate fi suprascrisa in subclase
+B) Trebuie obligatoriu suprascrisa in subclase
+C) Devine constructor
+D) Poate fi apelata doar o singura data
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. O metoda `final` nu poate fi suprascrisa de clasele derivate. Ea isi pastreaza implementarea din clasa in care a fost declarata.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este opusul realitatii.
+* **C** este gresita deoarece o metoda `final` nu devine constructor.
+* **D** este gresita deoarece `final` nu limiteaza numarul de apeluri.
+
+**Concept verificat:** `final`, overriding
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 39
+
+Ce se intampla daca o clasa este declarata `final` in Java?
+
+A) Nu poate fi mostenita
+B) Nu poate avea metode
+C) Nu poate avea constructor
+D) Devine interfata
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. O clasa `final` nu poate fi extinsa de alte clase.
+
+Exemplu:
+
+```java
+final class Utilitar { }
+```
+
+Nu putem avea:
+
+```java
+class AltaClasa extends Utilitar { } // eroare
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece o clasa finala poate avea metode.
+* **C** este gresita deoarece poate avea constructor.
+* **D** este gresita deoarece nu devine interfata.
+
+**Concept verificat:** Clase `final`
+**Nivel:** Usor
+
+---
+
+## Intrebarea 40
+
+Ce reprezinta o metoda `private` in contextul mostenirii?
+
+A) Poate fi suprascrisa normal in subclasa
+B) Nu este accesibila direct in subclasa si nu participa la overriding in sens obisnuit
+C) Devine automat `public` in subclasa
+D) Devine automat abstracta
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. O metoda `private` este accesibila doar in clasa in care a fost declarata. Daca in subclasa definim o metoda cu acelasi nume, aceasta nu suprascrie metoda privata, ci este o metoda separata.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece metodele private nu sunt suprascrise normal.
+* **C** este gresita deoarece modificatorul nu devine automat `public`.
+* **D** este gresita deoarece `private` nu transforma metoda in abstracta.
+
+**Concept verificat:** Modificatori de acces, mostenire
+**Nivel:** Greu
+
+---
+
+## Intrebarea 41
+
+Ce se intampla daca o metoda suprascrisa in subclasa are un modificator de acces mai restrictiv decat metoda din superclasa?
+
+A) Este permis intotdeauna
+B) Nu este permis in Java
+C) Metoda devine automat statica
+D) Superclasa este stearsa
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. In Java, o metoda suprascrisa nu poate reduce vizibilitatea metodei din superclasa.
+
+De exemplu, daca metoda din superclasa este `public`, metoda din subclasa trebuie sa fie tot `public`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece reducerea vizibilitatii este interzisa.
+* **C** este gresita deoarece modificatorul de acces nu face metoda statica.
+* **D** este gresita deoarece superclasa nu este stearsa.
+
+**Concept verificat:** Overriding, reguli de acces
+**Nivel:** Greu
+
+---
+
+## Intrebarea 42
+
+Ce este compozitia in POO?
+
+A) O relatie de tip „has-a”, in care un obiect contine alte obiecte
+B) O relatie in care o clasa devine automat abstracta
+C) O metoda de sortare a obiectelor
+D) O tehnica de tratare a exceptiilor
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Compozitia este o relatie de tip „has-a”. De exemplu, o clasa `Masina` poate contine un obiect de tip `Motor`.
+
+```java
+class Masina {
+    private Motor motor;
+}
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece compozitia nu face clasa abstracta.
+* **C** este gresita deoarece nu descrie sortare.
+* **D** este gresita deoarece exceptiile sunt alt mecanism.
+
+**Concept verificat:** Compozitie
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 43
+
+Care este diferenta principala dintre mostenire si compozitie?
+
+A) Mostenirea descrie o relatie „is-a”, compozitia descrie o relatie „has-a”
+B) Mostenirea se foloseste doar pentru variabile intregi
+C) Compozitia este posibila doar in clase abstracte
+D) Nu exista nicio diferenta
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Mostenirea exprima faptul ca o clasa este un caz particular al alteia. Compozitia exprima faptul ca un obiect contine alte obiecte.
+
+Exemple:
+
+```text
+Caine is-a Animal
+Masina has-a Motor
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este fara legatura cu POO.
+* **C** este gresita deoarece compozitia poate fi folosita in orice clasa.
+* **D** este gresita deoarece relatiile sunt diferite conceptual.
+
+**Concept verificat:** Mostenire vs compozitie
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 44
+
+Ce este constructor chaining in Java?
+
+A) Apelarea unui constructor din alt constructor folosind `this(...)` sau `super(...)`
+B) Transformarea unui constructor in metoda abstracta
+C) Stergerea automata a constructorilor supraincarcati
+D) Copierea unei clase in alta clasa
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Constructor chaining inseamna apelarea unui constructor din alt constructor, fie din aceeasi clasa cu `this(...)`, fie din clasa parinte cu `super(...)`.
+
+Exemplu:
+
+```java
+class Student {
+    Student() {
+        this("Necunoscut");
+    }
+
+    Student(String nume) {
+    }
+}
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece constructorii nu devin metode abstracte.
+* **C** este gresita deoarece constructorii nu sunt stersi automat.
+* **D** este gresita deoarece nu se copiaza clase.
+
+**Concept verificat:** Constructor chaining
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 45
+
+In Java, apelul `super(...)` intr-un constructor trebuie sa fie:
+
+A) ultima instructiune din constructor
+B) prima instructiune din constructor
+C) plasat obligatoriu dupa orice atribuire
+D) interzis in constructori
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. In Java, apelul `super(...)`, daca este folosit explicit, trebuie sa fie prima instructiune din constructor.
+
+Acest lucru asigura initializarea partii de superclasa inaintea partii de subclasa.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece `super(...)` nu poate fi ultima instructiune daca exista alte instructiuni inainte.
+* **C** este gresita deoarece trebuie sa fie inaintea atribuirilor.
+* **D** este gresita deoarece `super(...)` este permis si des folosit.
+
+**Concept verificat:** Constructori, `super`
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 46
+
+Ce este o exceptie verificata, checked exception, in Java?
+
+A) O exceptie care trebuie tratata sau declarata cu `throws`
+B) O exceptie care este ignorata automat de compilator
+C) O exceptie care apare doar in clase abstracte
+D) O exceptie care nu poate fi prinsa cu `catch`
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Checked exceptions sunt verificate la compilare. Daca o metoda poate arunca o astfel de exceptie, ea trebuie fie tratata cu `try-catch`, fie declarata cu `throws`.
+
+Exemplu:
+
+```java
+void citesteFisier() throws IOException {
+}
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece compilatorul nu le ignora.
+* **C** este gresita deoarece nu au legatura cu clasele abstracte.
+* **D** este gresita deoarece pot fi prinse cu `catch`.
+
+**Concept verificat:** Exceptii Java
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 47
+
+Ce este o exceptie neverificata, unchecked exception, in Java?
+
+A) O exceptie derivata de obicei din `RuntimeException`, care nu trebuie obligatoriu declarata sau prinsa
+B) O exceptie imposibil de tratat
+C) O exceptie care apare doar la compilare
+D) O metoda abstracta fara corp
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Unchecked exceptions sunt exceptii care apar de obicei din erori de programare, precum accesarea unei referinte `null` sau impartirea la zero. Ele deriva de obicei din `RuntimeException`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece pot fi tratate, chiar daca nu este obligatoriu.
+* **C** este gresita deoarece apar la runtime.
+* **D** descrie o metoda abstracta, nu o exceptie.
+
+**Concept verificat:** Exceptii Java
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 48
+
+Ce se afiseaza?
+
+```java
+try {
+    int x = 10 / 0;
+    System.out.println("A");
+} catch (ArithmeticException e) {
+    System.out.println("B");
+} finally {
+    System.out.println("C");
+}
+```
+
+A) A
+B) B
+C) B C
+D) A C
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Instructiunea `10 / 0` arunca `ArithmeticException`, deci linia care afiseaza `A` nu se mai executa. Exceptia este prinsa in `catch`, unde se afiseaza `B`. Apoi se executa `finally`, unde se afiseaza `C`.
+
+Rezultatul este:
+
+```text
+B
+C
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece apare exceptie inainte de afisarea lui `A`.
+* **B** este incompleta deoarece `finally` se executa.
+* **D** este gresita deoarece `A` nu se afiseaza.
+
+**Concept verificat:** Exceptii, try-catch-finally
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 49
+
+Care este diferenta dintre `throw` si `throws` in Java?
+
+A) `throw` arunca efectiv o exceptie; `throws` declara ca o metoda poate arunca exceptii
+B) `throws` arunca efectiv o exceptie; `throw` declara metoda abstracta
+C) Ambele sunt identice
+D) `throw` se foloseste doar pentru constructori, iar `throws` doar pentru interfete
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. `throw` este folosit in interiorul codului pentru a arunca o exceptie. `throws` apare in semnatura metodei si declara ca metoda poate arunca anumite exceptii.
+
+Exemplu:
+
+```java
+void f() throws Exception {
+    throw new Exception();
+}
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** inverseaza semnificatiile.
+* **C** este gresita deoarece cele doua au roluri diferite.
+* **D** este gresita deoarece nu exista aceasta limitare.
+
+**Concept verificat:** Exceptii, `throw` vs `throws`
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 50
+
+Care afirmatie despre constructorul de copiere este corecta?
+
+A) Este apelat pentru a initializa un obiect nou pe baza unui obiect existent
+B) Este acelasi lucru cu destructorul
+C) Este folosit exclusiv pentru metode statice
+D) Nu poate primi parametri
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Constructorul de copiere creeaza un obiect nou ca o copie a unui obiect existent. In C++, forma uzuala este:
+
+```cpp
+Clasa(const Clasa& altObiect);
+```
+
+Este important mai ales cand obiectul contine pointeri sau resurse dinamice, deoarece poate fi nevoie de copiere profunda.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece destructorul elibereaza resurse, nu creeaza copii.
+* **C** este gresita deoarece constructorul de copiere tine de obiecte, nu de metode statice.
+* **D** este gresita deoarece primeste de obicei un parametru de tip referinta constanta la acelasi tip.
+
+**Concept verificat:** Constructor de copiere
+**Nivel:** Mediu
+
+---
+
+# Recapitulare raspunsuri POO / PAO 26–50
+
+| Intrebare | Raspuns |
+| --------: | :-----: |
+|        26 |    B    |
+|        27 |    B    |
+|        28 |    A    |
+|        29 |    A    |
+|        30 |    A    |
+|        31 |    A    |
+|        32 |    A    |
+|        33 |    A    |
+|        34 |    A    |
+|        35 |    A    |
+|        36 |    B    |
+|        37 |    B    |
+|        38 |    A    |
+|        39 |    A    |
+|        40 |    B    |
+|        41 |    B    |
+|        42 |    A    |
+|        43 |    A    |
+|        44 |    A    |
+|        45 |    B    |
+|        46 |    A    |
+|        47 |    A    |
+|        48 |    C    |
+|        49 |    A    |
+|        50 |    A    |

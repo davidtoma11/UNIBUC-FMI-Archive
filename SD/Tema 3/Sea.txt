@@ -1,0 +1,58 @@
+#include <iostream>
+#include <iomanip>
+#include <fstream>
+#include <algorithm>
+#include <cmath>
+
+using namespace std;
+
+struct position_ship {
+    double coord_x, coord_y, dist;
+};
+
+bool sortCriterion(position_ship v1, position_ship v2) {
+    if (v1.coord_x < v2.coord_x)
+        return true;
+    return false;
+}
+
+position_ship ship[401];
+int i, j, N, M, num_ships_reached;
+int ship_index = 0;
+int lighthouse_index;
+double lighthouse_coord_x;
+ifstream input("sea.in");
+ofstream output("sea.out");
+
+int main() {
+    input >> N >> M;
+
+    for (i = 0; i < N; ++i)
+        input >> ship[i].coord_x >> ship[i].coord_y;
+
+    sort(ship, ship + N, sortCriterion);
+
+    for (i = 0; i < M; ++i) {
+        input >> lighthouse_coord_x >> num_ships_reached;
+
+        while (ship[ship_index].coord_x < lighthouse_coord_x && ship_index < N)
+            ship_index++;
+
+        for (j = 0; j < ship_index; ++j) {
+            ship[j].dist = pow(ship[j].coord_x - lighthouse_coord_x, 2) + pow(ship[j].coord_y, 2);
+            lighthouse_index = j;
+
+            while (lighthouse_index > 0 && (ship[lighthouse_index - 1].dist > ship[lighthouse_index].dist)) {
+                swap(ship[lighthouse_index - 1], ship[lighthouse_index]);
+                lighthouse_index--;
+            }
+        }
+
+        output << fixed << setprecision(4) << sqrt(ship[num_ships_reached - 1].dist) << '\n';
+    }
+
+    input.close();
+    output.close();
+
+    return 0;
+}

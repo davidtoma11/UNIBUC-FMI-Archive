@@ -1,0 +1,4140 @@
+# PA – Programarea Algoritmilor
+
+## Set 1: Intrebarile 1–20 din 100
+
+---
+
+## Intrebarea 1
+
+Se considera urmatoarea secventa de pseudocod:
+
+```text
+i <- 1
+cat timp i <= n executa
+    j <- 1
+    cat timp j <= n executa
+        j <- j * 2
+    i <- i + 1
+```
+
+Care este complexitatea timpului de executie?
+
+A) O(n)
+B) O(log n)
+C) O(n log n)
+D) O(n²)
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta deoarece bucla exterioara se executa de `n` ori, iar bucla interioara dubleaza valoarea lui `j`, deci se executa de aproximativ `log2 n` ori. Complexitatea totala este:
+
+```text
+n * log n = O(n log n)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece ignora bucla interioara.
+* **B** este gresita deoarece ia in calcul doar bucla interioara, nu si repetarea ei de `n` ori.
+* **D** este gresita deoarece bucla interioara nu merge liniar de la 1 la n, ci exponential: 1, 2, 4, 8 etc.
+
+**Concept verificat:** Complexitatea algoritmilor
+**Nivel:** Usor
+
+---
+
+## Intrebarea 2
+
+Se considera recurenta:
+
+```text
+T(n) = 2T(n/2) + n
+T(1) = 1
+```
+
+Care este ordinul de complexitate al algoritmului?
+
+A) O(n)
+B) O(log n)
+C) O(n log n)
+D) O(n²)
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Recurenta este specifica algoritmilor de tip Divide et Impera, precum Merge Sort. Problema se imparte in doua subprobleme de dimensiune `n/2`, iar combinarea costa `n`.
+
+Conform Teoremei Master:
+
+```text
+a = 2, b = 2, f(n) = n
+n^(log_b a) = n^(log_2 2) = n
+```
+
+Deoarece `f(n)` este de acelasi ordin cu `n`, rezultatul este:
+
+```text
+O(n log n)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece exista mai multe niveluri recursive, nu doar un singur cost liniar.
+* **B** este gresita deoarece la fiecare nivel se proceseaza in total `n` elemente.
+* **D** este gresita deoarece impartirea problemei reduce eficient dimensiunea subproblemelor.
+
+**Concept verificat:** Divide et Impera, recurente
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 3
+
+Pentru problema minimizarii timpului total de asteptare la o coada, unde fiecare persoana are un timp de servire cunoscut, strategia optima este:
+
+A) Persoanele se aseaza in ordine descrescatoare a timpilor de servire
+B) Persoanele se aseaza aleatoriu
+C) Persoanele se aseaza in ordine crescatoare a timpilor de servire
+D) Persoanele cu timp par se aseaza primele
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Pentru a minimiza suma timpilor de asteptare, persoanele cu timp de servire mai mic trebuie servite primele. Astfel, cat mai multi oameni asteapta cat mai putin.
+
+Aceasta este o strategie **greedy**, deoarece la fiecare pas alegem persoana cu timpul de servire minim ramas.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece persoanele cu timp mare ar bloca mult timp coada.
+* **B** este gresita deoarece o ordine aleatoare nu garanteaza minimul.
+* **D** este gresita deoarece paritatea timpului de servire nu are legatura cu optimizarea.
+
+**Concept verificat:** Greedy
+**Nivel:** Usor
+
+---
+
+## Intrebarea 4
+
+Se dau activitatile:
+
+```text
+A1: [1, 3]
+A2: [2, 5]
+A3: [4, 7]
+A4: [6, 9]
+A5: [8, 10]
+```
+
+Se doreste selectarea unui numar maxim de activitati compatibile, adica activitati care nu se suprapun. Ce strategie greedy este corecta?
+
+A) Alegem mereu activitatea cu durata cea mai mare
+B) Alegem mereu activitatea care incepe cel mai tarziu
+C) Alegem mereu activitatea care se termina cel mai devreme
+D) Alegem mereu activitatea cu durata cea mai mica
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. In problema selectarii activitatilor, strategia greedy optima este alegerea activitatii care se termina cel mai devreme. Aceasta lasa cat mai mult spatiu pentru activitatile urmatoare.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece activitatile lungi pot bloca multe alte activitati.
+* **B** este gresita deoarece alegerea celei care incepe cel mai tarziu poate pierde activitati anterioare.
+* **D** este gresita deoarece durata mica nu garanteaza terminare timpurie si compatibilitate maxima.
+
+**Concept verificat:** Greedy, interval scheduling
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 5
+
+Se considera problema Fibonacci calculata recursiv astfel:
+
+```text
+fib(n):
+    daca n <= 1 atunci returneaza n
+    returneaza fib(n-1) + fib(n-2)
+```
+
+Care afirmatie este corecta?
+
+A) Algoritmul are complexitate O(n)
+B) Algoritmul este eficient deoarece fiecare valoare se calculeaza o singura data
+C) Algoritmul are multe apeluri recursive repetate
+D) Algoritmul foloseste programare dinamica
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. In varianta recursiva simpla, aceleasi valori sunt recalculate de multe ori. De exemplu, `fib(5)` calculeaza `fib(3)` de mai multe ori.
+
+Complexitatea este exponentiala, aproximativ:
+
+```text
+O(2^n)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece varianta recursiva simpla nu este liniara.
+* **B** este gresita deoarece valorile nu sunt memorate.
+* **D** este gresita deoarece nu se foloseste memorare sau tabelare.
+
+**Concept verificat:** Recursivitate, complexitate exponentiala
+**Nivel:** Usor
+
+---
+
+## Intrebarea 6
+
+Care dintre urmatoarele proprietati este esentiala pentru aplicarea programarii dinamice?
+
+A) Problema trebuie sa aiba doar o singura solutie posibila
+B) Problema trebuie sa aiba subprobleme care se suprapun
+C) Problema trebuie sa fie rezolvabila doar prin sortare
+D) Problema trebuie sa nu poata fi rezolvata recursiv
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Programarea dinamica este utila atunci cand problema are:
+
+```text
+1. substructura optima
+2. subprobleme care se suprapun
+```
+
+Adica aceleasi subprobleme apar de mai multe ori, iar rezultatele lor pot fi memorate.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece pot exista mai multe solutii, iar noi cautam una optima.
+* **C** este gresita deoarece programarea dinamica nu se bazeaza doar pe sortare.
+* **D** este gresita deoarece multe solutii de programare dinamica pornesc de la o formulare recursiva.
+
+**Concept verificat:** Programare dinamica
+**Nivel:** Usor
+
+---
+
+## Intrebarea 7
+
+Se considera problema rucsacului 0/1. Avem `n` obiecte, fiecare cu greutate si valoare, iar capacitatea rucsacului este `G`. Care este complexitatea uzuala a solutiei prin programare dinamica?
+
+A) O(n)
+B) O(G)
+C) O(n * G)
+D) O(2^n)
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. In solutia clasica de programare dinamica pentru rucsacul 0/1, se construieste un tabel cu `n` linii si `G` coloane.
+
+Fiecare stare poate fi notata:
+
+```text
+dp[i][g] = valoarea maxima folosind primele i obiecte si capacitatea g
+```
+
+Deci complexitatea este:
+
+```text
+O(n * G)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece nu parcurgem doar obiectele.
+* **B** este gresita deoarece trebuie luate in calcul si obiectele, nu doar capacitatea.
+* **D** este complexitatea unei cautari brute, nu a variantei dinamice.
+
+**Concept verificat:** Programare dinamica, rucsac 0/1
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 8
+
+In problema rucsacului fractionar, strategia greedy corecta este:
+
+A) Alegem obiectele in ordinea descrescatoare a valorii totale
+B) Alegem obiectele in ordinea crescatoare a greutatii
+C) Alegem obiectele in ordinea descrescatoare a raportului valoare/greutate
+D) Alegem obiectele in ordinea in care sunt date
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. In rucsacul fractionar, putem lua fractiuni din obiecte. De aceea, este optim sa alegem mai intai obiectele cu cel mai mare raport:
+
+```text
+valoare / greutate
+```
+
+Aceasta maximizeaza castigul obtinut pe fiecare unitate de greutate.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece un obiect cu valoare mare poate avea si greutate foarte mare.
+* **B** este gresita deoarece un obiect usor poate avea valoare mica.
+* **D** este gresita deoarece ordinea initiala nu garanteaza optimul.
+
+**Concept verificat:** Greedy, rucsac fractionar
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 9
+
+Se considera urmatorul algoritm:
+
+```text
+functie cauta(v, st, dr, x):
+    daca st > dr atunci returneaza -1
+    mij <- (st + dr) / 2
+    daca v[mij] = x atunci returneaza mij
+    daca x < v[mij] atunci
+        returneaza cauta(v, st, mij - 1, x)
+    altfel
+        returneaza cauta(v, mij + 1, dr, x)
+```
+
+Ce algoritm este descris?
+
+A) Cautare liniara
+B) Cautare binara
+C) Sortare prin interclasare
+D) Backtracking
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Algoritmul imparte intervalul de cautare in doua parti si continua doar in jumatatea in care poate exista elementul cautat.
+
+Aceasta este cautarea binara, cu complexitate:
+
+```text
+O(log n)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece cautarea liniara verifica elementele pe rand.
+* **C** este gresita deoarece nu se sorteaza nimic.
+* **D** este gresita deoarece nu se construiesc solutii candidate si nu se revine asupra alegerilor.
+
+**Concept verificat:** Divide et Impera, cautare binara
+**Nivel:** Usor
+
+---
+
+## Intrebarea 10
+
+Care dintre urmatoarele afirmatii despre Merge Sort este corecta?
+
+A) Are complexitate O(n²) in cazul cel mai rau
+B) Se bazeaza pe metoda Divide et Impera
+C) Functioneaza doar pentru vectori deja sortati
+D) Nu foloseste recursivitate
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Merge Sort imparte vectorul in doua jumatati, sorteaza recursiv fiecare jumatate si apoi le interclaseaza.
+
+Complexitatea sa este:
+
+```text
+O(n log n)
+```
+
+in caz favorabil, mediu si nefavorabil.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece O(n²) este specifica altor algoritmi, precum Bubble Sort sau Selection Sort.
+* **C** este gresita deoarece Merge Sort sorteaza orice vector.
+* **D** este gresita deoarece implementarea clasica este recursiva.
+
+**Concept verificat:** Divide et Impera, sortare
+**Nivel:** Usor
+
+---
+
+## Intrebarea 11
+
+Se considera urmatorul fragment:
+
+```text
+pentru i <- 1, n executa
+    pentru j <- i, n executa
+        afiseaza i, j
+```
+
+Care este complexitatea timpului de executie?
+
+A) O(n)
+B) O(n log n)
+C) O(n²)
+D) O(2^n)
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Pentru fiecare valoare a lui `i`, `j` merge de la `i` la `n`.
+
+Numarul total de executii este:
+
+```text
+n + (n-1) + (n-2) + ... + 1 = n(n+1)/2
+```
+
+Deci complexitatea este:
+
+```text
+O(n²)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece avem doua bucle imbricate.
+* **B** este gresita deoarece a doua bucla nu este logaritmica.
+* **D** este gresita deoarece nu exista ramificare exponentiala.
+
+**Concept verificat:** Complexitatea algoritmilor
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 12
+
+In backtracking, ce inseamna „revenirea” la pasul anterior?
+
+A) Oprirea definitiva a algoritmului
+B) Stergerea tuturor solutiilor gasite
+C) Eliminarea ultimei alegeri si incercarea unei alte variante
+D) Sortarea solutiilor obtinute
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Backtracking construieste solutii pas cu pas. Daca o alegere nu duce la o solutie valida, algoritmul revine la pasul anterior si incearca o alta varianta.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece algoritmul nu se opreste, ci continua cautarea.
+* **B** este gresita deoarece solutiile deja gasite nu trebuie sterse.
+* **D** este gresita deoarece sortarea nu este parte esentiala din backtracking.
+
+**Concept verificat:** Backtracking
+**Nivel:** Usor
+
+---
+
+## Intrebarea 13
+
+Se doreste generarea tuturor permutarilor unei multimi cu `n` elemente folosind backtracking. Cate solutii pot fi generate in cel mai rau caz?
+
+A) n
+B) n²
+C) 2^n
+D) n!
+
+**Raspuns corect: D**
+
+**Explicatie:**
+
+Varianta **D** este corecta. Numarul de permutari ale unei multimi cu `n` elemente este:
+
+```text
+n! = 1 * 2 * 3 * ... * n
+```
+
+Backtracking-ul va genera toate aceste permutari daca nu exista restrictii suplimentare.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece exista mult mai multe permutari decat elemente.
+* **B** este gresita deoarece permutarile cresc factorial, nu patratic.
+* **C** este gresita deoarece `2^n` apare mai ales la submultimi, nu la permutari.
+
+**Concept verificat:** Backtracking, permutari
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 14
+
+Care este ideea principala a metodei Divide et Impera?
+
+A) Se incearca toate solutiile posibile
+B) Se imparte problema in subprobleme mai mici, se rezolva si apoi se combina rezultatele
+C) Se alege la fiecare pas varianta local optima
+D) Se foloseste mereu o matrice pentru memorarea rezultatelor
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Divide et Impera presupune trei etape:
+
+```text
+1. Divide problema in subprobleme
+2. Rezolva subproblemele
+3. Combina rezultatele
+```
+
+Exemple clasice: Merge Sort, Quick Sort, cautare binara.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** descrie mai degraba brute force sau backtracking.
+* **C** descrie metoda greedy.
+* **D** descrie mai degraba programarea dinamica.
+
+**Concept verificat:** Divide et Impera
+**Nivel:** Usor
+
+---
+
+## Intrebarea 15
+
+Se considera problema determinarii sumei maxime pe un traseu intr-un triunghi de numere. La fiecare pas se poate merge pe linia urmatoare fie pe aceeasi coloana, fie pe coloana imediat urmatoare. Ce metoda este potrivita pentru o rezolvare eficienta?
+
+A) Programare dinamica
+B) Cautare liniara
+C) Sortare
+D) Hashing
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Problema are substructura optima: suma maxima pana la o pozitie depinde de suma maxima pana la una dintre pozitiile de deasupra.
+
+Se poate folosi o relatie de tip:
+
+```text
+dp[i][j] = valoare[i][j] + max(dp[i-1][j-1], dp[i-1][j])
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece nu este suficient sa parcurgem simplu elementele.
+* **C** este gresita deoarece sortarea ar distruge structura triunghiului.
+* **D** este gresita deoarece hashing-ul nu ajuta la gasirea traseului maxim.
+
+**Concept verificat:** Programare dinamica
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 16
+
+Se considera problema sumei maxime intr-un vector, unde se cauta subsecventa contigua cu suma maxima. Algoritmul lui Kadane are complexitatea:
+
+A) O(1)
+B) O(log n)
+C) O(n)
+D) O(n²)
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Algoritmul lui Kadane parcurge vectorul o singura data si mentine suma curenta maxima si suma globala maxima.
+
+Complexitatea este:
+
+```text
+O(n)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece trebuie citite elementele vectorului.
+* **B** este gresita deoarece nu se imparte problema logaritmic.
+* **D** este gresita deoarece O(n²) ar corespunde verificarii tuturor subsecventelor.
+
+**Concept verificat:** Programare dinamica, optimizare liniara
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 17
+
+Se considera urmatorul algoritm:
+
+```text
+functie f(n):
+    daca n = 0 atunci returneaza 1
+    altfel returneaza f(n-1) + 1
+```
+
+Care este complexitatea timpului de executie?
+
+A) O(1)
+B) O(log n)
+C) O(n)
+D) O(2^n)
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Functia se apeleaza recursiv cu `n-1`, apoi cu `n-2`, pana ajunge la 0. Exista un singur apel recursiv la fiecare pas.
+
+Numarul total de apeluri este proportional cu `n`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece timpul creste odata cu `n`.
+* **B** este gresita deoarece valoarea nu se imparte la 2.
+* **D** este gresita deoarece nu exista doua sau mai multe ramuri recursive.
+
+**Concept verificat:** Recursivitate, complexitate
+**Nivel:** Usor
+
+---
+
+## Intrebarea 18
+
+Se considera urmatoarea problema: se dau `n` numere si se cere sa se determine daca exista o submultime cu suma exact `S`. Ce metoda poate fi folosita pentru a explora toate posibilitatile?
+
+A) Backtracking
+B) Cautare binara simpla
+C) Greedy intotdeauna optim
+D) Sortare prin selectie
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Pentru fiecare element, putem decide daca il includem sau nu in submultime. Aceasta duce la un arbore de decizie specific backtracking-ului.
+
+In cel mai rau caz, sunt analizate:
+
+```text
+2^n
+```
+
+posibilitati.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece cautarea binara cere o structura sortata si cauta o singura valoare, nu combinatii.
+* **C** este gresita deoarece o alegere greedy nu garanteaza solutia pentru subset sum.
+* **D** este gresita deoarece sortarea nu rezolva problema existentei unei submultimi cu suma data.
+
+**Concept verificat:** Backtracking, subset sum
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 19
+
+Se considera monedele cu valorile:
+
+```text
+1, 3, 4
+```
+
+Pentru suma `6`, metoda greedy care alege mereu moneda cea mai mare posibila va produce:
+
+A) 3 + 3, adica 2 monede
+B) 4 + 1 + 1, adica 3 monede
+C) 1 + 1 + 1 + 1 + 1 + 1, adica 6 monede
+D) Nu poate produce suma 6
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Greedy alege mai intai moneda cea mai mare care nu depaseste suma 6, adica 4. Mai raman 2, deci alege 1 si apoi 1.
+
+Rezultatul greedy este:
+
+```text
+4 + 1 + 1 = 6
+```
+
+adica 3 monede.
+
+Important: solutia optima ar fi `3 + 3`, adica 2 monede. Aceasta intrebare arata ca greedy nu este intotdeauna optim pentru orice sistem de monede.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este solutia optima, dar nu este solutia produsa de greedy.
+* **C** este gresita deoarece greedy alege mai intai moneda 4, nu moneda 1.
+* **D** este gresita deoarece suma 6 poate fi formata.
+
+**Concept verificat:** Greedy, contraexemplu
+**Nivel:** Greu
+
+---
+
+## Intrebarea 20
+
+Se considera o functie recursiva care imparte problema in 3 subprobleme de dimensiune `n/2`, iar combinarea rezultatelor costa `O(n)`. Recurenta este:
+
+```text
+T(n) = 3T(n/2) + n
+```
+
+Care este complexitatea conform Teoremei Master?
+
+A) O(n)
+B) O(n log n)
+C) O(n^log2 3)
+D) O(n²)
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Avem:
+
+```text
+a = 3
+b = 2
+f(n) = n
+```
+
+Calculam:
+
+```text
+n^(log_b a) = n^(log_2 3)
+```
+
+Deoarece:
+
+```text
+log_2 3 ≈ 1.585
+```
+
+iar `f(n) = n` este mai mic decat `n^log2 3`, domina partea recursiva.
+
+Rezultatul este:
+
+```text
+O(n^log2 3)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece exista ramificare recursiva.
+* **B** este gresita deoarece aceasta complexitate apare la `2T(n/2) + n`.
+* **D** este gresita deoarece cresterea este subpatratica, aproximativ `n^1.585`.
+
+**Concept verificat:** Recurente, Teorema Master
+**Nivel:** Greu
+
+---
+
+# Recapitulare raspunsuri PA 1–20
+
+| Intrebare | Raspuns |
+| --------: | :-----: |
+|         1 |    C    |
+|         2 |    C    |
+|         3 |    C    |
+|         4 |    C    |
+|         5 |    C    |
+|         6 |    B    |
+|         7 |    C    |
+|         8 |    C    |
+|         9 |    B    |
+|        10 |    B    |
+|        11 |    C    |
+|        12 |    C    |
+|        13 |    D    |
+|        14 |    B    |
+|        15 |    A    |
+|        16 |    C    |
+|        17 |    C    |
+|        18 |    A    |
+|        19 |    B    |
+|        20 |    C    |
+
+
+# PA – Programarea Algoritmilor
+
+## Set 2: Intrebarile 21–40 din 100
+
+---
+
+## Intrebarea 21
+
+Se considera urmatorul fragment de pseudocod:
+
+```text
+s <- 0
+pentru i <- 1, n executa
+    pentru j <- 1, i executa
+        s <- s + 1
+```
+
+Care este complexitatea timpului de executie?
+
+A) O(n)
+B) O(n log n)
+C) O(n²)
+D) O(2^n)
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta deoarece bucla interioara se executa de `i` ori pentru fiecare valoare a lui `i`.
+
+Numarul total de executii este:
+
+```text
+1 + 2 + 3 + ... + n = n(n+1)/2
+```
+
+Deci ordinul de complexitate este:
+
+```text
+O(n²)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece nu avem o singura parcurgere liniara.
+* **B** este gresita deoarece bucla interioara nu are comportament logaritmic.
+* **D** este gresita deoarece nu exista ramificare exponentiala sau generare de submultimi.
+
+**Concept verificat:** Complexitatea algoritmilor
+**Nivel:** Usor
+
+---
+
+## Intrebarea 22
+
+Se considera urmatorul fragment:
+
+```text
+i <- 1
+cat timp i <= n executa
+    afiseaza i
+    i <- i * 3
+```
+
+Care este complexitatea timpului de executie?
+
+A) O(n)
+B) O(log n)
+C) O(n log n)
+D) O(n²)
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta deoarece valoarea lui `i` se inmulteste cu 3 la fiecare pas:
+
+```text
+1, 3, 9, 27, ...
+```
+
+Numarul de pasi necesari pana cand `i` depaseste `n` este aproximativ:
+
+```text
+log3 n
+```
+
+Prin urmare, complexitatea este:
+
+```text
+O(log n)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece `i` nu creste cu 1, ci se inmulteste cu 3.
+* **C** este gresita deoarece nu exista o bucla liniara in exterior.
+* **D** este gresita deoarece nu exista doua bucle imbricate liniare.
+
+**Concept verificat:** Complexitate logaritmica
+**Nivel:** Usor
+
+---
+
+## Intrebarea 23
+
+Care este complexitatea algoritmului clasic de cautare binara intr-un vector sortat cu `n` elemente?
+
+A) O(1)
+B) O(log n)
+C) O(n)
+D) O(n log n)
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Cautarea binara injumatateste spatiul de cautare la fiecare pas. Daca initial avem `n` elemente, dupa un pas raman `n/2`, apoi `n/4`, apoi `n/8` etc.
+
+Numarul de pasi este proportional cu:
+
+```text
+log2 n
+```
+
+Deci complexitatea este:
+
+```text
+O(log n)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece algoritmul nu gaseste mereu elementul dintr-un singur pas.
+* **C** este gresita deoarece nu parcurge toate elementele.
+* **D** este gresita deoarece nu face sortare si nici prelucrari pe toate elementele la fiecare nivel.
+
+**Concept verificat:** Divide et Impera, cautare binara
+**Nivel:** Usor
+
+---
+
+## Intrebarea 24
+
+Se considera algoritmul Quick Sort. Care afirmatie este corecta?
+
+A) Are complexitate O(n log n) in medie, dar O(n²) in cel mai rau caz
+B) Are mereu complexitate O(n)
+C) Are mereu complexitate O(n²), indiferent de pivot
+D) Nu foloseste metoda Divide et Impera
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Quick Sort imparte vectorul in jurul unui pivot. In cazul mediu, impartirea este relativ echilibrata, iar complexitatea este:
+
+```text
+O(n log n)
+```
+
+In cel mai rau caz, daca pivotul imparte foarte dezechilibrat vectorul, complexitatea poate ajunge la:
+
+```text
+O(n²)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece sortarea prin comparatii nu se poate face in general in O(n).
+* **C** este gresita deoarece in cazul mediu Quick Sort este mai eficient decat O(n²).
+* **D** este gresita deoarece Quick Sort este un exemplu clasic de Divide et Impera.
+
+**Concept verificat:** Divide et Impera, sortare
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 25
+
+Se da recurenta:
+
+```text
+T(n) = T(n/2) + 1
+T(1) = 1
+```
+
+Care este complexitatea?
+
+A) O(1)
+B) O(log n)
+C) O(n)
+D) O(n log n)
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. La fiecare apel, dimensiunea problemei se injumatateste:
+
+```text
+n, n/2, n/4, n/8, ...
+```
+
+Numarul de injumatatiri pana la 1 este:
+
+```text
+log2 n
+```
+
+Deci complexitatea este:
+
+```text
+O(log n)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece numarul de apeluri creste cu `n`.
+* **C** este gresita deoarece problema nu scade cu 1, ci se imparte la 2.
+* **D** este gresita deoarece nu exista cost liniar la fiecare nivel.
+
+**Concept verificat:** Recurente
+**Nivel:** Usor
+
+---
+
+## Intrebarea 26
+
+Se da recurenta:
+
+```text
+T(n) = T(n - 1) + n
+T(1) = 1
+```
+
+Care este complexitatea?
+
+A) O(n)
+B) O(n log n)
+C) O(n²)
+D) O(2^n)
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Desfacem recurenta:
+
+```text
+T(n) = n + (n-1) + (n-2) + ... + 1
+```
+
+Aceasta suma este:
+
+```text
+n(n+1)/2
+```
+
+Prin urmare, complexitatea este:
+
+```text
+O(n²)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece costurile adunate nu sunt constante, ci cresc liniar.
+* **B** este gresita deoarece problema nu se injumatateste.
+* **D** este gresita deoarece exista un singur apel recursiv, nu mai multe ramuri.
+
+**Concept verificat:** Recurente, analiza complexitatii
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 27
+
+Se considera problema gasirii celui mai mare element dintr-un vector cu `n` elemente. Care este complexitatea minima necesara in modelul comparatiilor?
+
+A) O(1)
+B) O(log n)
+C) O(n)
+D) O(n²)
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Pentru a determina sigur maximul, trebuie verificat fiecare element cel putin o data. Daca un element nu este inspectat, el ar putea fi maximul.
+
+Deci complexitatea minima este:
+
+```text
+O(n)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece nu putem afla maximul fara sa citim vectorul.
+* **B** este gresita deoarece vectorul nu este presupus sortat.
+* **D** este gresita deoarece nu este nevoie de compararea tuturor perechilor.
+
+**Concept verificat:** Complexitate minima, algoritmi elementari
+**Nivel:** Usor
+
+---
+
+## Intrebarea 28
+
+In problema activitatilor compatibile, se aleg intervale care nu se suprapun. Care dintre urmatoarele alegeri greedy este garantat optima?
+
+A) Activitatea care incepe prima
+B) Activitatea cu durata cea mai mica
+C) Activitatea care se termina prima
+D) Activitatea care are cel mai mare timp de start
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Alegand activitatea care se termina cel mai devreme, lasam cat mai mult timp disponibil pentru activitatile urmatoare. Aceasta alegere greedy poate fi demonstrata prin argument de schimb.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece o activitate care incepe prima poate dura foarte mult.
+* **B** este gresita deoarece durata mica nu garanteaza compatibilitate maxima.
+* **D** este gresita deoarece alegerea activitatii cu start mare poate elimina multe activitati posibile inaintea ei.
+
+**Concept verificat:** Greedy
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 29
+
+Se considera problema: avem monede de valori `1, 5, 10, 50` si vrem sa platim suma `80` folosind un numar minim de monede. Strategia greedy alege mereu cea mai mare moneda posibila. Cate monede foloseste?
+
+A) 2
+B) 3
+C) 4
+D) 8
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Greedy alege:
+
+```text
+50 + 10 + 10 + 10 = 80
+```
+
+Deci se folosesc 4 monede.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece nu exista doua monede din sistem care sa dea 80.
+* **B** este gresita deoarece cu 3 monede maximele posibile nu pot forma 80 folosind aceste valori.
+* **D** este gresita deoarece 8 monede de 10 ar forma 80, dar greedy alege mai intai 50.
+
+**Concept verificat:** Greedy, problema monedelor
+**Nivel:** Usor
+
+---
+
+## Intrebarea 30
+
+Se considera un algoritm greedy. Care afirmatie este adevarata in general?
+
+A) Greedy garanteaza intotdeauna solutia optima
+B) Greedy alege la fiecare pas o varianta local optima
+C) Greedy verifica toate solutiile posibile
+D) Greedy este intotdeauna mai lent decat backtracking
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Un algoritm greedy construieste solutia pas cu pas, alegand la fiecare etapa varianta care pare cea mai buna local.
+
+Totusi, aceasta strategie nu garanteaza mereu optimul global, decat pentru anumite probleme care au proprietatea alegerii greedy.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece exista probleme unde greedy da raspuns gresit.
+* **C** este gresita deoarece verificarea tuturor solutiilor este specifica brute force/backtracking.
+* **D** este gresita deoarece greedy este de obicei mai rapid decat backtracking.
+
+**Concept verificat:** Greedy, principiu general
+**Nivel:** Usor
+
+---
+
+## Intrebarea 31
+
+Se considera problema determinarii celui mai lung subsir crescator, nu neaparat contiguu, intr-un vector de `n` elemente. O solutie clasica de programare dinamica are complexitatea:
+
+A) O(1)
+B) O(n)
+C) O(n²)
+D) O(2^n)
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. In solutia clasica pentru LIS, definim:
+
+```text
+dp[i] = lungimea celui mai lung subsir crescator care se termina pe pozitia i
+```
+
+Pentru fiecare `i`, verificam toate pozitiile anterioare `j < i`. Deci avem doua parcurgeri imbricate:
+
+```text
+O(n²)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece problema depinde de toate elementele vectorului.
+* **B** este gresita pentru solutia DP clasica, deoarece fiecare pozitie compara cu pozitiile anterioare.
+* **D** este gresita deoarece O(2^n) apare la generarea tuturor subsecventelor, nu la DP.
+
+**Concept verificat:** Programare dinamica
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 32
+
+Se considera urmatoarea relatie de recurenta pentru programare dinamica:
+
+```text
+dp[i] = max(dp[i - 1], dp[i - 2] + v[i])
+```
+
+Aceasta relatie este specifica unei probleme de tip:
+
+A) Alegerea unei submultimi de elemente fara doua elemente adiacente
+B) Cautare binara
+C) Sortare prin interclasare
+D) Generarea tuturor permutarilor
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Relatia arata ca pentru pozitia `i` avem doua optiuni:
+
+```text
+1. nu luam elementul i -> dp[i - 1]
+2. luam elementul i -> dp[i - 2] + v[i]
+```
+
+Daca luam elementul `i`, nu putem lua elementul `i - 1`, deci folosim `dp[i - 2]`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece cautarea binara nu foloseste o astfel de relatie.
+* **C** este gresita deoarece Merge Sort are recurenta de forma `T(n)=2T(n/2)+n`.
+* **D** este gresita deoarece permutarile se genereaza prin backtracking, nu prin aceasta relatie DP.
+
+**Concept verificat:** Programare dinamica, relatie de tranzitie
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 33
+
+Se considera problema drumului minim intr-un graf neponderat. Care algoritm este potrivit pentru a gasi distanta minima de la un nod sursa la toate celelalte noduri?
+
+A) DFS simplu
+B) BFS
+C) Quick Sort
+D) Backtracking pentru toate permutarile
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Intr-un graf neponderat, BFS exploreaza nodurile pe niveluri. Prima data cand ajunge la un nod, a gasit distanta minima in numar de muchii fata de sursa.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece DFS poate merge adanc pe un drum lung si nu garanteaza distanta minima.
+* **C** este gresita deoarece sortarea nu rezolva problema drumului minim.
+* **D** este gresita deoarece ar fi extrem de ineficient si inutil pentru grafuri neponderate.
+
+**Concept verificat:** Algoritmi pe grafuri, BFS
+**Nivel:** Usor
+
+---
+
+## Intrebarea 34
+
+Se considera problema drumului minim intr-un graf cu ponderi nenegative. Care algoritm este potrivit?
+
+A) Dijkstra
+B) Bubble Sort
+C) Cautare liniara
+D) Generarea tuturor submultimilor
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Algoritmul Dijkstra gaseste drumurile minime de la o sursa la toate celelalte noduri intr-un graf cu ponderi nenegative.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece Bubble Sort sorteaza un vector, nu calculeaza drumuri minime.
+* **C** este gresita deoarece cautarea liniara nu ia in calcul structura grafului si costurile.
+* **D** este gresita deoarece generarea tuturor submultimilor nu este metoda potrivita pentru drumuri minime.
+
+**Concept verificat:** Greedy, drumuri minime
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 35
+
+Care este conditia esentiala pentru ca algoritmul Dijkstra sa functioneze corect?
+
+A) Graful sa fie complet
+B) Toate ponderile muchiilor sa fie nenegative
+C) Graful sa nu aiba cicluri
+D) Nodurile sa fie etichetate numeric de la 1 la n
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Dijkstra presupune ca, odata ce un nod are distanta minima stabilita, aceasta nu mai poate fi imbunatatita. Aceasta proprietate este valabila cand toate costurile sunt nenegative.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece Dijkstra functioneaza si pe grafuri incomplete.
+* **C** este gresita deoarece Dijkstra functioneaza si pe grafuri cu cicluri, daca ponderile sunt nenegative.
+* **D** este gresita deoarece etichetele nodurilor nu influenteaza corectitudinea algoritmului.
+
+**Concept verificat:** Dijkstra, greedy
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 36
+
+Se considera problema numararii modurilor de a urca o scara cu `n` trepte, stiind ca la fiecare pas putem urca 1 sau 2 trepte. Relatia corecta de programare dinamica este:
+
+A) dp[n] = dp[n - 1] + dp[n - 2]
+B) dp[n] = dp[n - 1] * dp[n - 2]
+C) dp[n] = dp[n / 2] + 1
+D) dp[n] = n²
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Pentru a ajunge pe treapta `n`, ultimul pas poate veni:
+
+```text
+1. de pe treapta n - 1
+2. de pe treapta n - 2
+```
+
+Deci numarul total de moduri este:
+
+```text
+dp[n] = dp[n - 1] + dp[n - 2]
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece variantele se aduna, nu se inmultesc.
+* **C** este gresita deoarece problema nu se injumatateste.
+* **D** este gresita deoarece nu este o relatie recurenta corecta.
+
+**Concept verificat:** Programare dinamica, Fibonacci
+**Nivel:** Usor
+
+---
+
+## Intrebarea 37
+
+Se considera algoritmul de generare a tuturor submultimilor unei multimi cu `n` elemente. Cate submultimi exista?
+
+A) n
+B) n²
+C) 2^n
+D) n!
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Fiecare element are doua posibilitati:
+
+```text
+1. este inclus in submultime
+2. nu este inclus in submultime
+```
+
+Pentru `n` elemente, numarul total de posibilitati este:
+
+```text
+2 * 2 * ... * 2 = 2^n
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece sunt mai multe submultimi decat elemente.
+* **B** este gresita deoarece numarul de submultimi creste exponential.
+* **D** este gresita deoarece `n!` reprezinta numarul de permutari.
+
+**Concept verificat:** Backtracking, combinatorica
+**Nivel:** Usor
+
+---
+
+## Intrebarea 38
+
+In backtracking, o functie de validare partiala este utila deoarece:
+
+A) Permite eliminarea din timp a ramurilor care nu pot duce la solutii valide
+B) Sorteaza automat solutiile finale
+C) Reduce mereu complexitatea la O(n)
+D) Transforma algoritmul intr-un algoritm greedy
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Validarea partiala verifica daca solutia construita pana la un anumit pas mai poate conduce la o solutie completa valida. Daca nu, acea ramura este taiata.
+
+Aceasta tehnica se numeste pruning.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece validarea nu sorteaza solutii.
+* **C** este gresita deoarece pruning-ul poate reduce timpul practic, dar nu garanteaza O(n).
+* **D** este gresita deoarece algoritmul ramane backtracking, nu devine greedy.
+
+**Concept verificat:** Backtracking, pruning
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 39
+
+Se considera problema asezarii a `n` regine pe o tabla `n x n`, astfel incat sa nu se atace doua cate doua. Ce metoda este folosita in mod natural?
+
+A) Greedy simplu, mereu alegem prima coloana libera
+B) Backtracking
+C) Cautare binara
+D) Sortare prin selectie
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Problema celor `n` regine presupune construirea treptata a unei configuratii. Daca o regina plasata duce la conflict, algoritmul revine si incearca alta pozitie.
+
+Aceasta este o problema clasica de backtracking.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece o alegere greedy nu garanteaza o configuratie valida.
+* **C** este gresita deoarece nu cautam o valoare intr-un vector sortat.
+* **D** este gresita deoarece sortarea nu are legatura cu plasarea reginelor.
+
+**Concept verificat:** Backtracking
+**Nivel:** Usor
+
+---
+
+## Intrebarea 40
+
+Se considera urmatorul algoritm:
+
+```text
+functie f(n):
+    daca n <= 1 atunci returneaza 1
+    returneaza f(n/2) + f(n/2) + n
+```
+
+Care este complexitatea?
+
+A) O(log n)
+B) O(n)
+C) O(n log n)
+D) O(n²)
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Recurenta asociata este:
+
+```text
+T(n) = 2T(n/2) + n
+```
+
+Aceasta este aceeasi forma ca la Merge Sort. La fiecare nivel al arborelui recursiv costul total este `n`, iar numarul de niveluri este `log n`.
+
+Prin urmare:
+
+```text
+O(n log n)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece la fiecare nivel nu avem cost constant, ci cost total `n`.
+* **B** este gresita deoarece sunt `log n` niveluri cu cost total `n`.
+* **D** este gresita deoarece impartirea in jumatati reduce complexitatea sub O(n²).
+
+**Concept verificat:** Recurente, Divide et Impera
+**Nivel:** Mediu
+
+---
+
+# Recapitulare raspunsuri PA 21–40
+
+| Intrebare | Raspuns |
+| --------: | :-----: |
+|        21 |    C    |
+|        22 |    B    |
+|        23 |    B    |
+|        24 |    A    |
+|        25 |    B    |
+|        26 |    C    |
+|        27 |    C    |
+|        28 |    C    |
+|        29 |    C    |
+|        30 |    B    |
+|        31 |    C    |
+|        32 |    A    |
+|        33 |    B    |
+|        34 |    A    |
+|        35 |    B    |
+|        36 |    A    |
+|        37 |    C    |
+|        38 |    A    |
+|        39 |    B    |
+|        40 |    C    |
+
+
+
+# PA – Programarea Algoritmilor
+
+## Set 3: Intrebarile 41–60 din 100
+
+---
+
+## Intrebarea 41
+
+Se considera urmatorul fragment de pseudocod:
+
+```text
+s <- 0
+pentru i <- 1, n executa
+    j <- 1
+    cat timp j <= i executa
+        s <- s + 1
+        j <- j * 2
+```
+
+Care este complexitatea timpului de executie?
+
+A) O(n)
+B) O(n log n)
+C) O(n²)
+D) O(log n)
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Bucla exterioara se executa de `n` ori. Pentru fiecare valoare a lui `i`, bucla interioara il dubleaza pe `j`, deci are complexitate `O(log i)`.
+
+Totalul este:
+
+```text
+log 1 + log 2 + log 3 + ... + log n
+```
+
+Aceasta suma este de ordin:
+
+```text
+O(n log n)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece bucla interioara nu este constanta.
+* **C** este gresita deoarece bucla interioara nu se executa de `i` ori, ci de `log i` ori.
+* **D** este gresita deoarece exista si bucla exterioara care ruleaza de `n` ori.
+
+**Concept verificat:** Complexitatea algoritmilor
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 42
+
+Se considera recurenta:
+
+```text
+T(n) = 4T(n/2) + n
+T(1) = 1
+```
+
+Care este complexitatea?
+
+A) O(n)
+B) O(n log n)
+C) O(n²)
+D) O(2^n)
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Aplicam Teorema Master:
+
+```text
+a = 4
+b = 2
+f(n) = n
+```
+
+Calculam:
+
+```text
+n^(log_b a) = n^(log_2 4) = n²
+```
+
+Cum `f(n) = n` este mai mic decat `n²`, domina partea recursiva.
+
+Rezultatul este:
+
+```text
+O(n²)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece avem 4 apeluri recursive la fiecare nivel.
+* **B** este gresita deoarece aceasta apare la recurenta `2T(n/2) + n`.
+* **D** este gresita deoarece problema se imparte, nu genereaza un arbore exponential de tip `2^n`.
+
+**Concept verificat:** Recurente, Teorema Master
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 43
+
+Se considera problema: se dau `n` obiecte, fiecare cu termen limita si profit. Fiecare obiect necesita o unitate de timp pentru procesare. Se doreste maximizarea profitului total, respectand termenele limita.
+
+O strategie greedy uzuala este:
+
+A) Sortam obiectele crescator dupa profit si le alegem in aceasta ordine
+B) Sortam obiectele descrescator dupa profit si le plasam cat mai tarziu posibil inainte de deadline
+C) Sortam obiectele crescator dupa deadline si le alegem pe toate
+D) Alegem obiectele in ordinea initiala
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Pentru problema job sequencing with deadlines, o strategie greedy este sa alegem mai intai joburile cu profit mare si sa le programam cat mai tarziu posibil inainte de termenul limita. Astfel pastram locurile mai devreme pentru alte joburi.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece alegerea profiturilor mici mai intai poate bloca joburi valoroase.
+* **C** este gresita deoarece nu toate obiectele pot fi alese daca exista conflicte de timp.
+* **D** este gresita deoarece ordinea initiala nu garanteaza profit maxim.
+
+**Concept verificat:** Greedy, planificare cu deadline
+**Nivel:** Greu
+
+---
+
+## Intrebarea 44
+
+Se considera urmatorul vector:
+
+```text
+v = [4, 2, 7, 1, 3]
+```
+
+Care este numarul minim de comparatii necesare pentru a determina simultan minimul si maximul folosind metoda eficienta pe perechi?
+
+A) 4
+B) 6
+C) 8
+D) 10
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Pentru `n = 5`, metoda eficienta de determinare simultana a minimului si maximului are aproximativ:
+
+```text
+3 * (n - 1) / 2
+```
+
+Pentru `n` impar, se poate porni cu primul element ca minim si maxim, apoi se compara perechile ramase.
+
+Avem doua perechi: `(2, 7)` si `(1, 3)`. Pentru fiecare pereche:
+
+```text
+1 comparatie intre elementele perechii
+1 comparatie cu minimul
+1 comparatie cu maximul
+```
+
+Total:
+
+```text
+2 * 3 = 6 comparatii
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece 4 comparatii ajung pentru minim sau maxim separat, nu pentru ambele eficient.
+* **C** este gresita deoarece ar fi metoda mai simpla: fiecare element comparat cu minimul si maximul.
+* **D** este gresita deoarece este mai mult decat necesar.
+
+**Concept verificat:** Divide et Impera / optimizare prin comparatii
+**Nivel:** Greu
+
+---
+
+## Intrebarea 45
+
+Se considera problema calculului coeficientilor binomiali `C(n, k)`. Relatia corecta de programare dinamica este:
+
+A) `C(n, k) = C(n - 1, k - 1) + C(n - 1, k)`
+B) `C(n, k) = C(n - 1, k) * C(n - 1, k - 1)`
+C) `C(n, k) = C(n / 2, k) + 1`
+D) `C(n, k) = n + k`
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Coeficientii binomiali respecta relatia lui Pascal:
+
+```text
+C(n, k) = C(n - 1, k - 1) + C(n - 1, k)
+```
+
+Aceasta relatie spune ca putem alege un element fix sau nu il putem alege.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece numarul de combinatii se obtine prin suma celor doua cazuri, nu prin produs.
+* **C** este gresita deoarece problema nu se reduce prin injumatatire.
+* **D** este gresita deoarece `n + k` nu are legatura cu formula combinatorica.
+
+**Concept verificat:** Programare dinamica, combinari
+**Nivel:** Usor
+
+---
+
+## Intrebarea 46
+
+Se considera urmatorul fragment:
+
+```text
+pentru i <- 1, n executa
+    pentru j <- 1, n executa
+        pentru k <- 1, 10 executa
+            x <- x + 1
+```
+
+Care este complexitatea timpului de executie?
+
+A) O(n)
+B) O(n²)
+C) O(n³)
+D) O(10^n)
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Primele doua bucle se executa de `n` ori fiecare, deci dau `n * n = n²`.
+
+A treia bucla se executa mereu de 10 ori, adica un numar constant. Constantele se elimina in notatia Big-O.
+
+```text
+O(n * n * 10) = O(n²)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece avem doua bucle dependente de `n`.
+* **C** este gresita deoarece a treia bucla nu merge pana la `n`, ci pana la 10.
+* **D** este gresita deoarece nu exista crestere exponentiala.
+
+**Concept verificat:** Complexitate, eliminarea constantelor
+**Nivel:** Usor
+
+---
+
+## Intrebarea 47
+
+Se considera problema determinarii celui mai lung subsir comun dintre doua siruri de lungimi `n` si `m`. Solutia clasica de programare dinamica are complexitatea:
+
+A) O(n + m)
+B) O(n log m)
+C) O(n * m)
+D) O(2^(n+m))
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Pentru LCS, se construieste un tabel `dp` cu `n + 1` linii si `m + 1` coloane.
+
+Fiecare pozitie `dp[i][j]` foloseste informatii din pozitii anterioare, iar numarul total de stari este:
+
+```text
+n * m
+```
+
+Deci complexitatea este:
+
+```text
+O(n * m)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece nu este suficienta o simpla parcurgere a celor doua siruri.
+* **B** este gresita deoarece nu se face cautare binara.
+* **D** este complexitatea unei abordari brute force, nu a solutiei DP clasice.
+
+**Concept verificat:** Programare dinamica, LCS
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 48
+
+Se considera un algoritm de tip backtracking pentru generarea tuturor aranjamentelor de `n` elemente luate cate `k`.
+
+Cate solutii pot exista?
+
+A) `C(n, k)`
+B) `n^k`
+C) `n! / (n-k)!`
+D) `2^n`
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Aranjamentele tin cont de ordine. Numarul de aranjamente de `n` elemente luate cate `k` este:
+
+```text
+A(n, k) = n! / (n-k)!
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece `C(n, k)` reprezinta combinari, unde ordinea nu conteaza.
+* **B** ar fi corecta daca am permite repetarea elementelor, dar la aranjamentele standard elementele sunt distincte si nu se repeta.
+* **D** reprezinta numarul de submultimi ale unei multimi cu `n` elemente.
+
+**Concept verificat:** Backtracking, combinatorica
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 49
+
+Se considera urmatorul algoritm:
+
+```text
+functie f(n):
+    daca n <= 1 returneaza 1
+    returneaza f(n - 1) + f(n - 1)
+```
+
+Care este complexitatea timpului de executie?
+
+A) O(n)
+B) O(n²)
+C) O(log n)
+D) O(2^n)
+
+**Raspuns corect: D**
+
+**Explicatie:**
+
+Varianta **D** este corecta. La fiecare apel, functia face doua apeluri recursive de dimensiune `n - 1`.
+
+Recurenta este:
+
+```text
+T(n) = 2T(n - 1) + O(1)
+```
+
+Aceasta duce la o crestere exponentiala:
+
+```text
+O(2^n)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece nu exista un singur apel recursiv, ci doua.
+* **B** este gresita deoarece numarul de apeluri creste mai repede decat patratic.
+* **C** este gresita deoarece dimensiunea nu se injumatateste.
+
+**Concept verificat:** Recursivitate exponentiala
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 50
+
+Se dau monedele:
+
+```text
+1, 4, 5
+```
+
+Pentru suma `8`, strategia greedy care alege mereu cea mai mare moneda posibila produce:
+
+A) `4 + 4`, adica 2 monede
+B) `5 + 1 + 1 + 1`, adica 4 monede
+C) `1 + 1 + 1 + 1 + 1 + 1 + 1 + 1`, adica 8 monede
+D) Nu poate forma suma 8
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Greedy alege mai intai moneda 5, deoarece este cea mai mare moneda care nu depaseste suma 8. Raman 3, care pot fi formati doar cu monede de 1.
+
+Rezultatul greedy este:
+
+```text
+5 + 1 + 1 + 1 = 8
+```
+
+adica 4 monede.
+
+Observatie importanta: solutia optima este `4 + 4`, adica 2 monede. Deci greedy nu este optim pentru acest sistem de monede.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este solutia optima, dar nu este solutia produsa de greedy.
+* **C** este gresita deoarece greedy alege moneda 5, nu doar monede de 1.
+* **D** este gresita deoarece suma 8 poate fi formata.
+
+**Concept verificat:** Greedy, contraexemplu
+**Nivel:** Greu
+
+---
+
+## Intrebarea 51
+
+In programarea dinamica, tehnica memoization presupune:
+
+A) Sortarea datelor inainte de procesare
+B) Memorarea rezultatelor subproblemelor pentru a evita recalcularea lor
+C) Alegerea celei mai bune variante locale la fiecare pas
+D) Generarea tuturor solutiilor posibile
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Memoization inseamna ca rezultatul unei subprobleme este salvat dupa prima calculare. Daca aceeasi subproblema apare din nou, rezultatul este luat direct din memorie.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece sortarea nu este esenta memoization-ului.
+* **C** descrie metoda greedy.
+* **D** descrie brute force sau backtracking, nu memoization.
+
+**Concept verificat:** Programare dinamica, memoization
+**Nivel:** Usor
+
+---
+
+## Intrebarea 52
+
+Se considera problema gasirii sumei maxime intr-un triunghi de numere:
+
+```text
+       5
+      9 6
+     4 6 8
+    0 7 1 5
+```
+
+La fiecare pas se poate merge pe linia urmatoare fie pe aceeasi coloana, fie pe coloana imediat urmatoare. Care este suma maxima?
+
+A) 20
+B) 25
+C) 27
+D) 30
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Calculam traseele posibile sau aplicam programare dinamica.
+
+Un traseu maxim este:
+
+```text
+5 -> 9 -> 6 -> 7
+```
+
+Suma este:
+
+```text
+5 + 9 + 6 + 7 = 27
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este prea mica; exista trasee cu suma mai mare.
+* **B** este aproape, dar nu este maximul.
+* **D** este imposibila pentru acest triunghi respectand regulile de deplasare.
+
+**Concept verificat:** Programare dinamica pe triunghi
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 53
+
+Se considera urmatorul fragment:
+
+```text
+pentru i <- 1, n executa
+    pentru j <- 1, n executa
+        daca i = j atunci
+            afiseaza i
+```
+
+Care este complexitatea timpului de executie?
+
+A) O(n)
+B) O(n log n)
+C) O(n²)
+D) O(1)
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Chiar daca afisarea se face doar cand `i = j`, conditia este verificata pentru toate perechile `(i, j)`.
+
+Avem:
+
+```text
+n * n = n²
+```
+
+verificari.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece numarul de afisari este `n`, dar numarul de verificari este `n²`.
+* **B** este gresita deoarece nu exista o crestere logaritmica.
+* **D** este gresita deoarece algoritmul depinde de `n`.
+
+**Concept verificat:** Complexitate, diferenta intre verificari si afisari
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 54
+
+Se considera algoritmul Merge Sort. Etapa de interclasare a doua siruri sortate, cu lungimi totale `n`, are complexitatea:
+
+A) O(1)
+B) O(log n)
+C) O(n)
+D) O(n²)
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Interclasarea a doua siruri sortate presupune parcurgerea elementelor celor doua siruri si plasarea lor in ordine.
+
+Fiecare element este analizat cel mult o data, deci complexitatea este:
+
+```text
+O(n)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece trebuie prelucrate elementele.
+* **B** este gresita deoarece nu se injumatateste problema in etapa de interclasare.
+* **D** este gresita deoarece nu se compara fiecare element cu toate celelalte.
+
+**Concept verificat:** Divide et Impera, Merge Sort
+**Nivel:** Usor
+
+---
+
+## Intrebarea 55
+
+Se considera o problema rezolvata prin backtracking. Daca la fiecare dintre cele `n` niveluri exista cel mult 3 alegeri, atunci numarul maxim de ramuri generate este de ordin:
+
+A) O(n)
+B) O(n³)
+C) O(3^n)
+D) O(log n)
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Daca la fiecare nivel exista cel mult 3 alegeri si avem `n` niveluri, numarul total de posibilitati poate ajunge la:
+
+```text
+3 * 3 * ... * 3 = 3^n
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece numarul de combinatii creste mult mai repede.
+* **B** este gresita deoarece `n³` inseamna crestere polinomiala, nu exponentiala.
+* **D** este gresita deoarece nu exista injumatatire a problemei.
+
+**Concept verificat:** Backtracking, complexitate exponentiala
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 56
+
+Se considera problema selectarii unui numar maxim de activitati compatibile. Activitatile sunt:
+
+```text
+A1: [1, 4]
+A2: [3, 5]
+A3: [0, 6]
+A4: [5, 7]
+A5: [8, 9]
+A6: [5, 9]
+```
+
+Folosind strategia greedy corecta, cate activitati se pot selecta?
+
+A) 2
+B) 3
+C) 4
+D) 5
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Sortam activitatile dupa timpul de terminare:
+
+```text
+A1: [1, 4]
+A2: [3, 5]
+A3: [0, 6]
+A4: [5, 7]
+A5: [8, 9]
+A6: [5, 9]
+```
+
+Alegem:
+
+```text
+A1 [1, 4]
+A4 [5, 7]
+A5 [8, 9]
+```
+
+Deci se pot selecta 3 activitati compatibile.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece putem selecta cel putin 3.
+* **C** este gresita deoarece nu exista 4 activitati care sa nu se suprapuna.
+* **D** este gresita deoarece este imposibil sa alegem 5 activitati compatibile din aceste intervale.
+
+**Concept verificat:** Greedy, activitati compatibile
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 57
+
+Se considera problema determinarii numarului minim de monede pentru o suma `S`, folosind monede cu valori arbitrare. O solutie sigura pentru toate sistemele de monede este:
+
+A) Greedy, mereu moneda cea mai mare
+B) Programare dinamica
+C) Alegerea monedei celei mai mici
+D) Cautare binara
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Pentru sisteme arbitrare de monede, greedy nu garanteaza intotdeauna numarul minim de monede. Programarea dinamica poate calcula optimul pentru fiecare suma de la `0` la `S`.
+
+O relatie posibila este:
+
+```text
+dp[x] = 1 + min(dp[x - moneda])
+```
+
+pentru toate monedele care nu depasesc suma `x`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece greedy poate da solutii neoptime.
+* **C** este gresita deoarece moneda cea mai mica poate produce foarte multe monede.
+* **D** este gresita deoarece cautarea binara nu construieste combinatii de monede.
+
+**Concept verificat:** Programare dinamica, coin change
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 58
+
+Se considera urmatorul pseudocod:
+
+```text
+functie f(n):
+    daca n <= 1 atunci returneaza 1
+    x <- f(n/2)
+    y <- f(n/2)
+    pentru i <- 1, n executa
+        afiseaza i
+    returneaza x + y
+```
+
+Care este complexitatea timpului de executie?
+
+A) O(n)
+B) O(log n)
+C) O(n log n)
+D) O(n²)
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Recurenta este:
+
+```text
+T(n) = 2T(n/2) + O(n)
+```
+
+La fiecare nivel al recursiei, costul total al buclelor este `O(n)`, iar numarul de niveluri este `O(log n)`.
+
+Deci totalul este:
+
+```text
+O(n log n)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece exista mai multe niveluri recursive.
+* **B** este gresita deoarece fiecare nivel are cost liniar.
+* **D** este gresita deoarece impartirea problemei impiedica o crestere patratic pura.
+
+**Concept verificat:** Recurente, Divide et Impera
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 59
+
+Se considera urmatorul pseudocod pentru generarea submultimilor:
+
+```text
+functie gen(k):
+    daca k = n + 1 atunci
+        afiseaza solutia
+    altfel
+        x[k] <- 0
+        gen(k + 1)
+        x[k] <- 1
+        gen(k + 1)
+```
+
+Cate solutii sunt afisate?
+
+A) n
+B) n²
+C) 2^n
+D) n!
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Pentru fiecare pozitie `k`, exista doua alegeri:
+
+```text
+0 = elementul nu este inclus
+1 = elementul este inclus
+```
+
+Pentru `n` elemente, numarul total de combinatii binare este:
+
+```text
+2^n
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece fiecare element genereaza doua posibilitati, nu una.
+* **B** este gresita deoarece numarul creste exponential, nu patratic.
+* **D** este gresita deoarece `n!` reprezinta permutari, nu submultimi.
+
+**Concept verificat:** Backtracking, submultimi
+**Nivel:** Usor
+
+---
+
+## Intrebarea 60
+
+Se considera urmatorul fragment:
+
+```text
+i <- n
+cat timp i > 1 executa
+    pentru j <- 1, n executa
+        afiseaza i, j
+    i <- i / 2
+```
+
+Care este complexitatea timpului de executie?
+
+A) O(log n)
+B) O(n)
+C) O(n log n)
+D) O(n²)
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Bucla `cat timp` se executa de aproximativ `log n` ori, deoarece `i` se injumatateste la fiecare pas.
+
+Pentru fiecare executie a buclei externe, bucla `pentru j` se executa de `n` ori.
+
+Total:
+
+```text
+O(n * log n)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece ignora bucla interioara de `n` pasi.
+* **B** este gresita deoarece bucla exterioara se repeta logaritmic.
+* **D** este gresita deoarece bucla exterioara nu se executa de `n` ori.
+
+**Concept verificat:** Complexitate combinata liniar-logaritmica
+**Nivel:** Mediu
+
+---
+
+# Recapitulare raspunsuri PA 41–60
+
+| Intrebare | Raspuns |
+| --------: | :-----: |
+|        41 |    B    |
+|        42 |    C    |
+|        43 |    B    |
+|        44 |    B    |
+|        45 |    A    |
+|        46 |    B    |
+|        47 |    C    |
+|        48 |    C    |
+|        49 |    D    |
+|        50 |    B    |
+|        51 |    B    |
+|        52 |    C    |
+|        53 |    C    |
+|        54 |    C    |
+|        55 |    C    |
+|        56 |    B    |
+|        57 |    B    |
+|        58 |    C    |
+|        59 |    C    |
+|        60 |    C    |
+
+
+# PA – Programarea Algoritmilor
+
+## Set 4: Intrebarile 61–80 din 100
+
+---
+
+## Intrebarea 61
+
+Se considera urmatorul fragment de pseudocod:
+
+```text
+s <- 0
+pentru i <- 1, n executa
+    pentru j <- 1, n executa
+        daca j mod i = 0 atunci
+            s <- s + 1
+```
+
+Care este complexitatea timpului de executie?
+
+A) O(n)
+B) O(n log n)
+C) O(n²)
+D) O(2^n)
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta deoarece, indiferent de cate ori conditia `j mod i = 0` este adevarata, ea este verificata pentru fiecare pereche `(i, j)`.
+
+Avem doua bucle imbricate, fiecare de la `1` la `n`:
+
+```text
+n * n = n²
+```
+
+Deci complexitatea este `O(n²)`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece algoritmul nu face o singura parcurgere.
+* **B** este gresita deoarece nu apare o injumatatire sau multiplicare logaritmica.
+* **D** este gresita deoarece nu exista generare exponentiala de posibilitati.
+
+**Concept verificat:** Complexitate, bucle imbricate
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 62
+
+Se considera urmatorul fragment:
+
+```text
+s <- 0
+pentru i <- 1, n executa
+    j <- i
+    cat timp j <= n executa
+        s <- s + 1
+        j <- j + i
+```
+
+Care este complexitatea timpului de executie?
+
+A) O(n)
+B) O(n log n)
+C) O(n²)
+D) O(log n)
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Pentru un `i` fix, variabila `j` ia valori:
+
+```text
+i, 2i, 3i, 4i, ...
+```
+
+pana la `n`. Deci bucla interioara se executa aproximativ `n/i` ori.
+
+Totalul este:
+
+```text
+n/1 + n/2 + n/3 + ... + n/n
+```
+
+Adica:
+
+```text
+n * (1 + 1/2 + 1/3 + ... + 1/n)
+```
+
+Suma armonica este de ordin `log n`, deci complexitatea este:
+
+```text
+O(n log n)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece totalul depaseste o simpla parcurgere.
+* **C** este gresita deoarece bucla interioara nu se executa de `n` ori pentru fiecare `i`.
+* **D** este gresita deoarece exista o bucla exterioara de `n` pasi.
+
+**Concept verificat:** Complexitate, suma armonica
+**Nivel:** Greu
+
+---
+
+## Intrebarea 63
+
+Se considera vectorul:
+
+```text
+v = [3, -2, 5, -1, 6, -3]
+```
+
+Care este suma maxima a unei subsecvente contigue?
+
+A) 8
+B) 10
+C) 11
+D) 14
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Subsecventa contigua cu suma maxima este:
+
+```text
+3, -2, 5, -1, 6
+```
+
+Suma este:
+
+```text
+3 - 2 + 5 - 1 + 6 = 11
+```
+
+Aceasta este problema sumei maxime a unei subsecvente contigue, rezolvabila eficient cu algoritmul lui Kadane in `O(n)`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este o suma posibila, dar nu maxima.
+* **B** este aproape, dar exista suma 11.
+* **D** este gresita deoarece suma tuturor elementelor este `8`, iar nu exista subsecventa contigua cu suma 14.
+
+**Concept verificat:** Programare dinamica, Kadane
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 64
+
+Se considera problema calculului lui `a^n`. Care metoda este mai eficienta pentru valori mari ale lui `n`?
+
+A) Inmultirea lui `a` cu el insusi de `n` ori
+B) Exponentiere rapida prin injumatatirea exponentului
+C) Sortarea valorilor intermediare
+D) Backtracking
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Exponentierea rapida foloseste ideea:
+
+```text
+a^n = (a^(n/2))^2, daca n este par
+a^n = a * a^(n-1), daca n este impar
+```
+
+Prin injumatatirea exponentului, complexitatea devine:
+
+```text
+O(log n)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este corecta ca rezultat, dar are complexitate `O(n)`, deci este mai lenta.
+* **C** este gresita deoarece sortarea nu ajuta la calculul puterii.
+* **D** este gresita deoarece nu avem o problema de cautare a solutiilor.
+
+**Concept verificat:** Divide et Impera, exponentiere rapida
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 65
+
+Se considera urmatorul algoritm recursiv:
+
+```text
+functie f(n):
+    daca n <= 1 atunci returneaza 1
+    returneaza f(n / 3) + 1
+```
+
+Care este complexitatea?
+
+A) O(1)
+B) O(log n)
+C) O(n)
+D) O(n log n)
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. La fiecare apel, valoarea lui `n` se imparte la 3:
+
+```text
+n, n/3, n/9, n/27, ...
+```
+
+Numarul de pasi pana cand ajungem la 1 este `log3 n`.
+
+In notatia Big-O, baza logaritmului nu conteaza, deci:
+
+```text
+O(log n)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece numarul de apeluri creste cu `n`.
+* **C** este gresita deoarece nu scadem cu 1, ci impartim la 3.
+* **D** este gresita deoarece nu exista cost liniar la fiecare nivel.
+
+**Concept verificat:** Recursivitate, complexitate logaritmica
+**Nivel:** Usor
+
+---
+
+## Intrebarea 66
+
+Se considera sirul:
+
+```text
+v = [10, 22, 9, 33, 21, 50, 41, 60]
+```
+
+Care este lungimea celui mai lung subsir crescator, nu neaparat contiguu?
+
+A) 3
+B) 4
+C) 5
+D) 6
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Un subsir crescator de lungime 5 este:
+
+```text
+10, 22, 33, 50, 60
+```
+
+sau:
+
+```text
+10, 22, 33, 41, 60
+```
+
+Nu trebuie ca elementele sa fie consecutive in vector, ci doar sa respecte ordinea si sa fie crescatoare.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece exista subsiruri crescatoare mai lungi.
+* **B** este gresita deoarece putem construi un subsir de lungime 5.
+* **D** este gresita deoarece nu exista 6 elemente in ordine crescatoare in acest vector.
+
+**Concept verificat:** Programare dinamica, LIS
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 67
+
+Se considera problema alegerii activitatilor compatibile:
+
+```text
+A1: [0, 2]
+A2: [1, 4]
+A3: [3, 5]
+A4: [4, 7]
+A5: [6, 8]
+A6: [8, 9]
+```
+
+Folosind strategia greedy corecta, care este o selectie maxima?
+
+A) A2, A4, A6
+B) A1, A3, A5, A6
+C) A1, A2, A3
+D) A3, A4, A5
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Strategia greedy corecta alege activitatea care se termina cel mai devreme.
+
+Alegem:
+
+```text
+A1: [0, 2]
+A3: [3, 5]
+A5: [6, 8]
+A6: [8, 9]
+```
+
+Aceste activitati nu se suprapun si sunt 4 la numar.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** contine doar 3 activitati, deci nu este maxima.
+* **C** este gresita deoarece A1 si A2 se suprapun.
+* **D** este gresita deoarece A3 si A4 se suprapun, iar A4 si A5 se suprapun.
+
+**Concept verificat:** Greedy, activitati compatibile
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 68
+
+Se considera problema rucsacului 0/1. Avem obiectele:
+
+```text
+Obiect 1: greutate 2, valoare 3
+Obiect 2: greutate 3, valoare 4
+Obiect 3: greutate 4, valoare 5
+Obiect 4: greutate 5, valoare 8
+```
+
+Capacitatea rucsacului este `5`. Care este valoarea maxima ce poate fi obtinuta?
+
+A) 5
+B) 7
+C) 8
+D) 9
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Putem lua obiectul 4, care are greutate 5 si valoare 8.
+
+Alte combinatii posibile:
+
+```text
+Obiect 1 + Obiect 2 = greutate 5, valoare 7
+Obiect 3 = greutate 4, valoare 5
+Obiect 2 = greutate 3, valoare 4
+```
+
+Valoarea maxima este deci 8.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este valoarea obiectului 3, dar nu este maxima.
+* **B** este valoarea obiectelor 1 si 2, dar exista valoarea 8.
+* **D** este imposibila pentru capacitatea 5 cu aceste obiecte.
+
+**Concept verificat:** Programare dinamica, rucsac 0/1
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 69
+
+Se considera problema rucsacului fractionar. Avem obiectele:
+
+```text
+Obiect 1: greutate 10, valoare 60
+Obiect 2: greutate 20, valoare 100
+Obiect 3: greutate 30, valoare 120
+```
+
+Capacitatea rucsacului este 50. Care este valoarea maxima obtinuta prin greedy fractionar?
+
+A) 160
+B) 180
+C) 220
+D) 240
+
+**Raspuns corect: D**
+
+**Explicatie:**
+
+Varianta **D** este corecta. Calculam raportul valoare/greutate:
+
+```text
+Obiect 1: 60/10 = 6
+Obiect 2: 100/20 = 5
+Obiect 3: 120/30 = 4
+```
+
+Alegem mai intai obiectul 1 si obiectul 2:
+
+```text
+greutate = 10 + 20 = 30
+valoare = 60 + 100 = 160
+```
+
+Mai raman 20 unitati de greutate. Luam `20/30` din obiectul 3:
+
+```text
+valoare = (20/30) * 120 = 80
+```
+
+Valoarea totala:
+
+```text
+160 + 80 = 240
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** ar fi valoarea obiectelor 1 si 2, dar nu foloseste toata capacitatea.
+* **B** si **C** sunt valori mai mici decat maximul obtinut prin fractionare.
+* **D** respecta exact ordinea descrescatoare a raportului valoare/greutate.
+
+**Concept verificat:** Greedy, rucsac fractionar
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 70
+
+Se considera urmatorul pseudocod:
+
+```text
+functie f(n):
+    daca n = 0 atunci returneaza
+    pentru i <- 1, n executa
+        afiseaza i
+    f(n - 1)
+```
+
+Care este complexitatea timpului de executie?
+
+A) O(n)
+B) O(n log n)
+C) O(n²)
+D) O(2^n)
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. La primul apel se executa o bucla de `n` pasi, apoi una de `n-1`, apoi de `n-2` etc.
+
+Totalul este:
+
+```text
+n + (n - 1) + (n - 2) + ... + 1 = n(n+1)/2
+```
+
+Deci complexitatea este:
+
+```text
+O(n²)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece nu exista doar o singura bucla de `n` pasi.
+* **B** este gresita deoarece problema nu se injumatateste.
+* **D** este gresita deoarece exista un singur apel recursiv, nu ramificare exponentiala.
+
+**Concept verificat:** Recursivitate, suma aritmetica
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 71
+
+Se considera urmatorul algoritm:
+
+```text
+functie f(n):
+    daca n <= 1 atunci returneaza 1
+    returneaza f(n - 1) + f(n - 2)
+```
+
+Fara memoization, complexitatea timpului de executie este aproximativ:
+
+A) O(log n)
+B) O(n)
+C) O(n²)
+D) O(2^n)
+
+**Raspuns corect: D**
+
+**Explicatie:**
+
+Varianta **D** este corecta. Algoritmul calculeaza Fibonacci recursiv naiv. Aceleasi valori sunt recalculate de multe ori.
+
+De exemplu, pentru `f(5)`, se calculeaza `f(3)` in mai multe ramuri.
+
+Complexitatea este exponentiala, aproximativ:
+
+```text
+O(2^n)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece problema nu se injumatateste.
+* **B** ar fi posibila cu programare dinamica, nu cu recursivitate naiva.
+* **C** este prea mica pentru numarul de apeluri generate.
+
+**Concept verificat:** Recursivitate exponentiala, Fibonacci
+**Nivel:** Usor
+
+---
+
+## Intrebarea 72
+
+Daca algoritmul Fibonacci din intrebarea anterioara este modificat astfel incat rezultatele intermediare sa fie memorate, complexitatea devine:
+
+A) O(1)
+B) O(log n)
+C) O(n)
+D) O(n²)
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Cu memoization, fiecare valoare `f(0), f(1), ..., f(n)` este calculata o singura data.
+
+Astfel, in loc sa avem foarte multe recalculari, avem `n + 1` subprobleme distincte.
+
+Complexitatea devine:
+
+```text
+O(n)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece trebuie calculate mai multe valori.
+* **B** este gresita deoarece nu se injumatateste problema.
+* **D** este gresita deoarece nu avem doua bucle imbricate sau tabel patratic.
+
+**Concept verificat:** Programare dinamica, memoization
+**Nivel:** Usor
+
+---
+
+## Intrebarea 73
+
+Se considera problema determinarii unui drum de la coltul stanga-sus la coltul dreapta-jos intr-o matrice `n x m`, avand voie sa ne deplasam doar in jos sau la dreapta. Cate drumuri exista, in general, daca nu exista obstacole?
+
+A) `n + m`
+B) `n * m`
+C) `C(n + m - 2, n - 1)`
+D) `2^(n*m)`
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Pentru a ajunge din coltul stanga-sus in coltul dreapta-jos, trebuie sa facem:
+
+```text
+n - 1 pasi in jos
+m - 1 pasi la dreapta
+```
+
+In total:
+
+```text
+n + m - 2 pasi
+```
+
+Trebuie sa alegem pozitiile celor `n - 1` pasi in jos, deci:
+
+```text
+C(n + m - 2, n - 1)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece numarul de drumuri nu este doar suma dimensiunilor.
+* **B** reprezinta numarul de celule, nu numarul de drumuri.
+* **D** este prea mare si nu descrie restrictia de deplasare doar jos/dreapta.
+
+**Concept verificat:** Combinatorica, DP pe matrice
+**Nivel:** Greu
+
+---
+
+## Intrebarea 74
+
+Se considera urmatoarea matrice de costuri:
+
+```text
+1  3  1
+1  5  1
+4  2  1
+```
+
+Pornind din coltul stanga-sus si ajungand in coltul dreapta-jos, avand voie doar jos sau dreapta, care este suma minima a unui drum?
+
+A) 5
+B) 7
+C) 9
+D) 11
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Un drum minim este:
+
+```text
+1 -> 3 -> 1 -> 1 -> 1
+```
+
+Suma este:
+
+```text
+1 + 3 + 1 + 1 + 1 = 7
+```
+
+Se poate verifica prin programare dinamica:
+
+```text
+dp[i][j] = cost[i][j] + min(dp[i-1][j], dp[i][j-1])
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este imposibila deoarece orice drum contine 5 celule, iar suma minima nu poate ajunge la 5 cu aceasta matrice.
+* **C** este o suma posibila, dar nu minima.
+* **D** este mai mare decat minimul.
+
+**Concept verificat:** Programare dinamica pe matrice
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 75
+
+Se considera urmatoarea problema: se dau `n` numere si se cere sa se afiseze toate combinarile de `k` elemente. Ce metoda este naturala?
+
+A) Backtracking
+B) Cautare binara
+C) Dijkstra
+D) Merge Sort
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Generarea combinarilor se face natural prin backtracking, alegand elementele pe rand si respectand ordinea pentru a evita duplicatele.
+
+Pentru combinari, ordinea elementelor nu conteaza.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece cautarea binara cauta o valoare intr-un sir sortat.
+* **C** este gresita deoarece Dijkstra rezolva drumuri minime in grafuri cu ponderi nenegative.
+* **D** este gresita deoarece Merge Sort sorteaza, nu genereaza combinari.
+
+**Concept verificat:** Backtracking, combinari
+**Nivel:** Usor
+
+---
+
+## Intrebarea 76
+
+Cate combinari de 5 elemente luate cate 2 exista?
+
+A) 5
+B) 10
+C) 20
+D) 25
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Numarul de combinari este:
+
+```text
+C(5, 2) = 5! / (2! * 3!)
+```
+
+Calculam:
+
+```text
+C(5, 2) = (5 * 4) / 2 = 10
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este prea mic; ar insemna alegerea unui singur element.
+* **C** ar fi numarul de aranjamente `A(5, 2)`, unde ordinea conteaza.
+* **D** ar aparea daca am avea 5 optiuni pentru prima pozitie si 5 pentru a doua cu repetitie, dar nu este cazul.
+
+**Concept verificat:** Backtracking, combinatorica
+**Nivel:** Usor
+
+---
+
+## Intrebarea 77
+
+Se considera problema generarii tuturor sirurilor binare de lungime `n` care nu contin doua valori de `1` consecutive. Pentru `n = 3`, cate siruri valide exista?
+
+A) 3
+B) 4
+C) 5
+D) 8
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Sirurile binare de lungime 3 sunt:
+
+```text
+000
+001
+010
+011
+100
+101
+110
+111
+```
+
+Eliminam sirurile care contin `11`:
+
+```text
+011
+110
+111
+```
+
+Raman:
+
+```text
+000, 001, 010, 100, 101
+```
+
+Deci sunt 5 siruri valide.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este prea mic.
+* **B** omite un sir valid.
+* **D** reprezinta toate sirurile binare de lungime 3, fara restrictie.
+
+**Concept verificat:** Backtracking cu restrictii
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 78
+
+Se considera problema gasirii celui mai mare divizor comun al numerelor `a` si `b`. Algoritmul lui Euclid foloseste relatia:
+
+A) `cmmdc(a, b) = cmmdc(b, a mod b)`
+B) `cmmdc(a, b) = a + b`
+C) `cmmdc(a, b) = a * b`
+D) `cmmdc(a, b) = cmmdc(a - 1, b - 1)`
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Algoritmul lui Euclid se bazeaza pe faptul ca:
+
+```text
+cmmdc(a, b) = cmmdc(b, a mod b)
+```
+
+pana cand `b = 0`.
+
+Atunci rezultatul este `a`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece suma numerelor nu da cmmdc.
+* **C** este gresita deoarece produsul numerelor nu da cmmdc.
+* **D** este gresita deoarece scaderea simultana cu 1 nu pastreaza in general cmmdc-ul.
+
+**Concept verificat:** Recursivitate, algoritmul lui Euclid
+**Nivel:** Usor
+
+---
+
+## Intrebarea 79
+
+Care este complexitatea algoritmului lui Euclid folosind operatia modulo?
+
+A) O(1)
+B) O(log min(a, b))
+C) O(a * b)
+D) O(2^n)
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Algoritmul lui Euclid reduce rapid dimensiunea numerelor. In cel mai rau caz, comportamentul este legat de numere consecutive Fibonacci, iar numarul de pasi este logaritmic in valoarea mai mica.
+
+Complexitatea este:
+
+```text
+O(log min(a, b))
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece numarul de pasi depinde de valori.
+* **C** este gresita deoarece algoritmul nu verifica toate perechile de valori.
+* **D** este gresita deoarece nu exista ramificare exponentiala.
+
+**Concept verificat:** Algoritmul lui Euclid, complexitate
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 80
+
+Se considera urmatorul algoritm:
+
+```text
+functie f(n):
+    daca n <= 1 atunci returneaza 1
+    pentru i <- 1, n executa
+        afiseaza i
+    returneaza f(n/2) + f(n/2) + f(n/2)
+```
+
+Care este complexitatea timpului de executie?
+
+A) O(n)
+B) O(n log n)
+C) O(n^log2 3)
+D) O(n²)
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Recurenta este:
+
+```text
+T(n) = 3T(n/2) + n
+```
+
+Aplicam Teorema Master:
+
+```text
+a = 3
+b = 2
+f(n) = n
+```
+
+Calculam:
+
+```text
+n^(log_b a) = n^(log2 3) ≈ n^1.585
+```
+
+Deoarece `n` este mai mic decat `n^log2 3`, domina partea recursiva.
+
+Deci:
+
+```text
+T(n) = O(n^log2 3)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece exista trei apeluri recursive.
+* **B** ar fi corecta pentru `2T(n/2) + n`, nu pentru `3T(n/2) + n`.
+* **D** este prea mare; complexitatea este subpatratica, aproximativ `n^1.585`.
+
+**Concept verificat:** Recurente, Teorema Master
+**Nivel:** Greu
+
+---
+
+# Recapitulare raspunsuri PA 61–80
+
+| Intrebare | Raspuns |
+| --------: | :-----: |
+|        61 |    C    |
+|        62 |    B    |
+|        63 |    C    |
+|        64 |    B    |
+|        65 |    B    |
+|        66 |    C    |
+|        67 |    B    |
+|        68 |    C    |
+|        69 |    D    |
+|        70 |    C    |
+|        71 |    D    |
+|        72 |    C    |
+|        73 |    C    |
+|        74 |    B    |
+|        75 |    A    |
+|        76 |    B    |
+|        77 |    C    |
+|        78 |    A    |
+|        79 |    B    |
+|        80 |    C    |
+
+
+# PA – Programarea Algoritmilor
+
+## Set 5: Intrebarile 81–100 din 100
+
+---
+
+## Intrebarea 81
+
+Se considera urmatorul fragment de pseudocod:
+
+```text
+i <- 0
+j <- n - 1
+
+cat timp i < j executa
+    daca v[i] <= v[j] atunci
+        i <- i + 1
+    altfel
+        j <- j - 1
+```
+
+Care este complexitatea timpului de executie?
+
+A) O(1)
+B) O(log n)
+C) O(n)
+D) O(n²)
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta deoarece la fiecare pas fie creste `i`, fie scade `j`. Initial, distanta dintre `i` si `j` este aproximativ `n`. Dupa fiecare iteratie, aceasta distanta scade cu 1.
+
+Deci bucla se poate executa de cel mult `n - 1` ori.
+
+Complexitatea este:
+
+```text
+O(n)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece numarul de pasi depinde de `n`.
+* **B** este gresita deoarece nu se injumatateste intervalul.
+* **D** este gresita deoarece nu exista doua bucle imbricate si nici reveniri asupra elementelor.
+
+**Concept verificat:** Complexitate, tehnica celor doi indici
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 82
+
+Se considera urmatorul fragment:
+
+```text
+s <- 0
+pentru i <- 1, n executa
+    pentru j <- 1, i executa
+        pentru k <- 1, j executa
+            s <- s + 1
+```
+
+Care este complexitatea timpului de executie?
+
+A) O(n)
+B) O(n²)
+C) O(n³)
+D) O(2^n)
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Pentru fiecare `i`, bucla dupa `j` merge de la `1` la `i`, iar pentru fiecare `j`, bucla dupa `k` merge de la `1` la `j`.
+
+Numarul total de pasi este:
+
+```text
+1 + (1 + 2) + (1 + 2 + 3) + ... + (1 + 2 + ... + n)
+```
+
+Aceasta suma este de ordin cubic:
+
+```text
+O(n³)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece avem mai multe niveluri de iteratie.
+* **B** este gresita deoarece suma triunghiulara este repetata pentru fiecare `i`.
+* **D** este gresita deoarece nu exista ramificare exponentiala.
+
+**Concept verificat:** Complexitatea algoritmilor, bucle dependente
+**Nivel:** Greu
+
+---
+
+## Intrebarea 83
+
+Se considera recurenta:
+
+```text
+T(n) = 2T(n - 1) + 1
+T(1) = 1
+```
+
+Care este complexitatea?
+
+A) O(n)
+B) O(n log n)
+C) O(n²)
+D) O(2^n)
+
+**Raspuns corect: D**
+
+**Explicatie:**
+
+Varianta **D** este corecta. La fiecare nivel apar doua apeluri recursive de dimensiune `n - 1`.
+
+Daca desfacem recurenta, obtinem un arbore recursiv cu aproximativ:
+
+```text
+2^n
+```
+
+noduri.
+
+Deci complexitatea este:
+
+```text
+O(2^n)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece exista doua apeluri recursive, nu unul.
+* **B** este gresita deoarece problema nu se injumatateste.
+* **C** este prea mica; cresterea este exponentiala, nu patratic-polimoniala.
+
+**Concept verificat:** Recurente exponentiale
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 84
+
+Se considera recurenta:
+
+```text
+T(n) = T(n - 1) + T(n - 2) + 1
+```
+
+Aceasta recurenta apare in mod natural la:
+
+A) Cautarea binara
+B) Fibonacci recursiv fara memorare
+C) Merge Sort
+D) Sortarea prin selectie
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Recurenta apare la calculul naiv al sirului Fibonacci:
+
+```text
+fib(n) = fib(n - 1) + fib(n - 2)
+```
+
+Fara memorare, aceleasi valori sunt recalculate de multe ori, iar complexitatea devine exponentiala.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece cautarea binara are recurenta `T(n) = T(n/2) + 1`.
+* **C** este gresita deoarece Merge Sort are recurenta `T(n) = 2T(n/2) + n`.
+* **D** este gresita deoarece sortarea prin selectie este iterativa si are complexitate `O(n²)`.
+
+**Concept verificat:** Recursivitate, Fibonacci
+**Nivel:** Usor
+
+---
+
+## Intrebarea 85
+
+Se considera urmatorul triunghi de numere:
+
+```text
+       4
+      2  7
+     1  8  3
+    6  5  9  2
+```
+
+La fiecare pas se poate cobori pe linia urmatoare fie pe aceeasi coloana, fie pe coloana imediat urmatoare. Care este suma maxima a unui traseu de sus pana jos?
+
+A) 18
+B) 24
+C) 28
+D) 30
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Un traseu maxim este:
+
+```text
+4 -> 7 -> 8 -> 9
+```
+
+Suma este:
+
+```text
+4 + 7 + 8 + 9 = 28
+```
+
+Problema se poate rezolva eficient prin programare dinamica, calculand pentru fiecare pozitie suma maxima pana acolo.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este prea mica; exista trasee cu suma mai mare.
+* **B** este o valoare posibila, dar nu maxima.
+* **D** este imposibila respectand regulile de deplasare din triunghi.
+
+**Concept verificat:** Programare dinamica pe triunghi
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 86
+
+Se considera problema rucsacului 0/1. Care afirmatie este corecta?
+
+A) Un obiect poate fi luat partial
+B) Fiecare obiect poate fi luat cel mult o data
+C) Strategia greedy dupa raport valoare/greutate este mereu optima
+D) Problema nu poate fi rezolvata prin programare dinamica
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. In problema rucsacului 0/1, fiecare obiect are doar doua variante:
+
+```text
+0 = nu este luat
+1 = este luat integral
+```
+
+De aceea se numeste rucsac 0/1.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** descrie rucsacul fractionar, nu rucsacul 0/1.
+* **C** este gresita deoarece greedy dupa raport nu este garantat optim la 0/1.
+* **D** este gresita deoarece problema rucsacului 0/1 are o solutie clasica prin programare dinamica.
+
+**Concept verificat:** Programare dinamica, rucsac 0/1
+**Nivel:** Usor
+
+---
+
+## Intrebarea 87
+
+Se dau obiectele:
+
+```text
+Obiect 1: greutate 1, valoare 1
+Obiect 2: greutate 3, valoare 4
+Obiect 3: greutate 4, valoare 5
+Obiect 4: greutate 5, valoare 7
+```
+
+Capacitatea rucsacului 0/1 este `7`. Care este valoarea maxima?
+
+A) 7
+B) 8
+C) 9
+D) 10
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Cea mai buna alegere este:
+
+```text
+Obiect 2 + Obiect 3
+```
+
+Greutatea totala:
+
+```text
+3 + 4 = 7
+```
+
+Valoarea totala:
+
+```text
+4 + 5 = 9
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** se obtine alegand doar obiectul 4, dar nu este maxim.
+* **B** se poate obtine prin obiectele 1 si 4, dar exista valoarea 9.
+* **D** nu se poate obtine fara a depasi capacitatea 7.
+
+**Concept verificat:** Programare dinamica, rucsac 0/1
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 88
+
+Se considera problema alegerii unui traseu intr-o matrice de costuri, cu deplasari doar la dreapta si in jos. Relatia corecta pentru suma minima pana la celula `(i, j)` este:
+
+A) `dp[i][j] = cost[i][j] + max(dp[i-1][j], dp[i][j-1])`
+B) `dp[i][j] = cost[i][j] + min(dp[i-1][j], dp[i][j-1])`
+C) `dp[i][j] = dp[i-1][j-1] + 1`
+D) `dp[i][j] = cost[i][j] * dp[i-1][j]`
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Pentru a ajunge in celula `(i, j)`, putem veni fie de sus `(i-1, j)`, fie din stanga `(i, j-1)`.
+
+Daca vrem suma minima, alegem minimul dintre cele doua variante:
+
+```text
+dp[i][j] = cost[i][j] + min(dp[i-1][j], dp[i][j-1])
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** ar calcula o suma maxima, nu minima.
+* **C** ignora costurile celulelor.
+* **D** foloseste inmultire, care nu corespunde adunarii costurilor pe drum.
+
+**Concept verificat:** Programare dinamica pe matrice
+**Nivel:** Usor
+
+---
+
+## Intrebarea 89
+
+Se considera monedele:
+
+```text
+1, 3, 4
+```
+
+Pentru suma `6`, care este numarul minim de monede?
+
+A) 2
+B) 3
+C) 4
+D) 6
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Suma 6 poate fi obtinuta optim astfel:
+
+```text
+3 + 3 = 6
+```
+
+Deci sunt necesare doar 2 monede.
+
+Aceasta intrebare este importanta deoarece metoda greedy ar alege `4 + 1 + 1`, adica 3 monede, dar solutia optima este 2 monede.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este rezultatul metodei greedy, nu minimul real.
+* **C** este mai mare decat minimul.
+* **D** ar insemna folosirea a sase monede de 1, dar nu este optim.
+
+**Concept verificat:** Programare dinamica, coin change, limita greedy
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 90
+
+In metoda backtracking, ce rol are functia `valid(k)`?
+
+A) Determina daca solutia partiala construita pana la pasul `k` respecta restrictiile
+B) Sorteaza vectorul solutie
+C) Calculeaza complexitatea algoritmului
+D) Alege automat solutia optima prin greedy
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Functia `valid(k)` verifica daca alegerea facuta la pasul `k` este compatibila cu alegerile anterioare si cu restrictiile problemei.
+
+Daca `valid(k)` intoarce fals, acea ramura nu mai este explorata.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece validarea nu sorteaza.
+* **C** este gresita deoarece functia nu calculeaza direct complexitatea.
+* **D** este gresita deoarece backtracking-ul nu devine greedy prin validare.
+
+**Concept verificat:** Backtracking
+**Nivel:** Usor
+
+---
+
+## Intrebarea 91
+
+Se genereaza toate permutarile multimii `{1, 2, 3, 4}`. Cate permutari se obtin?
+
+A) 8
+B) 12
+C) 16
+D) 24
+
+**Raspuns corect: D**
+
+**Explicatie:**
+
+Varianta **D** este corecta. Numarul de permutari ale unei multimi cu 4 elemente este:
+
+```text
+4! = 4 * 3 * 2 * 1 = 24
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este `2^3`, nu numarul de permutari.
+* **B** este prea mic.
+* **C** este `2^4`, adica numarul de submultimi, nu de permutari.
+* **D** este valoarea corecta pentru `4!`.
+
+**Concept verificat:** Backtracking, permutari
+**Nivel:** Usor
+
+---
+
+## Intrebarea 92
+
+Se genereaza toate submultimile multimii `{1, 2, 3, 4, 5}`. Cate submultimi se obtin?
+
+A) 10
+B) 16
+C) 25
+D) 32
+
+**Raspuns corect: D**
+
+**Explicatie:**
+
+Varianta **D** este corecta. O multime cu `n` elemente are:
+
+```text
+2^n
+```
+
+submultimi.
+
+Pentru `n = 5`:
+
+```text
+2^5 = 32
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este `C(5,2)`, numarul combinarilor de 5 luate cate 2.
+* **B** este `2^4`, nu `2^5`.
+* **C** este `5²`, nu numarul de submultimi.
+* **D** este corecta.
+
+**Concept verificat:** Backtracking, submultimi
+**Nivel:** Usor
+
+---
+
+## Intrebarea 93
+
+Se considera urmatorul fragment de pseudocod:
+
+```text
+pentru i <- 1, n executa
+    pentru j <- 1, n executa
+        daca v[i] < v[j] atunci
+            interschimba(v[i], v[j])
+```
+
+Care este complexitatea timpului de executie?
+
+A) O(n)
+B) O(n log n)
+C) O(n²)
+D) O(log n)
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Exista doua bucle imbricate, fiecare executandu-se de `n` ori. Conditia si interschimbarea, daca are loc, se considera operatii de timp constant.
+
+Deci avem:
+
+```text
+n * n = n²
+```
+
+Complexitatea este:
+
+```text
+O(n²)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece nu avem o singura bucla.
+* **B** este gresita deoarece algoritmul nu este de tip sortare eficienta precum Merge Sort.
+* **D** este gresita deoarece nu exista injumatatire a problemei.
+
+**Concept verificat:** Complexitate, sortare simpla
+**Nivel:** Usor
+
+---
+
+## Intrebarea 94
+
+Se considera algoritmul Merge Sort pentru un vector cu `n` elemente. Care afirmatie este corecta?
+
+A) Imparte vectorul in doua parti si interclaseaza rezultatele sortate
+B) Alege mereu elementul minim si il pune pe prima pozitie
+C) Compara fiecare element cu toate celelalte fara recursivitate
+D) Functioneaza doar daca vectorul este deja sortat
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Merge Sort foloseste Divide et Impera:
+
+```text
+1. imparte vectorul in doua jumatati
+2. sorteaza recursiv fiecare jumatate
+3. interclaseaza cele doua jumatati sortate
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** descrie mai degraba Selection Sort.
+* **C** descrie o abordare patratic-polimoniala simpla, nu Merge Sort.
+* **D** este gresita deoarece Merge Sort sorteaza orice vector, nu doar vectori deja sortati.
+
+**Concept verificat:** Divide et Impera, Merge Sort
+**Nivel:** Usor
+
+---
+
+## Intrebarea 95
+
+Se considera urmatorul algoritm:
+
+```text
+functie cauta(v, st, dr, x):
+    daca st > dr atunci returneaza fals
+    m <- (st + dr) div 2
+    daca v[m] = x atunci returneaza adevarat
+    daca x < v[m] atunci
+        returneaza cauta(v, st, m - 1, x)
+    altfel
+        returneaza cauta(v, m + 1, dr, x)
+```
+
+Care conditie este necesara pentru corectitudinea algoritmului?
+
+A) Vectorul trebuie sa fie sortat
+B) Vectorul trebuie sa contina doar numere pozitive
+C) Vectorul trebuie sa aiba lungime para
+D) Elementul `x` trebuie sa fie pe prima pozitie
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Algoritmul este cautare binara. Pentru ca decizia de a merge in stanga sau in dreapta sa fie corecta, vectorul trebuie sa fie sortat.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece cautarea binara functioneaza si cu numere negative.
+* **C** este gresita deoarece lungimea vectorului poate fi para sau impara.
+* **D** este gresita deoarece algoritmul cauta `x` oriunde in vector.
+
+**Concept verificat:** Divide et Impera, cautare binara
+**Nivel:** Usor
+
+---
+
+## Intrebarea 96
+
+Se considera problema: avem `n` activitati, fiecare cu timp de inceput si timp de sfarsit. Dorim sa alegem un numar maxim de activitati compatibile. De ce strategia „alege activitatea cu durata minima” nu este intotdeauna corecta?
+
+A) Pentru ca durata minima nu garanteaza ca activitatea lasa cele mai bune posibilitati pentru restul intervalului
+B) Pentru ca activitatile scurte nu pot fi compatibile intre ele
+C) Pentru ca trebuie alese intotdeauna activitatile lungi
+D) Pentru ca metoda greedy nu poate fi folosita niciodata pentru activitati
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. O activitate poate avea durata mica, dar poate fi plasata intr-un interval care blocheaza doua sau mai multe activitati compatibile.
+
+Strategia corecta este alegerea activitatii care se termina cel mai devreme, nu neaparat cea mai scurta.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece activitatile scurte pot fi compatibile, dar nu este garantat.
+* **C** este gresita deoarece activitatile lungi pot bloca multe alte activitati.
+* **D** este gresita deoarece exista o strategie greedy corecta pentru aceasta problema.
+
+**Concept verificat:** Greedy, contraexemplu conceptual
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 97
+
+Se considera problema gasirii sumei maxime intr-un vector circular, unde subsecventa poate continua de la finalul vectorului la inceput. Pentru un vector cu toate elementele negative, ce rezultat trebuie returnat de obicei?
+
+A) 0
+B) Cel mai mic element
+C) Cel mai mare element
+D) Suma tuturor elementelor
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Daca toate elementele sunt negative, cea mai buna subsecventa contigua nevida este formata dintr-un singur element: cel mai mare dintre ele, adica cel mai apropiat de zero.
+
+Exemplu:
+
+```text
+[-5, -2, -7]
+```
+
+Rezultatul este:
+
+```text
+-2
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita daca se cere subsecventa nevida. 0 ar corespunde alegerii subsecventei vide.
+* **B** este gresita deoarece cel mai mic element este cel mai negativ.
+* **D** este gresita deoarece suma tuturor elementelor este mai mica decat cel mai mare element individual.
+
+**Concept verificat:** Programare dinamica, Kadane, cazuri speciale
+**Nivel:** Greu
+
+---
+
+## Intrebarea 98
+
+Se considera urmatorul pseudocod:
+
+```text
+functie gen(k):
+    daca k = n + 1 atunci
+        afiseaza x[1..n]
+    altfel
+        pentru val <- 1, 3 executa
+            x[k] <- val
+            gen(k + 1)
+```
+
+Cate siruri de lungime `n` se genereaza?
+
+A) n
+B) 3n
+C) 3^n
+D) n!
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Pentru fiecare pozitie `k`, exista 3 alegeri posibile: `1`, `2` sau `3`.
+
+Pentru `n` pozitii, numarul total de siruri este:
+
+```text
+3 * 3 * ... * 3 = 3^n
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece nu exista o singura alegere pe pozitie.
+* **B** este gresita deoarece inmultirea simpla `3n` nu descrie toate combinatiile independente.
+* **D** este gresita deoarece `n!` apare la permutari, nu la siruri cu repetitie permisa.
+
+**Concept verificat:** Backtracking, produs cartezian
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 99
+
+Se considera recurenta:
+
+```text
+T(n) = 2T(n/4) + sqrt(n)
+```
+
+Care este complexitatea conform Teoremei Master?
+
+A) O(sqrt(n) log n)
+B) O(n)
+C) O(log n)
+D) O(n log n)
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Avem:
+
+```text
+a = 2
+b = 4
+f(n) = sqrt(n)
+```
+
+Calculam:
+
+```text
+n^(log_b a) = n^(log_4 2) = n^(1/2) = sqrt(n)
+```
+
+Observam ca `f(n)` este de acelasi ordin cu `sqrt(n)`. Suntem in cazul al doilea al Teoremei Master, deci:
+
+```text
+T(n) = O(sqrt(n) log n)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este prea mare pentru aceasta recurenta.
+* **C** ignora costul `sqrt(n)` de la fiecare nivel.
+* **D** este prea mare si corespunde altor recurente, precum `2T(n/2)+n`.
+
+**Concept verificat:** Recurente, Teorema Master
+**Nivel:** Greu
+
+---
+
+## Intrebarea 100
+
+Se considera urmatoarea problema: se da un vector de `n` numere si se cere sa se determine daca exista doua elemente cu suma `S`. Daca vectorul este sortat, o metoda eficienta este:
+
+A) Doua bucle imbricate, complexitate O(n²)
+B) Tehnica celor doi indici, complexitate O(n)
+C) Backtracking, complexitate O(2^n)
+D) Merge Sort, complexitate O(n log n), fara cautare ulterioara
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Daca vectorul este sortat, putem folosi doi indici:
+
+```text
+st <- 1
+dr <- n
+```
+
+Calculam suma `v[st] + v[dr]`.
+
+* daca suma este `S`, am gasit raspunsul;
+* daca suma este mai mica decat `S`, crestem `st`;
+* daca suma este mai mare decat `S`, scadem `dr`.
+
+Fiecare pas muta unul dintre indici, deci complexitatea este:
+
+```text
+O(n)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** gaseste raspunsul, dar nu este cea mai eficienta metoda pentru vector sortat.
+* **C** este mult prea costisitoare si nepotrivita pentru doua elemente.
+* **D** sorteaza, dar nu rezolva complet problema daca nu se face cautarea perechii.
+
+**Concept verificat:** Algoritmi pe vectori, doi indici
+**Nivel:** Mediu
+
+---
+
+# Recapitulare raspunsuri PA 81–100
+
+| Intrebare | Raspuns |
+| --------: | :-----: |
+|        81 |    C    |
+|        82 |    C    |
+|        83 |    D    |
+|        84 |    B    |
+|        85 |    C    |
+|        86 |    B    |
+|        87 |    C    |
+|        88 |    B    |
+|        89 |    A    |
+|        90 |    A    |
+|        91 |    D    |
+|        92 |    D    |
+|        93 |    C    |
+|        94 |    A    |
+|        95 |    A    |
+|        96 |    A    |
+|        97 |    C    |
+|        98 |    C    |
+|        99 |    A    |
+|       100 |    B    |
+
+---

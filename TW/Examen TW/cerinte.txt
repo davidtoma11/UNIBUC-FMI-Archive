@@ -1,0 +1,14 @@
+creati un div cu id-ul "container(scrieti o regula css pentru acest id astfel incat inaltimea sa fie de jumatate din inaltimea
+ferstrei,latimea egala cu o treime din latimea paginii si border negru solid de 2px
+0 in care se vor gasi 5 divuri.Realizati urmatorul mod de afisare al divurilor 
+
+Scrieti o regula css astfel incat divurile din interiorul elementului cu id-ul "container" sa aiba border albastru.solid
+de 3 px si dimensiunea fontului de 10 px
+
+
+Scrieti un media query pentru latimea ferstrei sub 600px si inaltima sub 500px cu efectele
+a) divurile copil sa se afiseze pe linii,in ordine inversa (fata de ordinea din html),intinse pe toata latimea
+container-ului
+
+b)cand aducem cursorulpe div urile de pe pozitiile impare,acestea sa isi schimbe culoarea border-ului in rosu iar textul 
+din intrior sa devina ingrosat, modificarea proprietatilor sa se faca treptat(timp de 3 secunde)

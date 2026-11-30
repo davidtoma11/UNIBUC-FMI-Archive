@@ -1,0 +1,43 @@
+#include <iostream>
+#include <fstream>
+#include <unordered_map>
+
+using namespace std;
+
+int main() {
+    ifstream inputFile("pariuri.in");
+    ofstream outputFile("pariuri.out");
+
+    int N;
+    inputFile >> N;
+
+    unordered_map<int, int> dict;
+
+    for (int i = 1; i <= N; i++) {
+        int M;
+        inputFile >> M;
+
+        for (int j = 1; j <= M; j++) {
+            int key, value;
+            inputFile >> key;
+            inputFile >> value;
+
+            if (dict.count(key) != 0) {
+                dict[key] = dict[key] + value;
+            }
+            else {
+                dict[key] = value;
+            }
+        }
+    }
+
+    outputFile << dict.size() << endl;
+
+    for (auto i : dict) {
+        outputFile << i.first << " " << i.second << " ";
+    }
+
+    inputFile.close();
+    outputFile.close();
+    return 0;
+}

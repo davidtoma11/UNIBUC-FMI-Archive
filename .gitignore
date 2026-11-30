@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+
+# Fisiere temporare Word
+~$*
+
+# Dependente
+node_modules/
+
+# Setari editor / IDE
+.idea/
+.vs/
+.vscode/
+
+# Build-uri
+__pycache__/
+*.pyc

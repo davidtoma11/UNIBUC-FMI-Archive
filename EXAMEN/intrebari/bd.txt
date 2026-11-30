@@ -1,0 +1,1789 @@
+# BD – Baze de Date
+
+## Set 1: Intrebarile 1–25
+
+---
+
+## Intrebarea 1
+
+In modelul relational, datele sunt organizate in principal sub forma de:
+
+A) grafuri orientate
+B) tabele, numite relatii
+C) fisiere text nestructurate
+D) arbori binari de cautare
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Modelul relational organizeaza datele in tabele, numite si relatii. Fiecare tabel are randuri si coloane.
+
+Un rand reprezinta o inregistrare, iar o coloana reprezinta un atribut.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece grafurile sunt specifice bazelor de date de tip graf, nu modelului relational.
+* **C** este gresita deoarece modelul relational este structurat, nu nestructurat.
+* **D** este gresita deoarece arborii binari de cautare sunt structuri de date, nu forma fundamentala de organizare a datelor relationale.
+
+**Concept verificat:** Model relational, structura datelor
+**Nivel:** Usor
+
+---
+
+## Intrebarea 2
+
+Intr-o tabela relationala, un tuplu reprezinta:
+
+A) o coloana
+B) o constrangere
+C) un rand
+D) o cheie straina
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. In modelul relational, un tuplu corespunde unui rand din tabela. El contine valorile atributelor pentru o anumita entitate sau inregistrare.
+
+De exemplu, intr-o tabela `Studenti`, un tuplu poate reprezenta un student concret.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece o coloana se numeste atribut.
+* **B** este gresita deoarece o constrangere este o regula aplicata datelor.
+* **D** este gresita deoarece o cheie straina este un atribut sau grup de atribute care refera alta tabela.
+
+**Concept verificat:** Model relational, tuplu
+**Nivel:** Usor
+
+---
+
+## Intrebarea 3
+
+Intr-o tabela relationala, un atribut reprezinta:
+
+A) o coloana
+B) un rand
+C) o baza de date intreaga
+D) o instructiune SQL
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Un atribut corespunde unei coloane dintr-o tabela. El descrie o proprietate a entitatilor din tabela.
+
+De exemplu, pentru tabela `Studenti`, atributele pot fi `id_student`, `nume`, `grupa`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece randul este un tuplu.
+* **C** este gresita deoarece o baza de date contine mai multe obiecte, nu este un atribut.
+* **D** este gresita deoarece instructiunile SQL sunt comenzi, nu atribute.
+
+**Concept verificat:** Model relational, atribut
+**Nivel:** Usor
+
+---
+
+## Intrebarea 4
+
+Care este rolul unei chei primare?
+
+A) Identifica in mod unic fiecare rand dintr-o tabela
+B) Permite valori duplicate obligatoriu
+C) Este folosita doar pentru sortarea alfabetica
+D) Poate contine mereu valoarea `NULL`
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Cheia primara identifica unic fiecare inregistrare dintr-o tabela. Valorile ei trebuie sa fie unice si, in mod normal, nenule.
+
+Exemplu:
+
+```sql id="26mbm3"
+CREATE TABLE Studenti (
+    id_student INT PRIMARY KEY,
+    nume VARCHAR(100)
+);
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece cheia primara nu permite duplicate.
+* **C** este gresita deoarece rolul ei este identificarea unica, nu sortarea.
+* **D** este gresita deoarece cheia primara nu trebuie sa fie `NULL`.
+
+**Concept verificat:** Cheie primara, constrangeri
+**Nivel:** Usor
+
+---
+
+## Intrebarea 5
+
+Ce reprezinta o cheie straina?
+
+A) O cheie care identifica unic randul din tabela curenta
+B) Un atribut sau grup de atribute care refera cheia primara din alta tabela
+C) O coloana care trebuie sa fie mereu text
+D) O comanda pentru stergerea bazei de date
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. O cheie straina, sau foreign key, creeaza o legatura intre doua tabele. Ea contine valori care trebuie sa existe in cheia primara a tabelei referite.
+
+Exemplu:
+
+```sql id="nd5hg4"
+CREATE TABLE Comenzi (
+    id_comanda INT PRIMARY KEY,
+    id_client INT,
+    FOREIGN KEY (id_client) REFERENCES Clienti(id_client)
+);
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** descrie cheia primara, nu cheia straina.
+* **C** este gresita deoarece o cheie straina poate avea diferite tipuri de date.
+* **D** este gresita deoarece cheia straina este o constrangere, nu o comanda de stergere.
+
+**Concept verificat:** Cheie straina, integritate referentiala
+**Nivel:** Usor
+
+---
+
+## Intrebarea 6
+
+Ce constrangere asigura faptul ca o coloana nu poate avea valori duplicate?
+
+A) `NOT NULL`
+B) `UNIQUE`
+C) `DEFAULT`
+D) `CHECK`
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Constrangerea `UNIQUE` impune ca valorile dintr-o coloana sau combinatie de coloane sa fie distincte.
+
+Exemplu:
+
+```sql id="o59svl"
+email VARCHAR(100) UNIQUE
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** impiedica valorile `NULL`, dar nu impiedica duplicatele.
+* **C** stabileste o valoare implicita, nu unicitate.
+* **D** verifica o conditie, dar nu este specializata pentru unicitate.
+
+**Concept verificat:** Constrangeri relationale
+**Nivel:** Usor
+
+---
+
+## Intrebarea 7
+
+Ce constrangere asigura faptul ca o coloana nu poate avea valoarea `NULL`?
+
+A) `UNIQUE`
+B) `NOT NULL`
+C) `FOREIGN KEY`
+D) `ORDER BY`
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Constrangerea `NOT NULL` obliga ca fiecare rand sa aiba o valoare pentru acea coloana.
+
+Exemplu:
+
+```sql id="yoo75y"
+nume VARCHAR(100) NOT NULL
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** asigura unicitatea, nu obligativitatea valorii.
+* **C** defineste o relatie cu alta tabela.
+* **D** sorteaza rezultatul unei interogari, nu este constrangere de integritate.
+
+**Concept verificat:** Constrangeri, `NOT NULL`
+**Nivel:** Usor
+
+---
+
+## Intrebarea 8
+
+Care instructiune SQL apartine limbajului de definire a datelor, LDD/DDL?
+
+A) `SELECT`
+B) `INSERT`
+C) `CREATE TABLE`
+D) `UPDATE`
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. `CREATE TABLE` face parte din DDL/LDD, deoarece defineste structura unei baze de date.
+
+DDL include comenzi precum:
+
+```text id="q8b5du"
+CREATE
+ALTER
+DROP
+TRUNCATE
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este folosita pentru interogarea datelor.
+* **B** face parte din LMD/DML, deoarece insereaza date.
+* **D** face parte din LMD/DML, deoarece modifica date existente.
+
+**Concept verificat:** DDL/LDD
+**Nivel:** Usor
+
+---
+
+## Intrebarea 9
+
+Care instructiune SQL apartine limbajului de manipulare a datelor, LMD/DML?
+
+A) `CREATE DATABASE`
+B) `DROP TABLE`
+C) `INSERT`
+D) `GRANT`
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. `INSERT` este o comanda DML/LMD, deoarece adauga randuri intr-o tabela.
+
+DML include comenzi precum:
+
+```text id="y5jw8l"
+INSERT
+UPDATE
+DELETE
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este DDL, deoarece creeaza o baza de date.
+* **B** este DDL, deoarece sterge structura unei tabele.
+* **D** apartine limbajului de control al datelor, DCL/LCD.
+
+**Concept verificat:** DML/LMD
+**Nivel:** Usor
+
+---
+
+## Intrebarea 10
+
+Care instructiune apartine limbajului de control al datelor, LCD/DCL?
+
+A) `SELECT`
+B) `GRANT`
+C) `INSERT`
+D) `ALTER TABLE`
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. `GRANT` este folosita pentru acordarea de drepturi asupra obiectelor bazei de date.
+
+DCL/LCD include comenzi precum:
+
+```text id="p7gya6"
+GRANT
+REVOKE
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este folosita pentru interogarea datelor.
+* **C** este DML/LMD.
+* **D** este DDL/LDD.
+
+**Concept verificat:** DCL/LCD
+**Nivel:** Usor
+
+---
+
+## Intrebarea 11
+
+Ce face comanda SQL `SELECT`?
+
+A) Creeaza o tabela noua
+B) Sterge o baza de date
+C) Interogheaza si returneaza date din una sau mai multe tabele
+D) Acorda drepturi unui utilizator
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. `SELECT` este folosita pentru a extrage date din tabele.
+
+Exemplu:
+
+```sql id="ieqfdz"
+SELECT nume, salariu
+FROM Angajati;
+```
+
+Aceasta interogare returneaza coloanele `nume` si `salariu` din tabela `Angajati`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** descrie `CREATE TABLE`.
+* **B** descrie `DROP DATABASE`.
+* **D** descrie `GRANT`.
+
+**Concept verificat:** SQL, interogare date
+**Nivel:** Usor
+
+---
+
+## Intrebarea 12
+
+Ce face clauza `WHERE` intr-o interogare SQL?
+
+A) Sorteaza rezultatul
+B) Grupeaza randurile
+C) Filtreaza randurile dupa o conditie
+D) Creeaza o tabela noua
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. `WHERE` este folosita pentru a selecta doar randurile care respecta o anumita conditie.
+
+Exemplu:
+
+```sql id="6owbsk"
+SELECT *
+FROM Angajati
+WHERE salariu > 5000;
+```
+
+Returneaza doar angajatii cu salariul mai mare de 5000.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** descrie `ORDER BY`.
+* **B** descrie `GROUP BY`.
+* **D** descrie `CREATE TABLE`.
+
+**Concept verificat:** SQL, filtrare
+**Nivel:** Usor
+
+---
+
+## Intrebarea 13
+
+Ce face clauza `ORDER BY`?
+
+A) Filtreaza randurile
+B) Sorteaza rezultatul unei interogari
+C) Sterge randurile duplicate din tabela
+D) Creeaza o cheie primara
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. `ORDER BY` sorteaza rezultatul unei interogari crescator sau descrescator.
+
+Exemplu:
+
+```sql id="ieplgf"
+SELECT nume, salariu
+FROM Angajati
+ORDER BY salariu DESC;
+```
+
+Afiseaza angajatii ordonati descrescator dupa salariu.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** descrie `WHERE`.
+* **C** este gresita deoarece `ORDER BY` nu sterge nimic.
+* **D** este gresita deoarece cheia primara se defineste prin constrangeri, nu prin `ORDER BY`.
+
+**Concept verificat:** SQL, sortare
+**Nivel:** Usor
+
+---
+
+## Intrebarea 14
+
+Ce face clauza `GROUP BY`?
+
+A) Grupeaza randurile dupa una sau mai multe coloane
+B) Sorteaza randurile alfabetic obligatoriu
+C) Sterge randurile care nu au valori numerice
+D) Creeaza automat indecsi
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. `GROUP BY` este folosita pentru agregarea datelor pe grupuri.
+
+Exemplu:
+
+```sql id="vlvx5z"
+SELECT id_departament, COUNT(*)
+FROM Angajati
+GROUP BY id_departament;
+```
+
+Aceasta interogare numara angajatii din fiecare departament.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** descrie `ORDER BY`, nu `GROUP BY`.
+* **C** nu are legatura cu gruparea.
+* **D** este gresita deoarece `GROUP BY` nu creeaza automat indecsi.
+
+**Concept verificat:** SQL, agregare
+**Nivel:** Usor
+
+---
+
+## Intrebarea 15
+
+Care functie SQL calculeaza numarul de randuri?
+
+A) `SUM()`
+B) `AVG()`
+C) `COUNT()`
+D) `MAX()`
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. `COUNT()` este functia de agregare folosita pentru a numara randuri sau valori nenule.
+
+Exemplu:
+
+```sql id="ix6qi4"
+SELECT COUNT(*)
+FROM Studenti;
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** calculeaza suma valorilor.
+* **B** calculeaza media.
+* **D** returneaza valoarea maxima.
+
+**Concept verificat:** Functii de agregare
+**Nivel:** Usor
+
+---
+
+## Intrebarea 16
+
+Care functie SQL calculeaza media valorilor unei coloane numerice?
+
+A) `COUNT()`
+B) `AVG()`
+C) `MIN()`
+D) `UPPER()`
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. `AVG()` calculeaza media valorilor unei coloane numerice.
+
+Exemplu:
+
+```sql id="qkwbvf"
+SELECT AVG(salariu)
+FROM Angajati;
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** numara randuri sau valori.
+* **C** returneaza valoarea minima.
+* **D** transforma textul in litere mari, nu calculeaza o medie.
+
+**Concept verificat:** Functii SQL de agregare
+**Nivel:** Usor
+
+---
+
+## Intrebarea 17
+
+Ce diferenta exista intre `WHERE` si `HAVING`?
+
+A) `WHERE` filtreaza randuri inainte de grupare, iar `HAVING` filtreaza grupuri dupa agregare
+B) `HAVING` poate fi folosit doar fara `GROUP BY`
+C) `WHERE` se foloseste doar pentru functii de agregare
+D) Nu exista nicio diferenta
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. `WHERE` filtreaza randurile inainte de aplicarea `GROUP BY`, iar `HAVING` filtreaza rezultatele dupa grupare si agregare.
+
+Exemplu:
+
+```sql id="6q5vpd"
+SELECT id_departament, AVG(salariu)
+FROM Angajati
+GROUP BY id_departament
+HAVING AVG(salariu) > 5000;
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece `HAVING` este folosit frecvent impreuna cu `GROUP BY`.
+* **C** este gresita deoarece functiile de agregare se filtreaza de obicei cu `HAVING`, nu cu `WHERE`.
+* **D** este gresita deoarece cele doua clauze au roluri diferite.
+
+**Concept verificat:** SQL, `WHERE` vs `HAVING`
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 18
+
+Ce returneaza urmatoarea interogare?
+
+```sql id="xwiozv"
+SELECT id_departament, COUNT(*) AS nr_angajati
+FROM Angajati
+GROUP BY id_departament;
+```
+
+A) Numarul total de departamente, fara detalii
+B) Numarul de angajati pentru fiecare departament
+C) Angajatii sortati dupa salariu
+D) Doar departamentele fara angajati
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Interogarea grupeaza randurile dupa `id_departament` si calculeaza numarul de angajati din fiecare grup.
+
+Rezultatul contine cate un rand pentru fiecare departament prezent in tabela `Angajati`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece rezultatul este pe fiecare departament, nu un singur total.
+* **C** este gresita deoarece nu exista `ORDER BY salariu`.
+* **D** este gresita deoarece tabela `Angajati` nu poate produce singura departamente fara angajati.
+
+**Concept verificat:** SQL, `GROUP BY`, `COUNT`
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 19
+
+Ce tip de JOIN returneaza doar randurile care au corespondenta in ambele tabele?
+
+A) `INNER JOIN`
+B) `LEFT JOIN`
+C) `RIGHT JOIN`
+D) `FULL OUTER JOIN`
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. `INNER JOIN` returneaza doar randurile pentru care exista corespondenta in ambele tabele pe conditia de join.
+
+Exemplu:
+
+```sql id="qj6dgl"
+SELECT *
+FROM Clienti c
+INNER JOIN Comenzi co
+ON c.id_client = co.id_client;
+```
+
+Aceasta returneaza doar clientii care au comenzi.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** pastreaza toate randurile din tabela din stanga, chiar daca nu exista corespondenta.
+* **C** pastreaza toate randurile din tabela din dreapta.
+* **D** pastreaza randurile fara corespondenta din ambele tabele.
+
+**Concept verificat:** SQL, `INNER JOIN`
+**Nivel:** Usor
+
+---
+
+## Intrebarea 20
+
+Ce returneaza un `LEFT JOIN`?
+
+A) Doar randurile care au corespondenta in ambele tabele
+B) Toate randurile din tabela din stanga si corespondentele din dreapta, daca exista
+C) Toate randurile din tabela din dreapta si corespondentele din stanga
+D) Doar randurile duplicate
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. `LEFT JOIN` pastreaza toate randurile din tabela din stanga. Daca nu exista corespondenta in tabela din dreapta, coloanele din dreapta vor avea valori `NULL`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** descrie `INNER JOIN`.
+* **C** descrie `RIGHT JOIN`.
+* **D** este gresita deoarece join-ul nu are rolul de a returna doar duplicate.
+
+**Concept verificat:** SQL, `LEFT JOIN`
+**Nivel:** Usor
+
+---
+
+## Intrebarea 21
+
+Se considera tabelele `Clienti(id_client, nume)` si `Comenzi(id_comanda, id_client, suma)`. Care interogare afiseaza toti clientii, inclusiv cei fara comenzi?
+
+A)
+
+```sql id="f4aef0"
+SELECT *
+FROM Clienti c
+INNER JOIN Comenzi co ON c.id_client = co.id_client;
+```
+
+B)
+
+```sql id="6okhln"
+SELECT *
+FROM Clienti c
+LEFT JOIN Comenzi co ON c.id_client = co.id_client;
+```
+
+C)
+
+```sql id="2mtja4"
+SELECT *
+FROM Comenzi co
+WHERE suma > 0;
+```
+
+D)
+
+```sql id="lxfkkx"
+SELECT *
+FROM Clienti
+WHERE id_client IS NULL;
+```
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Pentru a afisa toti clientii, chiar si pe cei fara comenzi, trebuie folosita tabela `Clienti` in stanga unui `LEFT JOIN`.
+
+Daca un client nu are comenzi, coloanele din tabela `Comenzi` vor aparea cu `NULL`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** afiseaza doar clientii care au comenzi.
+* **C** interogheaza doar tabela `Comenzi`, deci nu poate afisa clientii fara comenzi.
+* **D** cauta clienti cu `id_client NULL`, ceea ce nu este scopul si, de obicei, cheia primara nu poate fi `NULL`.
+
+**Concept verificat:** SQL, `LEFT JOIN`
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 22
+
+Ce este o dependenta functionala de forma `A -> B`?
+
+A) Valoarea lui `A` determina in mod unic valoarea lui `B`
+B) Valoarea lui `B` determina mereu mai multe valori pentru `A`
+C) `A` si `B` trebuie sa fie tabele diferite
+D) `A` este obligatoriu o cheie straina
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Dependenta functionala `A -> B` inseamna ca pentru o valoare a lui `A` exista cel mult o valoare corespunzatoare a lui `B`.
+
+Exemplu:
+
+```text id="o6u69m"
+CNP -> Nume
+```
+
+Daca stim CNP-ul unei persoane, putem determina numele persoanei.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** inverseaza sensul dependentei.
+* **C** este gresita deoarece dependentele functionale se refera la atribute ale unei relatii.
+* **D** este gresita deoarece determinantul nu trebuie neaparat sa fie cheie straina.
+
+**Concept verificat:** Dependente functionale
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 23
+
+O relatie este in Prima Forma Normala, FN1, daca:
+
+A) toate atributele au valori atomice, fara grupuri repetitive
+B) toate dependentele tranzitive sunt eliminate
+C) nu exista nicio cheie primara
+D) toate tabelele au exact doua coloane
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. FN1 cere ca valorile atributelor sa fie atomice, adica indivizibile din punctul de vedere al modelului relational. Nu trebuie sa avem liste sau grupuri repetitive intr-o singura celula.
+
+Exemplu gresit:
+
+```text id="jca2z3"
+Student(id, nume, telefoane)
+```
+
+unde `telefoane` contine mai multe numere in aceeasi celula.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** descrie o idee asociata cu FN3, nu FN1.
+* **C** este gresita deoarece lipsa cheii primare nu defineste FN1.
+* **D** este gresita deoarece FN1 nu impune un numar fix de coloane.
+
+**Concept verificat:** Normalizare, FN1
+**Nivel:** Usor
+
+---
+
+## Intrebarea 24
+
+O relatie este in A Doua Forma Normala, FN2, daca:
+
+A) este in FN1 si nu are dependente partiale de o parte a unei chei compuse
+B) nu are niciun atribut numeric
+C) toate coloanele sunt de tip text
+D) nu contine nicio cheie primara
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. FN2 presupune ca relatia este in FN1 si ca fiecare atribut necheie depinde de intreaga cheie, nu doar de o parte a unei chei compuse.
+
+Exemplu de problema:
+
+```text id="gg24pd"
+Inscrieri(id_student, id_curs, nume_student, nota)
+```
+
+Cheia poate fi `(id_student, id_curs)`, dar `nume_student` depinde doar de `id_student`, deci apare dependenta partiala.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece tipul numeric nu are legatura cu FN2.
+* **C** este gresita deoarece FN2 nu impune tipuri text.
+* **D** este gresita deoarece normalizarea presupune identificarea cheilor, nu eliminarea lor.
+
+**Concept verificat:** Normalizare, FN2
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 25
+
+O relatie este in A Treia Forma Normala, FN3, daca:
+
+A) este in FN2 si nu are dependente tranzitive ale atributelor necheie fata de cheia primara
+B) are doar o singura coloana
+C) are toate valorile sortate crescator
+D) contine obligatoriu duplicate
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. FN3 elimina dependentele tranzitive. Un atribut necheie nu trebuie sa depinda de alt atribut necheie, care la randul sau depinde de cheia primara.
+
+Exemplu problematic:
+
+```text id="2vpxw8"
+Angajati(id_angajat, id_departament, nume_departament)
+```
+
+Daca `id_angajat -> id_departament` si `id_departament -> nume_departament`, atunci `nume_departament` depinde tranzitiv de `id_angajat`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece FN3 nu impune o singura coloana.
+* **C** este gresita deoarece sortarea nu are legatura cu normalizarea.
+* **D** este gresita deoarece duplicatele nu sunt o cerinta pentru FN3.
+
+**Concept verificat:** Normalizare, FN3
+**Nivel:** Mediu
+
+---
+
+# Recapitulare raspunsuri BD 1–25
+
+| Intrebare | Raspuns |
+| --------: | :-----: |
+|         1 |    B    |
+|         2 |    C    |
+|         3 |    A    |
+|         4 |    A    |
+|         5 |    B    |
+|         6 |    B    |
+|         7 |    B    |
+|         8 |    C    |
+|         9 |    C    |
+|        10 |    B    |
+|        11 |    C    |
+|        12 |    C    |
+|        13 |    B    |
+|        14 |    A    |
+|        15 |    C    |
+|        16 |    B    |
+|        17 |    A    |
+|        18 |    B    |
+|        19 |    A    |
+|        20 |    B    |
+|        21 |    B    |
+|        22 |    A    |
+|        23 |    A    |
+|        24 |    A    |
+|        25 |    A    |
+
+# BD – Baze de Date
+
+## Set 2: Intrebarile 26–50
+
+---
+
+## Intrebarea 26
+
+Ce reprezinta denormalizarea unei baze de date?
+
+A) Procesul de eliminare completa a tuturor cheilor primare
+B) Introducerea controlata a redundantei pentru a imbunatati performanta anumitor interogari
+C) Stergerea tuturor tabelelor care contin chei straine
+D) Transformarea automata a unei baze relationale intr-un fisier text
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Denormalizarea inseamna introducerea intentionata a unor date redundante, de obicei pentru a reduce numarul de join-uri sau pentru a imbunatati viteza unor interogari frecvente.
+
+De exemplu, intr-o tabela `Comenzi`, putem pastra si `nume_client`, desi acesta exista deja in tabela `Clienti`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece denormalizarea nu inseamna eliminarea cheilor primare.
+* **C** este gresita deoarece tabelele cu chei straine nu trebuie sterse.
+* **D** este gresita deoarece denormalizarea nu transforma baza intr-un fisier text.
+
+**Concept verificat:** Denormalizare
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 27
+
+Care este principalul dezavantaj al denormalizarii?
+
+A) Creste riscul de redundanta si inconsistente ale datelor
+B) Face imposibila folosirea SQL
+C) Sterge automat indecsii
+D) Elimina toate relatiile dintre tabele
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Denormalizarea poate imbunatati performanta, dar introduce redundanta. Daca aceeasi informatie este stocata in mai multe locuri, exista riscul ca modificarile sa nu fie propagate corect peste tot.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece SQL poate fi folosit in continuare.
+* **C** este gresita deoarece denormalizarea nu sterge automat indecsii.
+* **D** este gresita deoarece relatiile pot ramane definite chiar daca unele date sunt duplicate.
+
+**Concept verificat:** Denormalizare, redundanta
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 28
+
+Se considera tabela:
+
+```text id="q1r8xj"
+Studenti(id_student, nume, telefoane)
+```
+
+unde coloana `telefoane` poate contine valori de forma:
+
+```text id="1cefmq"
+"0711..., 0722..., 0733..."
+```
+
+Ce forma normala este incalcata?
+
+A) FN1
+B) FN2
+C) FN3
+D) Nicio forma normala
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. FN1 cere ca valorile atributelor sa fie atomice. Daca intr-o singura celula sunt stocate mai multe numere de telefon, valoarea nu este atomica.
+
+O proiectare mai corecta ar fi:
+
+```text id="9qvxjl"
+Studenti(id_student, nume)
+TelefoaneStudenti(id_student, telefon)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** se refera la dependente partiale de o cheie compusa.
+* **C** se refera la dependente tranzitive.
+* **D** este gresita deoarece exista clar o incalcare a atomicitatii.
+
+**Concept verificat:** FN1, valori atomice
+**Nivel:** Usor
+
+---
+
+## Intrebarea 29
+
+Se considera relatia:
+
+```text id="j53y7r"
+Inscrieri(id_student, id_curs, nume_student, nota)
+```
+
+Cheia primara este `(id_student, id_curs)`, iar `nume_student` depinde doar de `id_student`.
+
+Ce problema apare?
+
+A) Dependenta partiala
+B) Dependenta tranzitiva
+C) Lipsa unei chei straine
+D) Sortare gresita
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Deoarece cheia este compusa din `id_student` si `id_curs`, un atribut necheie trebuie sa depinda de intreaga cheie. `nume_student` depinde doar de `id_student`, deci apare o dependenta partiala.
+
+Aceasta incalca FN2.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** ar presupune ca un atribut necheie depinde de alt atribut necheie.
+* **C** poate fi o problema separata, dar nu este problema descrisa aici.
+* **D** nu are legatura cu normalizarea.
+
+**Concept verificat:** FN2, dependente partiale
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 30
+
+Se considera relatia:
+
+```text id="8jcpvi"
+Angajati(id_angajat, id_departament, nume_departament)
+```
+
+cu dependentele:
+
+```text id="j4cs7e"
+id_angajat -> id_departament
+id_departament -> nume_departament
+```
+
+Ce problema apare?
+
+A) Dependenta tranzitiva
+B) Valori nonatomic
+C) Cheie primara compusa obligatorie
+D) Lipsa clauzei ORDER BY
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Avem:
+
+```text id="kik9ta"
+id_angajat -> id_departament
+id_departament -> nume_departament
+```
+
+Deci `nume_departament` depinde tranzitiv de `id_angajat`. Aceasta incalca FN3.
+
+O proiectare mai buna:
+
+```text id="1g0c73"
+Angajati(id_angajat, id_departament)
+Departamente(id_departament, nume_departament)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece valorile pot fi atomice.
+* **C** nu rezulta din exemplu.
+* **D** nu are legatura cu proiectarea relationala.
+
+**Concept verificat:** FN3, dependente tranzitive
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 31
+
+Care dintre urmatoarele este o functie SQL pentru prelucrarea textului?
+
+A) `UPPER()`
+B) `AVG()`
+C) `COUNT()`
+D) `SUM()`
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. `UPPER()` transforma un sir de caractere in litere mari.
+
+Exemplu:
+
+```sql id="1kf3hw"
+SELECT UPPER(nume)
+FROM Studenti;
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** calculeaza media numerica.
+* **C** numara randuri sau valori.
+* **D** calculeaza suma numerica.
+
+**Concept verificat:** Functii SQL pentru text
+**Nivel:** Usor
+
+---
+
+## Intrebarea 32
+
+Care functie SQL poate fi folosita pentru a inlocui valorile `NULL` cu o valoare implicita?
+
+A) `COUNT()`
+B) `COALESCE()`
+C) `ORDER BY`
+D) `GROUP BY`
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. `COALESCE()` returneaza prima valoare nenula din lista de argumente.
+
+Exemplu:
+
+```sql id="i3291v"
+SELECT COALESCE(telefon, 'Necunoscut')
+FROM Clienti;
+```
+
+Daca `telefon` este `NULL`, se afiseaza `Necunoscut`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** numara valori, nu inlocuieste `NULL`.
+* **C** sorteaza rezultatele.
+* **D** grupeaza randurile.
+
+**Concept verificat:** Functii si expresii SQL, NULL
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 33
+
+Ce rezultat produce expresia SQL?
+
+```sql id="6kbuyw"
+COALESCE(NULL, NULL, 'BD', 'SQL')
+```
+
+A) `NULL`
+B) `BD`
+C) `SQL`
+D) Eroare, deoarece exista mai multe valori `NULL`
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. `COALESCE()` returneaza prima valoare care nu este `NULL`. In expresia data, primele doua valori sunt `NULL`, iar prima valoare nenula este `'BD'`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece exista valori nenule dupa cele doua `NULL`.
+* **C** este gresita deoarece `'SQL'` apare dupa `'BD'`.
+* **D** este gresita deoarece `COALESCE()` accepta mai multe argumente.
+
+**Concept verificat:** SQL, `COALESCE`
+**Nivel:** Usor
+
+---
+
+## Intrebarea 34
+
+Ce face operatorul `LIKE` in SQL?
+
+A) Compara un text cu un sablon
+B) Creeaza o cheie primara
+C) Sterge randuri duplicate
+D) Grupeaza rezultatele
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. `LIKE` este folosit pentru cautari pe text folosind sabloane.
+
+Exemplu:
+
+```sql id="jlkift"
+SELECT *
+FROM Clienti
+WHERE nume LIKE 'A%';
+```
+
+Aceasta cauta clientii al caror nume incepe cu litera `A`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** se face prin `PRIMARY KEY`.
+* **C** nu este rolul lui `LIKE`.
+* **D** se face cu `GROUP BY`.
+
+**Concept verificat:** SQL, operatorul `LIKE`
+**Nivel:** Usor
+
+---
+
+## Intrebarea 35
+
+In expresia SQL `LIKE 'A%'`, simbolul `%` inseamna:
+
+A) exact un caracter
+B) orice secventa de caractere, inclusiv secventa vida
+C) doar cifre
+D) finalul obligatoriu al tabelei
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. In SQL, `%` in cadrul operatorului `LIKE` reprezinta orice secventa de caractere, inclusiv o secventa vida.
+
+Exemplu:
+
+```text id="kocx3c"
+'A%' se potriveste cu: Ana, Andrei, A
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** descrie simbolul `_`, nu `%`.
+* **C** este gresita deoarece `%` nu inseamna doar cifre.
+* **D** este fara sens in contextul SQL.
+
+**Concept verificat:** SQL, `LIKE`, wildcard `%`
+**Nivel:** Usor
+
+---
+
+## Intrebarea 36
+
+In expresia SQL `LIKE '_a%'`, simbolul `_` inseamna:
+
+A) orice secventa de caractere
+B) exact un caracter
+C) valoare `NULL`
+D) inceputul unei interogari
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. In SQL, `_` reprezinta exact un caracter.
+
+Expresia:
+
+```sql id="830m7k"
+LIKE '_a%'
+```
+
+se potriveste cu texte care au orice caracter pe prima pozitie, litera `a` pe a doua pozitie, apoi orice continuare.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** descrie `%`, nu `_`.
+* **C** este gresita deoarece `_` nu inseamna `NULL`.
+* **D** nu are legatura cu operatorul `LIKE`.
+
+**Concept verificat:** SQL, `LIKE`, wildcard `_`
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 37
+
+Care interogare selecteaza angajatii cu salariul intre 3000 si 5000, inclusiv?
+
+A)
+
+```sql id="7v7ymn"
+SELECT *
+FROM Angajati
+WHERE salariu BETWEEN 3000 AND 5000;
+```
+
+B)
+
+```sql id="n1btvj"
+SELECT *
+FROM Angajati
+WHERE salariu LIKE 3000 AND 5000;
+```
+
+C)
+
+```sql id="ygresd"
+SELECT *
+FROM Angajati
+GROUP BY salariu BETWEEN 3000 AND 5000;
+```
+
+D)
+
+```sql id="slbu6y"
+SELECT *
+FROM Angajati
+ORDER BY salariu BETWEEN 3000 AND 5000;
+```
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Operatorul `BETWEEN` verifica daca o valoare se afla intr-un interval, capetele fiind incluse in SQL standard.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece `LIKE` este pentru texte, nu pentru interval numeric.
+* **C** este gresita deoarece `GROUP BY` nu filtreaza astfel randurile.
+* **D** este gresita deoarece `ORDER BY` sorteaza, nu selecteaza intervalul.
+
+**Concept verificat:** SQL, `BETWEEN`
+**Nivel:** Usor
+
+---
+
+## Intrebarea 38
+
+Ce face operatorul `IN` in SQL?
+
+A) Verifica daca o valoare apartine unei liste de valori
+B) Sorteaza rezultatul descrescator
+C) Creeaza o tabela temporara
+D) Sterge valorile `NULL`
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. `IN` verifica daca o valoare se afla intr-o lista.
+
+Exemplu:
+
+```sql id="yv6osg"
+SELECT *
+FROM Studenti
+WHERE grupa IN ('341', '342', '343');
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este rolul lui `ORDER BY ... DESC`.
+* **C** nu este rolul operatorului `IN`.
+* **D** este gresita deoarece `IN` nu sterge valori.
+
+**Concept verificat:** SQL, operatorul `IN`
+**Nivel:** Usor
+
+---
+
+## Intrebarea 39
+
+Ce returneaza urmatoarea interogare?
+
+```sql id="hsa9yn"
+SELECT nume
+FROM Studenti
+WHERE grupa IN ('341', '342');
+```
+
+A) Studentii care sunt in grupa 341 sau 342
+B) Studentii care nu sunt in nicio grupa
+C) Toate grupele existente
+D) Numarul de studenti din fiecare grupa
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Conditia `grupa IN ('341', '342')` este echivalenta cu:
+
+```sql id="rs9yvl"
+grupa = '341' OR grupa = '342'
+```
+
+Deci se selecteaza studentii din una dintre cele doua grupe.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** ar necesita o conditie de tip `grupa IS NULL`.
+* **C** ar necesita selectarea distincta a grupelor.
+* **D** ar necesita `GROUP BY grupa` si `COUNT`.
+
+**Concept verificat:** SQL, `IN`
+**Nivel:** Usor
+
+---
+
+## Intrebarea 40
+
+Ce rol are `DISTINCT` intr-o interogare SQL?
+
+A) Elimina duplicatele din rezultatul interogarii
+B) Sterge duplicatele definitiv din tabela
+C) Sorteaza rezultatele crescator
+D) Creeaza o cheie straina
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. `DISTINCT` elimina randurile duplicate din rezultatul returnat de interogare.
+
+Exemplu:
+
+```sql id="g1ww0x"
+SELECT DISTINCT grupa
+FROM Studenti;
+```
+
+Aceasta returneaza fiecare grupa o singura data.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece datele din tabela nu sunt sterse.
+* **C** este gresita deoarece sortarea se face cu `ORDER BY`.
+* **D** este gresita deoarece cheia straina se defineste prin constrangeri.
+
+**Concept verificat:** SQL, `DISTINCT`
+**Nivel:** Usor
+
+---
+
+## Intrebarea 41
+
+Ce face urmatoarea interogare?
+
+```sql id="1zebxd"
+SELECT DISTINCT id_departament
+FROM Angajati;
+```
+
+A) Returneaza fiecare departament prezent in tabela Angajati o singura data
+B) Sterge departamentele duplicate din tabela
+C) Returneaza toti angajatii ordonati dupa departament
+D) Creeaza o tabela noua cu departamente
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. `DISTINCT` elimina duplicatele din rezultat, deci fiecare valoare diferita a lui `id_departament` apare o singura data.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece nu modifica tabela.
+* **C** este gresita deoarece nu exista `ORDER BY`.
+* **D** este gresita deoarece `SELECT DISTINCT` nu creeaza automat tabela noua.
+
+**Concept verificat:** SQL, `DISTINCT`
+**Nivel:** Usor
+
+---
+
+## Intrebarea 42
+
+Ce este o vizualizare, view, in SQL?
+
+A) O interogare salvata care poate fi folosita ca o tabela virtuala
+B) O copie fizica obligatorie a tuturor datelor
+C) O cheie primara compusa
+D) O functie pentru calculul mediei
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. O vizualizare este o interogare salvata, care poate fi interogata ca si cum ar fi o tabela virtuala.
+
+Exemplu:
+
+```sql id="f97w0z"
+CREATE VIEW AngajatiDepartamente AS
+SELECT a.nume, d.nume_departament
+FROM Angajati a
+JOIN Departamente d ON a.id_departament = d.id_departament;
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita in sens general; un view simplu nu stocheaza obligatoriu fizic toate datele.
+* **C** nu are legatura cu vizualizarile.
+* **D** descrie `AVG()`, nu un view.
+
+**Concept verificat:** View / vizualizare
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 43
+
+Care este un avantaj al folosirii unei vizualizari?
+
+A) Poate simplifica interogari complexe si poate ascunde anumite detalii ale tabelelor
+B) Sterge automat toate datele redundante
+C) Inlocuieste complet cheia primara
+D) Dezactiveaza toate constrangerile
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Vizualizarile pot simplifica accesul la date, pot ascunde anumite coloane si pot oferi o interfata mai clara pentru interogari complexe.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece un view nu elimina automat redundanta.
+* **C** este gresita deoarece nu inlocuieste cheile primare.
+* **D** este gresita deoarece nu dezactiveaza constrangerile.
+
+**Concept verificat:** Vizualizari
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 44
+
+Ce este un index intr-o baza de date?
+
+A) O structura auxiliara care accelereaza cautarea si accesul la date
+B) O tabela care contine doar valori `NULL`
+C) O comanda pentru acordarea drepturilor
+D) O forma normala
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Un index este o structura folosita pentru a accelera cautarea randurilor dupa una sau mai multe coloane.
+
+De exemplu:
+
+```sql id="yx64ux"
+CREATE INDEX idx_angajati_nume
+ON Angajati(nume);
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece indexul nu este o tabela de valori `NULL`.
+* **C** descrie `GRANT`.
+* **D** este gresita deoarece formele normale tin de normalizare, nu de indexare.
+
+**Concept verificat:** Index
+**Nivel:** Usor
+
+---
+
+## Intrebarea 45
+
+Care este un posibil dezavantaj al folosirii multor indecsi?
+
+A) Pot incetini operatiile de inserare, stergere si actualizare
+B) Fac imposibila cautarea datelor
+C) Sterg automat cheia primara
+D) Impiedica folosirea comenzii `SELECT`
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Indecsii accelereaza citirea, dar trebuie actualizati cand datele se modifica. De aceea, prea multi indecsi pot incetini operatiile `INSERT`, `UPDATE` si `DELETE`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece indecsii ajuta cautarea.
+* **C** este gresita deoarece indecsii nu sterg cheia primara.
+* **D** este gresita deoarece `SELECT` poate fi folosit in continuare.
+
+**Concept verificat:** Index, performanta
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 46
+
+Ce este o secventa intr-o baza de date?
+
+A) Un obiect care genereaza valori numerice succesive
+B) O tabela care stocheaza doar imagini
+C) O comanda de stergere a tuturor utilizatorilor
+D) Un tip de JOIN
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. O secventa este un obiect al bazei de date care genereaza valori numerice succesive, frecvent folosite pentru identificatori.
+
+Exemplu conceptual:
+
+```sql id="hlyef5"
+CREATE SEQUENCE seq_studenti START WITH 1 INCREMENT BY 1;
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** nu are legatura cu secventele.
+* **C** este gresita deoarece secventa nu sterge utilizatori.
+* **D** este gresita deoarece JOIN-ul combina tabele.
+
+**Concept verificat:** Secvente
+**Nivel:** Usor
+
+---
+
+## Intrebarea 47
+
+Ce face comanda SQL `UPDATE`?
+
+A) Modifica date existente intr-o tabela
+B) Creeaza o tabela noua
+C) Acorda drepturi unui utilizator
+D) Sterge structura unei baze de date
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. `UPDATE` modifica valorile unor randuri existente.
+
+Exemplu:
+
+```sql id="8qa0f2"
+UPDATE Angajati
+SET salariu = salariu + 500
+WHERE id_departament = 10;
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** descrie `CREATE TABLE`.
+* **C** descrie `GRANT`.
+* **D** descrie comenzi precum `DROP`.
+
+**Concept verificat:** DML/LMD, `UPDATE`
+**Nivel:** Usor
+
+---
+
+## Intrebarea 48
+
+Ce se poate intampla daca folosim `UPDATE` fara clauza `WHERE`?
+
+A) Se modifica toate randurile din tabela
+B) Nu se modifica niciun rand niciodata
+C) Se creeaza automat o tabela noua
+D) Se executa doar pe primul rand
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Daca nu se specifica o conditie `WHERE`, comanda `UPDATE` se aplica tuturor randurilor din tabela.
+
+Exemplu periculos:
+
+```sql id="8jierb"
+UPDATE Angajati
+SET salariu = 3000;
+```
+
+Aceasta seteaza salariul tuturor angajatilor la 3000.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece randurile sunt modificate.
+* **C** este gresita deoarece `UPDATE` nu creeaza tabele.
+* **D** este gresita deoarece SQL nu limiteaza automat la primul rand.
+
+**Concept verificat:** DML, `UPDATE`, clauza `WHERE`
+**Nivel:** Usor
+
+---
+
+## Intrebarea 49
+
+Ce face comanda SQL `DELETE`?
+
+A) Sterge randuri dintr-o tabela
+B) Sterge doar coloane, niciodata randuri
+C) Creeaza un index
+D) Acorda permisiuni
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. `DELETE` sterge randuri dintr-o tabela, eventual dupa o conditie.
+
+Exemplu:
+
+```sql id="vz3mjs"
+DELETE FROM Angajati
+WHERE id_angajat = 10;
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece `DELETE` sterge randuri, nu coloane.
+* **C** descrie `CREATE INDEX`.
+* **D** descrie `GRANT`.
+
+**Concept verificat:** DML/LMD, `DELETE`
+**Nivel:** Usor
+
+---
+
+## Intrebarea 50
+
+Ce se poate intampla daca folosim `DELETE FROM Tabela;` fara clauza `WHERE`?
+
+A) Se sterg toate randurile din tabela
+B) Se sterge doar primul rand
+C) Se sterge structura tabelei
+D) Se creeaza automat o copie de siguranta
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Comanda:
+
+```sql id="8ab8ba"
+DELETE FROM Tabela;
+```
+
+fara `WHERE`, sterge toate randurile din tabela, dar pastreaza structura tabelei.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece nu se limiteaza automat la primul rand.
+* **C** este gresita deoarece structura se sterge cu `DROP TABLE`, nu cu `DELETE`.
+* **D** este gresita deoarece SQL nu creeaza automat o copie de siguranta.
+
+**Concept verificat:** DML, `DELETE`, clauza `WHERE`
+**Nivel:** Usor
+
+---
+
+# Recapitulare raspunsuri BD 26–50
+
+| Intrebare | Raspuns |
+| --------: | :-----: |
+|        26 |    B    |
+|        27 |    A    |
+|        28 |    A    |
+|        29 |    A    |
+|        30 |    A    |
+|        31 |    A    |
+|        32 |    B    |
+|        33 |    B    |
+|        34 |    A    |
+|        35 |    B    |
+|        36 |    B    |
+|        37 |    A    |
+|        38 |    A    |
+|        39 |    A    |
+|        40 |    A    |
+|        41 |    A    |
+|        42 |    A    |
+|        43 |    A    |
+|        44 |    A    |
+|        45 |    A    |
+|        46 |    A    |
+|        47 |    A    |
+|        48 |    A    |
+|        49 |    A    |
+|        50 |    A    |

@@ -1,0 +1,1727 @@
+# SD – Structuri de Date
+
+## Set 1: Intrebarile 1–20 din 100
+
+---
+
+## Intrebarea 1
+
+Se insereaza, in aceasta ordine, cheile:
+
+```text
+50, 30, 70, 20, 40, 60, 80
+```
+
+intr-un arbore binar de cautare. Care este radacina arborelui?
+
+A) 20
+B) 30
+C) 50
+D) 70
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Intr-un arbore binar de cautare, primul element inserat devine radacina arborelui. Deoarece prima cheie inserata este `50`, aceasta va fi radacina.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece `20` se insereaza in subarborele stang al lui `30`.
+* **B** este gresita deoarece `30` devine fiul stang al lui `50`.
+* **D** este gresita deoarece `70` devine fiul drept al lui `50`.
+
+**Concept verificat:** Arbore binar de cautare, inserare
+**Nivel:** Usor
+
+---
+
+## Intrebarea 2
+
+Intr-un arbore binar de cautare, pentru orice nod cu cheia `x`, toate cheile din subarborele stang sunt:
+
+A) mai mari decat `x`
+B) mai mici decat `x`
+C) egale cu `x`
+D) neordonate fata de `x`
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Proprietatea fundamentala a unui arbore binar de cautare este:
+
+```text
+stanga < nod < dreapta
+```
+
+Adica toate cheile din subarborele stang sunt mai mici decat cheia nodului, iar toate cheile din subarborele drept sunt mai mari.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** descrie subarborele drept, nu cel stang.
+* **C** este gresita deoarece, in forma clasica, cheile egale nu sunt plasate arbitrar; daca sunt permise duplicate, trebuie stabilita o regula separata.
+* **D** este gresita deoarece un BST are o regula clara de ordonare.
+
+**Concept verificat:** Proprietatea BST
+**Nivel:** Usor
+
+---
+
+## Intrebarea 3
+
+Se insereaza in ordine cheile:
+
+```text
+40, 20, 60, 10, 30, 50, 70
+```
+
+intr-un BST. Care este parintele nodului cu cheia `30`?
+
+A) 10
+B) 20
+C) 40
+D) 60
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Inserarea se face astfel:
+
+* `40` devine radacina;
+* `20` merge in stanga lui `40`;
+* `60` merge in dreapta lui `40`;
+* `10` merge in stanga lui `20`;
+* `30` este mai mic decat `40`, deci mergem stanga; apoi este mai mare decat `20`, deci merge in dreapta lui `20`.
+
+Deci parintele lui `30` este `20`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece `10` este fratele lui `30`, nu parintele.
+* **C** este gresita deoarece `40` este bunicul lui `30`.
+* **D** este gresita deoarece `60` se afla in subarborele drept al radacinii.
+
+**Concept verificat:** Inserare in BST
+**Nivel:** Usor
+
+---
+
+## Intrebarea 4
+
+Parcurgerea in inordine a unui arbore binar de cautare produce:
+
+A) cheile in ordine crescatoare
+B) cheile in ordine descrescatoare mereu
+C) cheile in ordinea inserarii
+D) doar frunzele arborelui
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Parcurgerea in inordine este:
+
+```text
+subarbore stang -> nod -> subarbore drept
+```
+
+Pentru un BST, aceasta parcurgere afiseaza cheile in ordine crescatoare.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** ar fi obtinuta prin parcurgere inversa: dreapta, nod, stanga.
+* **C** este gresita deoarece ordinea inserarii nu coincide, in general, cu inordinea.
+* **D** este gresita deoarece inordinea viziteaza toate nodurile, nu doar frunzele.
+
+**Concept verificat:** BST, parcurgere in inordine
+**Nivel:** Usor
+
+---
+
+## Intrebarea 5
+
+Care este complexitatea cautarii intr-un BST echilibrat cu `n` noduri?
+
+A) O(1)
+B) O(log n)
+C) O(n)
+D) O(n²)
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Intr-un BST echilibrat, inaltimea arborelui este de ordin `log n`. Cautarea merge la fiecare pas fie in stanga, fie in dreapta, deci urmareste un singur drum de la radacina spre o frunza.
+
+Complexitatea este:
+
+```text
+O(log n)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece nu gasim mereu elementul dintr-o singura verificare.
+* **C** este cazul nefavorabil pentru un BST dezechilibrat.
+* **D** este prea mare pentru o simpla cautare intr-un arbore.
+
+**Concept verificat:** BST, complexitate cautare
+**Nivel:** Usor
+
+---
+
+## Intrebarea 6
+
+Care este complexitatea cautarii intr-un BST complet dezechilibrat, asemanator unei liste, cu `n` noduri?
+
+A) O(1)
+B) O(log n)
+C) O(n)
+D) O(n log n)
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Daca arborele este complet dezechilibrat, fiecare nod are un singur fiu, iar structura devine asemanatoare unei liste.
+
+In cel mai rau caz, cautarea poate parcurge toate cele `n` noduri.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece nu exista acces direct la orice nod.
+* **B** este valabila pentru un arbore echilibrat, nu pentru unul degenerat.
+* **D** este prea mare pentru cautarea unui singur element.
+
+**Concept verificat:** BST, caz nefavorabil
+**Nivel:** Usor
+
+---
+
+## Intrebarea 7
+
+Se insereaza intr-un BST cheile:
+
+```text
+10, 20, 30, 40, 50
+```
+
+Care este forma arborelui obtinut?
+
+A) Arbore echilibrat
+B) Arbore complet
+C) Arbore degenerat spre dreapta
+D) Arbore degenerat spre stanga
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Deoarece cheile sunt inserate in ordine crescatoare, fiecare cheie noua este mai mare decat toate cele deja existente. Astfel, fiecare nod va fi fiu drept al nodului anterior.
+
+Arborele obtinut seamana cu o lista inclinata spre dreapta.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece arborele nu este echilibrat.
+* **B** este gresita deoarece un arbore complet are nivelurile ocupate cat mai uniform.
+* **D** ar fi fost corecta daca inserarea se facea in ordine descrescatoare.
+
+**Concept verificat:** BST, efectul ordinii de inserare
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 8
+
+Intr-un BST, succesorul in inordine al unui nod care are subarbore drept este:
+
+A) maximul din subarborele stang
+B) minimul din subarborele drept
+C) radacina arborelui
+D) primul fiu stang al radacinii
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Succesorul in inordine al unui nod este urmatoarea cheie in ordine crescatoare. Daca nodul are subarbore drept, succesorul este cea mai mica valoare din subarborele drept.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** descrie predecesorul in inordine, nu succesorul.
+* **C** este gresita deoarece radacina nu este automat succesor.
+* **D** este gresita deoarece succesorul depinde de nodul analizat, nu doar de radacina arborelui.
+
+**Concept verificat:** BST, succesor in inordine
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 9
+
+Intr-un BST, stergerea unui nod cu doi fii se poate face in mod obisnuit prin:
+
+A) stergerea intregului arbore
+B) inlocuirea cheii nodului cu succesorul sau predecesorul in inordine
+C) transformarea arborelui in vector nesortat
+D) mutarea nodului la radacina fara alte verificari
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Cand un nod are doi fii, nu il putem elimina direct fara a afecta structura BST. O solutie uzuala este sa inlocuim cheia nodului cu succesorul in inordine, apoi stergem succesorul din pozitia lui initiala.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece nu trebuie sters tot arborele.
+* **C** este gresita deoarece distruge structura de BST.
+* **D** este gresita deoarece mutarea fara reguli poate incalca proprietatea de cautare.
+
+**Concept verificat:** BST, stergere nod cu doi fii
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 10
+
+O stiva functioneaza dupa principiul:
+
+A) FIFO
+B) LIFO
+C) Random Access
+D) Priority First
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Stiva functioneaza dupa principiul **LIFO**, adica:
+
+```text
+Last In, First Out
+```
+
+Ultimul element introdus este primul element scos.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** descrie coada, nu stiva.
+* **C** descrie accesul direct, specific vectorilor, nu stivelor.
+* **D** descrie o coada cu prioritati sau un heap, nu o stiva simpla.
+
+**Concept verificat:** Stiva
+**Nivel:** Usor
+
+---
+
+## Intrebarea 11
+
+O coada simpla functioneaza dupa principiul:
+
+A) LIFO
+B) FIFO
+C) Heap Order
+D) Divide et Impera
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Coada functioneaza dupa principiul **FIFO**:
+
+```text
+First In, First Out
+```
+
+Primul element introdus este primul element extras.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** descrie stiva.
+* **C** descrie proprietatea unui heap.
+* **D** este o metoda algoritmica, nu un principiu de functionare pentru coada.
+
+**Concept verificat:** Coada
+**Nivel:** Usor
+
+---
+
+## Intrebarea 12
+
+Se executa urmatoarele operatii pe o stiva initial vida:
+
+```text
+push(3)
+push(5)
+pop()
+push(7)
+push(9)
+pop()
+```
+
+Ce element ramane in varful stivei?
+
+A) 3
+B) 5
+C) 7
+D) 9
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Urmarim operatiile:
+
+```text
+push(3)  -> [3]
+push(5)  -> [3, 5]
+pop()    -> se scoate 5, ramane [3]
+push(7)  -> [3, 7]
+push(9)  -> [3, 7, 9]
+pop()    -> se scoate 9, ramane [3, 7]
+```
+
+Varful stivei este `7`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este baza stivei, nu varful.
+* **B** a fost scos prin primul `pop`.
+* **D** a fost scos prin ultimul `pop`.
+
+**Concept verificat:** Stiva, operatii push/pop
+**Nivel:** Usor
+
+---
+
+## Intrebarea 13
+
+Se executa urmatoarele operatii pe o coada initial vida:
+
+```text
+enqueue(2)
+enqueue(4)
+dequeue()
+enqueue(6)
+enqueue(8)
+dequeue()
+```
+
+Care este primul element care va fi extras la urmatorul `dequeue()`?
+
+A) 2
+B) 4
+C) 6
+D) 8
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Urmarim coada:
+
+```text
+enqueue(2) -> [2]
+enqueue(4) -> [2, 4]
+dequeue()  -> se scoate 2, ramane [4]
+enqueue(6) -> [4, 6]
+enqueue(8) -> [4, 6, 8]
+dequeue()  -> se scoate 4, ramane [6, 8]
+```
+
+Urmatorul element extras va fi `6`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** a fost deja extras primul.
+* **B** a fost extras al doilea.
+* **D** este dupa `6` in coada.
+
+**Concept verificat:** Coada, operatii enqueue/dequeue
+**Nivel:** Usor
+
+---
+
+## Intrebarea 14
+
+Verificarea corectitudinii parantezarii unei expresii cu `()`, `[]`, `{}` se face in mod natural folosind:
+
+A) o stiva
+B) o coada
+C) un heap
+D) un tabel hash
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Cand intalnim o paranteza deschisa, o punem pe stiva. Cand intalnim o paranteza inchisa, verificam daca se potriveste cu paranteza aflata in varful stivei.
+
+Stiva este potrivita deoarece ultima paranteza deschisa trebuie sa fie prima inchisa.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece coada functioneaza FIFO, nu LIFO.
+* **C** este gresita deoarece heapul gestioneaza prioritati.
+* **D** este gresita deoarece un tabel hash nu pastreaza ordinea necesara potrivirii parantezelor.
+
+**Concept verificat:** Stiva, parantezare
+**Nivel:** Usor
+
+---
+
+## Intrebarea 15
+
+Intr-un min-heap, cheia fiecarui nod este:
+
+A) mai mare sau egala decat cheia parintelui sau
+B) mai mica sau egala decat cheia parintelui sau
+C) mereu egala cu cheia radacinii
+D) fara nicio relatie cu parintele
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Intr-un min-heap, parintele are o cheie mai mica sau egala decat cheile copiilor sai. Prin urmare, orice copil are cheia mai mare sau egala decat cheia parintelui.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** descrie inversul proprietatii min-heap.
+* **C** este gresita deoarece doar radacina are cheia minima, nu toate nodurile.
+* **D** este gresita deoarece heapul are o relatie clara intre parinte si copii.
+
+**Concept verificat:** Min-heap
+**Nivel:** Usor
+
+---
+
+## Intrebarea 16
+
+Intr-un min-heap, elementul minim se afla:
+
+A) mereu intr-o frunza
+B) in radacina
+C) pe ultimul nivel, in dreapta
+D) la un index ales aleatoriu
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Prin proprietatea min-heap, fiecare parinte este mai mic sau egal decat copiii sai. Astfel, cel mai mic element din heap se afla in radacina.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece frunzele pot avea valori mari.
+* **C** este gresita deoarece ultimul nivel nu are o proprietate speciala de minim.
+* **D** este gresita deoarece minimul are pozitie determinata: radacina.
+
+**Concept verificat:** Min-heap, minim
+**Nivel:** Usor
+
+---
+
+## Intrebarea 17
+
+Intr-un max-heap, elementul maxim se afla:
+
+A) in radacina
+B) in ultima frunza
+C) in fiul stang al radacinii
+D) in fiul drept al radacinii
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Intr-un max-heap, fiecare parinte are o cheie mai mare sau egala decat cheile copiilor. Astfel, radacina contine elementul maxim.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece ultima frunza nu este neaparat maxima.
+* **C** si **D** sunt gresite deoarece fiii radacinii sunt mai mici sau egali cu radacina.
+
+**Concept verificat:** Max-heap
+**Nivel:** Usor
+
+---
+
+## Intrebarea 18
+
+Intr-un heap binar implementat ca vector indexat de la `0`, copiii nodului de la indexul `i` sunt la indicii:
+
+A) `2i` si `2i + 1`
+B) `2i + 1` si `2i + 2`
+C) `i / 2` si `i / 2 + 1`
+D) `i - 1` si `i + 1`
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Pentru un heap binar stocat intr-un vector indexat de la `0`, copiii nodului `i` sunt:
+
+```text
+stanga = 2i + 1
+dreapta = 2i + 2
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este formula folosita pentru indexare de la `1`, nu de la `0`.
+* **C** seamana cu formula parintelui, dar este gresita pentru copii.
+* **D** descrie vecinii din vector, nu copiii in heap.
+
+**Concept verificat:** Heap binar, reprezentare in vector
+**Nivel:** Usor
+
+---
+
+## Intrebarea 19
+
+Intr-un heap binar implementat ca vector indexat de la `0`, parintele nodului de la indexul `i > 0` este la indexul:
+
+A) `i - 1`
+B) `i + 1`
+C) `(i - 1) div 2`
+D) `2i + 1`
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Pentru indexare de la `0`, parintele nodului aflat la pozitia `i` este:
+
+```text
+parinte = (i - 1) div 2
+```
+
+Exemplu: pentru `i = 5`, parintele este:
+
+```text
+(5 - 1) div 2 = 2
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este doar elementul anterior din vector, nu parintele.
+* **B** este elementul urmator din vector.
+* **D** este formula pentru fiul stang, nu pentru parinte.
+
+**Concept verificat:** Heap, reprezentare in vector
+**Nivel:** Usor
+
+---
+
+## Intrebarea 20
+
+Un heap binar este intotdeauna:
+
+A) un arbore binar de cautare
+B) un arbore binar complet sau aproape complet
+C) un arbore in care inordinea produce valori sortate
+D) o lista liniara nesortata
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Un heap binar are doua proprietati importante:
+
+```text
+1. proprietatea de forma: este complet sau aproape complet
+2. proprietatea de heap: parintele respecta relatia cu fiii
+```
+
+De aceea poate fi reprezentat eficient intr-un vector.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece heapul nu respecta proprietatea BST.
+* **C** este gresita deoarece parcurgerea in inordine a unui heap nu produce neaparat valori sortate.
+* **D** este gresita deoarece, desi poate fi stocat intr-un vector, structura logica este de arbore complet.
+
+**Concept verificat:** Heap binar, proprietate de forma
+**Nivel:** Mediu
+
+---
+
+# Recapitulare raspunsuri SD 1–20
+
+| Intrebare | Raspuns |
+| --------: | :-----: |
+|         1 |    C    |
+|         2 |    B    |
+|         3 |    B    |
+|         4 |    A    |
+|         5 |    B    |
+|         6 |    C    |
+|         7 |    C    |
+|         8 |    B    |
+|         9 |    B    |
+|        10 |    B    |
+|        11 |    B    |
+|        12 |    C    |
+|        13 |    C    |
+|        14 |    A    |
+|        15 |    A    |
+|        16 |    B    |
+|        17 |    A    |
+|        18 |    B    |
+|        19 |    C    |
+|        20 |    B    |
+# SD – Structuri de Date
+
+## Set 2: Intrebarile 21–50 din 50
+
+---
+
+## Intrebarea 21
+
+Se considera un min-heap reprezentat prin vectorul:
+
+```text
+[2, 5, 8, 12, 9, 10, 15]
+```
+
+Care este elementul minim?
+
+A) 15
+B) 8
+C) 5
+D) 2
+
+**Raspuns corect: D**
+
+**Explicatie:**
+
+Varianta **D** este corecta. Intr-un min-heap, elementul minim se afla intotdeauna in radacina. Daca heapul este reprezentat ca vector indexat de la 0, radacina este primul element, adica `2`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece `15` este o frunza, nu minimul.
+* **B** este gresita deoarece `8` este mai mare decat radacina.
+* **C** este gresita deoarece `5` este copilul radacinii, nu radacina.
+
+**Concept verificat:** Min-heap
+**Nivel:** Usor
+
+---
+
+## Intrebarea 22
+
+Se considera un max-heap reprezentat prin vectorul:
+
+```text
+[90, 70, 80, 20, 40, 60, 50]
+```
+
+Care este elementul maxim?
+
+A) 90
+B) 80
+C) 70
+D) 50
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Intr-un max-heap, elementul maxim este in radacina, adica pe prima pozitie din vector.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** si **C** sunt copii ai radacinii, deci nu pot fi mai mari decat radacina intr-un max-heap.
+* **D** este o valoare aflata mai jos in heap.
+
+**Concept verificat:** Max-heap
+**Nivel:** Usor
+
+---
+
+## Intrebarea 23
+
+Intr-un heap binar indexat de la `0`, nodul de la indexul `3` are copiii la indicii:
+
+A) 6 si 7
+B) 7 si 8
+C) 5 si 6
+D) 1 si 2
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Pentru un heap indexat de la `0`, copiii nodului `i` sunt:
+
+```text
+2i + 1 si 2i + 2
+```
+
+Pentru `i = 3`:
+
+```text
+2 * 3 + 1 = 7
+2 * 3 + 2 = 8
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** ar fi apropiata de formula pentru indexare de la 1, dar nu este corecta aici.
+* **C** reprezinta alte pozitii din vector, nu copiii nodului 3.
+* **D** sunt indici superiori in arbore, nu copii.
+
+**Concept verificat:** Heap, reprezentare in vector
+**Nivel:** Usor
+
+---
+
+## Intrebarea 24
+
+Intr-un heap binar indexat de la `0`, parintele nodului de la indexul `10` este la indexul:
+
+A) 4
+B) 5
+C) 6
+D) 9
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Formula parintelui pentru indexare de la `0` este:
+
+```text
+(i - 1) div 2
+```
+
+Pentru `i = 10`:
+
+```text
+(10 - 1) div 2 = 9 div 2 = 4
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** ar aparea daca am calcula gresit `10 div 2`.
+* **C** nu are legatura cu formula parintelui.
+* **D** este doar elementul anterior din vector.
+
+**Concept verificat:** Heap, parinte in vector
+**Nivel:** Usor
+
+---
+
+## Intrebarea 25
+
+Care este complexitatea inserarii unui element intr-un heap binar?
+
+A) O(1) mereu
+B) O(log n)
+C) O(n)
+D) O(n log n)
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. La inserare, elementul este pus initial la finalul heapului, apoi este urcat spre radacina prin operatia de tip `sift-up`.
+
+Inaltimea unui heap binar cu `n` elemente este `O(log n)`, deci inserarea are complexitate `O(log n)`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece elementul poate trebui urcat pe mai multe niveluri.
+* **C** este prea mare pentru un heap binar echilibrat ca forma.
+* **D** este complexitatea unor algoritmi de sortare, nu a unei singure inserari.
+
+**Concept verificat:** Heap, inserare
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 26
+
+Care este complexitatea extragerii minimului dintr-un min-heap?
+
+A) O(1)
+B) O(log n)
+C) O(n)
+D) O(n²)
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Minimul se afla in radacina si poate fi accesat in `O(1)`, dar extragerea lui presupune:
+
+1. eliminarea radacinii;
+2. mutarea ultimului element in radacina;
+3. coborarea lui pentru refacerea proprietatii de heap.
+
+Coborarea se face pe inaltimea heapului, deci `O(log n)`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** ar fi corecta doar pentru citirea minimului, nu pentru extragere.
+* **C** este prea mare pentru un heap.
+* **D** este mult prea mare pentru aceasta operatie.
+
+**Concept verificat:** Min-heap, extract-min
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 27
+
+Un tabel de dispersie/hash table este folosit in principal pentru:
+
+A) pastrarea elementelor sortate automat
+B) acces rapid la valori pe baza unei chei
+C) parcurgerea in inordine
+D) reprezentarea recursiva a arborilor
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Un hash table foloseste o functie de dispersie pentru a transforma o cheie intr-o pozitie dintr-un tabel, permitand cautare, inserare si stergere eficiente in medie.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece un hash table nu pastreaza elementele sortate.
+* **C** este specifica arborilor binari, nu hash table-urilor.
+* **D** nu descrie scopul unui tabel de dispersie.
+
+**Concept verificat:** Hash table
+**Nivel:** Usor
+
+---
+
+## Intrebarea 28
+
+Daca doua chei diferite produc aceeasi valoare hash, acest fenomen se numeste:
+
+A) rotatie
+B) coliziune
+C) interclasare
+D) traversare
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. O coliziune apare atunci cand doua chei diferite sunt mapate la aceeasi pozitie din tabelul hash.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** apare la arbori echilibrati, nu la hashuri.
+* **C** este folosita la Merge Sort.
+* **D** inseamna parcurgerea unei structuri de date.
+
+**Concept verificat:** Hash table, coliziuni
+**Nivel:** Usor
+
+---
+
+## Intrebarea 29
+
+O metoda uzuala de rezolvare a coliziunilor intr-un hash table este:
+
+A) chaining, adica folosirea unei liste pentru fiecare pozitie
+B) parcurgerea in inordine
+C) sortarea prin selectie
+D) transformarea tabelului in stiva
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Prin chaining, fiecare pozitie din tabel poate contine o lista de elemente care au aceeasi valoare hash.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este specifica arborilor.
+* **C** nu rezolva direct coliziunile.
+* **D** nu are legatura cu functionarea unui hash table.
+
+**Concept verificat:** Hash table, chaining
+**Nivel:** Usor
+
+---
+
+## Intrebarea 30
+
+Se foloseste functia hash:
+
+```text
+h(x) = x mod 10
+```
+
+Care este pozitia pentru cheia `47`?
+
+A) 4
+B) 7
+C) 10
+D) 47
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Calculam:
+
+```text
+47 mod 10 = 7
+```
+
+Deci cheia `47` este mapata la pozitia `7`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** ar fi cifra zecilor, dar functia cere restul impartirii la 10.
+* **C** este modulul, nu rezultatul.
+* **D** este cheia initiala, nu pozitia in tabel.
+
+**Concept verificat:** Functie hash
+**Nivel:** Usor
+
+---
+
+## Intrebarea 31
+
+Se foloseste functia hash:
+
+```text
+h(x) = x mod 7
+```
+
+Care dintre urmatoarele perechi produce o coliziune?
+
+A) 10 si 17
+B) 8 si 10
+C) 5 si 6
+D) 14 si 15
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta.
+
+Calculam:
+
+```text
+10 mod 7 = 3
+17 mod 7 = 3
+```
+
+Deci ambele chei ajung la aceeasi pozitie, ceea ce produce o coliziune.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B:** `8 mod 7 = 1`, iar `10 mod 7 = 3`.
+* **C:** `5 mod 7 = 5`, iar `6 mod 7 = 6`.
+* **D:** `14 mod 7 = 0`, iar `15 mod 7 = 1`.
+
+**Concept verificat:** Hash table, coliziuni
+**Nivel:** Usor
+
+---
+
+## Intrebarea 32
+
+In medie, cautarea intr-un hash table bine dimensionat are complexitatea:
+
+A) O(1)
+B) O(log n)
+C) O(n)
+D) O(n log n)
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. In medie, daca functia hash distribuie bine cheile si tabelul nu este supraincarcat, cautarea se face in timp constant.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este specifica structurilor precum arborii echilibrati.
+* **C** poate aparea in cel mai rau caz, daca exista multe coliziuni.
+* **D** nu este specifica operatiilor simple din hash table.
+
+**Concept verificat:** Hash table, complexitate medie
+**Nivel:** Usor
+
+---
+
+## Intrebarea 33
+
+In cel mai rau caz, cautarea intr-un hash table cu chaining poate avea complexitatea:
+
+A) O(1)
+B) O(log n)
+C) O(n)
+D) O(n²)
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. In cel mai rau caz, toate cheile pot ajunge in aceeasi lista. Atunci cautarea devine echivalenta cu parcurgerea unei liste de `n` elemente.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este cazul mediu ideal, nu cazul cel mai rau.
+* **B** nu apare la chaining simplu cu lista nesortata.
+* **D** este prea mare pentru cautarea unui singur element.
+
+**Concept verificat:** Hash table, caz nefavorabil
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 34
+
+O coada cu prioritati poate fi implementata eficient folosind:
+
+A) un heap
+B) o stiva simpla
+C) o coada FIFO simpla
+D) un vector nesortat fara nicio regula
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Un heap permite accesul eficient la elementul cu prioritate maxima sau minima, in functie de tipul heapului.
+
+Operatiile principale sunt eficiente:
+
+```text
+insert: O(log n)
+extract-min / extract-max: O(log n)
+peek: O(1)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** functioneaza LIFO, nu dupa prioritati.
+* **C** functioneaza FIFO, nu dupa prioritati.
+* **D** ar face extragerea prioritatii costisitoare, deoarece ar trebui cautat elementul optim.
+
+**Concept verificat:** Heap, coada cu prioritati
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 35
+
+Se executa urmatoarele operatii pe o stiva vida:
+
+```text
+push(1)
+push(2)
+push(3)
+pop()
+pop()
+push(4)
+```
+
+Care este continutul stivei de jos in sus?
+
+A) 1, 4
+B) 4, 1
+C) 1, 2, 4
+D) 3, 4
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta.
+
+Urmarim pasii:
+
+```text
+push(1) -> [1]
+push(2) -> [1, 2]
+push(3) -> [1, 2, 3]
+pop()   -> se scoate 3, ramane [1, 2]
+pop()   -> se scoate 2, ramane [1]
+push(4) -> [1, 4]
+```
+
+De jos in sus, stiva este:
+
+```text
+1, 4
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** inverseaza ordinea din stiva.
+* **C** pastreaza gresit elementul `2`, care a fost scos.
+* **D** pastreaza gresit elementul `3`, care a fost scos.
+
+**Concept verificat:** Stiva
+**Nivel:** Usor
+
+---
+
+## Intrebarea 36
+
+Se executa urmatoarele operatii pe o coada vida:
+
+```text
+enqueue(10)
+enqueue(20)
+enqueue(30)
+dequeue()
+enqueue(40)
+dequeue()
+```
+
+Care este continutul cozii de la fata spre spate?
+
+A) 10, 40
+B) 20, 30
+C) 30, 40
+D) 40, 30
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta.
+
+Urmarim coada:
+
+```text
+enqueue(10) -> [10]
+enqueue(20) -> [10, 20]
+enqueue(30) -> [10, 20, 30]
+dequeue()   -> se scoate 10, ramane [20, 30]
+enqueue(40) -> [20, 30, 40]
+dequeue()   -> se scoate 20, ramane [30, 40]
+```
+
+De la fata spre spate, coada este:
+
+```text
+30, 40
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** pastreaza gresit elementul `10`, care a fost extras.
+* **B** pastreaza gresit elementul `20`, care a fost extras.
+* **D** inverseaza ordinea corecta.
+
+**Concept verificat:** Coada
+**Nivel:** Usor
+
+---
+
+## Intrebarea 37
+
+O expresie postfixata este evaluata in mod natural folosind:
+
+A) o stiva
+B) o coada FIFO
+C) un BST
+D) un hash table
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Pentru evaluarea unei expresii postfixate, operanzii sunt pusi pe stiva. Cand apare un operator, se extrag operanzii necesari, se calculeaza rezultatul si se pune inapoi pe stiva.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** nu permite extragerea ultimilor operanzi in ordinea necesara.
+* **C** nu este structura naturala pentru evaluarea directa a postfixului.
+* **D** este folosit pentru cautare rapida dupa chei, nu pentru evaluare postfixata.
+
+**Concept verificat:** Stiva, expresii postfixate
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 38
+
+Se evalueaza expresia postfixata:
+
+```text
+2 3 + 4 *
+```
+
+Care este rezultatul?
+
+A) 10
+B) 14
+C) 20
+D) 24
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Evaluam pas cu pas:
+
+```text
+2 3 +  = 5
+5 4 *  = 20
+```
+
+Deci rezultatul este `20`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** ar putea aparea printr-o interpretare gresita a ordinii operatiilor.
+* **B** este rezultatul expresiei `2 + 3 * 4`, nu al postfixului dat.
+* **D** nu rezulta din operatiile indicate.
+
+**Concept verificat:** Stiva, evaluare postfixata
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 39
+
+O coada circulara este utila deoarece:
+
+A) permite reutilizarea pozitiilor eliberate dintr-un vector
+B) sorteaza automat elementele
+C) elimina nevoia de indecsi
+D) functioneaza ca un BST
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Intr-o coada implementata cu vector, dupa extrageri, pozitiile de la inceput pot fi reutilizate daca folosim coada circulara.
+
+Astfel, indicii `front` si `rear` se pot intoarce la inceputul vectorului prin operatie modulo.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece o coada nu sorteaza elementele.
+* **C** este gresita deoarece coada circulara foloseste tot indecsi.
+* **D** este gresita deoarece nu are proprietati de arbore binar de cautare.
+
+**Concept verificat:** Coada circulara
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 40
+
+Intr-o coada circulara de dimensiune `m`, incrementarea unui index `i` se face de obicei prin:
+
+A) `i <- i + 2`
+B) `i <- (i + 1) mod m`
+C) `i <- i * 2`
+D) `i <- i div 2`
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Operatia modulo permite revenirea la inceputul vectorului dupa ultima pozitie.
+
+Exemplu, daca `m = 5` si `i = 4`:
+
+```text
+(i + 1) mod m = 5 mod 5 = 0
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** sare peste pozitii.
+* **C** si **D** nu descriu deplasarea circulara intr-o coada.
+
+**Concept verificat:** Coada circulara
+**Nivel:** Usor
+
+---
+
+## Intrebarea 41
+
+Se insereaza in BST cheile:
+
+```text
+30, 15, 50, 10, 20, 40, 60, 18
+```
+
+Care este parintele nodului cu cheia `18`?
+
+A) 10
+B) 15
+C) 20
+D) 30
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Urmarim inserarea lui `18`:
+
+* `18 < 30`, mergem in stanga;
+* `18 > 15`, mergem in dreapta;
+* `18 < 20`, mergem in stanga.
+
+Deci `18` devine fiul stang al lui `20`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este in subarborele stang al lui `15`.
+* **B** este bunicul lui `18`.
+* **D** este radacina arborelui, nu parintele direct.
+
+**Concept verificat:** BST, inserare
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 42
+
+Se insereaza in BST cheile:
+
+```text
+30, 15, 50, 10, 20, 40, 60
+```
+
+Care este parcurgerea in inordine?
+
+A) 30, 15, 10, 20, 50, 40, 60
+B) 10, 15, 20, 30, 40, 50, 60
+C) 60, 50, 40, 30, 20, 15, 10
+D) 30, 10, 15, 20, 40, 50, 60
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Intr-un BST, parcurgerea in inordine afiseaza cheile in ordine crescatoare.
+
+Cheile sortate sunt:
+
+```text
+10, 15, 20, 30, 40, 50, 60
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** seamana cu o parcurgere preordine partiala.
+* **C** este ordine descrescatoare.
+* **D** nu respecta regula stanga-nod-dreapta.
+
+**Concept verificat:** BST, inordine
+**Nivel:** Usor
+
+---
+
+## Intrebarea 43
+
+In BST-ul obtinut prin inserarea cheilor:
+
+```text
+40, 20, 60, 10, 30, 50, 70
+```
+
+Care este succesorul in inordine al nodului `40`?
+
+A) 20
+B) 30
+C) 50
+D) 60
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Succesorul in inordine al unui nod este urmatorul element in ordinea crescatoare.
+
+Parcurgerea in inordine este:
+
+```text
+10, 20, 30, 40, 50, 60, 70
+```
+
+Dupa `40` urmeaza `50`.
+
+Echivalent, deoarece `40` are subarbore drept, succesorul este minimul din subarborele drept, adica `50`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** si **B** sunt mai mici decat `40`, deci nu pot fi succesori.
+* **D** este in subarborele drept, dar nu este minimul din acel subarbore.
+
+**Concept verificat:** BST, succesor in inordine
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 44
+
+Intr-un BST, predecesorul in inordine al unui nod care are subarbore stang este:
+
+A) minimul din subarborele drept
+B) maximul din subarborele stang
+C) radacina arborelui
+D) orice frunza
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Predecesorul in inordine este elementul imediat mai mic decat nodul curent. Daca exista subarbore stang, acesta este maximul din subarborele stang.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** descrie succesorul, nu predecesorul.
+* **C** este gresita deoarece radacina nu este automat predecesor.
+* **D** este gresita deoarece nu orice frunza respecta conditia.
+
+**Concept verificat:** BST, predecesor in inordine
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 45
+
+Care dintre urmatoarele structuri este cea mai potrivita pentru implementarea functiei „Undo” intr-un editor text?
+
+A) stiva
+B) coada
+C) heap
+D) hash table
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Operatia „Undo” trebuie sa anuleze ultima actiune efectuata. Aceasta corespunde principiului LIFO al stivei.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** ar anula prima actiune, nu ultima.
+* **C** ar extrage dupa prioritate, nu dupa momentul introducerii.
+* **D** este util pentru cautare dupa cheie, nu pentru revenirea in ordinea inversa a actiunilor.
+
+**Concept verificat:** Aplicatii ale stivei
+**Nivel:** Usor
+
+---
+
+## Intrebarea 46
+
+Care structura este cea mai potrivita pentru gestionarea clientilor care asteapta la ghiseu, in ordinea sosirii?
+
+A) stiva
+B) coada
+C) heap
+D) arbore binar de cautare
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Clientii trebuie serviti in ordinea sosirii: primul venit, primul servit. Aceasta este exact regula FIFO a cozii.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** ar servi ultimul client sosit primul.
+* **C** ar servi dupa prioritate, nu dupa ordine.
+* **D** ar organiza clientii dupa chei, nu dupa sosire.
+
+**Concept verificat:** Aplicatii ale cozii
+**Nivel:** Usor
+
+---
+
+## Intrebarea 47
+
+Daca dorim sa obtinem mereu rapid cel mai mic element dintr-o colectie dinamica, structura potrivita este:
+
+A) min-heap
+B) stiva
+C) coada simpla
+D) lista nesortata
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Un min-heap pastreaza minimul in radacina, deci accesul la minim se face in `O(1)`, iar inserarea si extragerea minimului in `O(log n)`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** ofera acces la ultimul element introdus, nu la minim.
+* **C** ofera acces la primul element introdus, nu la minim.
+* **D** ar necesita cautarea prin toate elementele pentru a gasi minimul.
+
+**Concept verificat:** Heap, aplicatii
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 48
+
+Intr-un hash table cu chaining, daca functia hash distribuie uniform cheile, lungimea medie a listelor este proportionala cu:
+
+A) factorul de incarcare
+B) inaltimea arborelui
+C) numarul de niveluri ale heapului
+D) numarul de paranteze din expresie
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Factorul de incarcare este de obicei:
+
+```text
+alpha = n / m
+```
+
+unde `n` este numarul de chei, iar `m` este numarul de pozitii din tabel. In chaining, lungimea medie a listelor depinde de acest factor.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este specific arborilor.
+* **C** este specific heapurilor.
+* **D** nu are legatura cu hash table-ul.
+
+**Concept verificat:** Hash table, factor de incarcare
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 49
+
+Se considera o stiva in care se introduc, in ordine, valorile:
+
+```text
+1, 2, 3, 4
+```
+
+Daca apoi se extrag toate elementele, in ce ordine vor iesi?
+
+A) 1, 2, 3, 4
+B) 4, 3, 2, 1
+C) 2, 1, 4, 3
+D) 3, 4, 1, 2
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Stiva functioneaza LIFO: ultimul element introdus este primul extras.
+
+Introducem:
+
+```text
+1, apoi 2, apoi 3, apoi 4
+```
+
+Extragerea completa produce:
+
+```text
+4, 3, 2, 1
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este ordinea FIFO, specifica unei cozi.
+* **C** si **D** nu respecta regula LIFO.
+
+**Concept verificat:** Stiva, LIFO
+**Nivel:** Usor
+
+---
+
+## Intrebarea 50
+
+Se considera o coada in care se introduc, in ordine, valorile:
+
+```text
+1, 2, 3, 4
+```
+
+Daca apoi se extrag toate elementele, in ce ordine vor iesi?
+
+A) 1, 2, 3, 4
+B) 4, 3, 2, 1
+C) 2, 1, 4, 3
+D) 3, 4, 1, 2
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Coada functioneaza FIFO: primul element introdus este primul extras.
+
+Introducem:
+
+```text
+1, apoi 2, apoi 3, apoi 4
+```
+
+Extragerea completa produce:
+
+```text
+1, 2, 3, 4
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este ordinea LIFO, specifica unei stive.
+* **C** si **D** nu respecta ordinea de sosire.
+
+**Concept verificat:** Coada, FIFO
+**Nivel:** Usor
+
+---
+
+# Recapitulare raspunsuri SD 21–50
+
+| Intrebare | Raspuns |
+| --------: | :-----: |
+|        21 |    D    |
+|        22 |    A    |
+|        23 |    B    |
+|        24 |    A    |
+|        25 |    B    |
+|        26 |    B    |
+|        27 |    B    |
+|        28 |    B    |
+|        29 |    A    |
+|        30 |    B    |
+|        31 |    A    |
+|        32 |    A    |
+|        33 |    C    |
+|        34 |    A    |
+|        35 |    A    |
+|        36 |    C    |
+|        37 |    A    |
+|        38 |    C    |
+|        39 |    A    |
+|        40 |    B    |
+|        41 |    C    |
+|        42 |    B    |
+|        43 |    C    |
+|        44 |    B    |
+|        45 |    A    |
+|        46 |    B    |
+|        47 |    A    |
+|        48 |    A    |
+|        49 |    B    |
+|        50 |    A    |

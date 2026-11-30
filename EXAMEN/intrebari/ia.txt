@@ -1,0 +1,1660 @@
+# IA – Inteligenta Artificiala
+
+## Set 1: Intrebarile 1–25
+
+---
+
+## Intrebarea 1
+
+In rezolvarea problemelor prin cautare, o stare reprezinta:
+
+A) O configuratie posibila a problemei la un anumit moment
+B) Costul total al tuturor muchiilor din graf
+C) Numarul de noduri din arborele de cautare
+D) Functia care sorteaza nodurile alfabetic
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. O stare descrie o configuratie posibila a problemei. De exemplu, intr-un joc de tip puzzle, o stare poate fi pozitia curenta a pieselor.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece costul total nu este o stare, ci o valoare asociata unui drum.
+* **C** este gresita deoarece numarul de noduri descrie dimensiunea spatiului de cautare, nu o stare.
+* **D** este gresita deoarece sortarea alfabetica este doar o regula de departajare, nu o stare.
+
+**Concept verificat:** Cautare in spatiul starilor
+**Nivel:** Usor
+
+---
+
+## Intrebarea 2
+
+Intr-o problema de cautare, starea initiala este:
+
+A) Starea din care porneste algoritmul
+B) Starea cu cel mai mic cost din tot graful, indiferent de problema
+C) Orice stare care nu are succesori
+D) Ultima stare generata de algoritm
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Starea initiala este punctul de plecare al cautarii. Algoritmul incepe explorarea din aceasta stare si incearca sa ajunga la o stare scop.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece starea initiala nu este definita prin cost minim.
+* **C** descrie mai degraba o stare terminala sau frunza, nu starea initiala.
+* **D** este gresita deoarece ultima stare generata depinde de algoritm.
+
+**Concept verificat:** Probleme de cautare
+**Nivel:** Usor
+
+---
+
+## Intrebarea 3
+
+In cautarea in latime, BFS, nodurile sunt explorate:
+
+A) In ordinea adancimii descrescatoare
+B) Pe niveluri, pornind de la starea initiala
+C) Intotdeauna dupa valoarea euristicii
+D) Doar daca au cost negativ
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. BFS exploreaza mai intai toate nodurile aflate la distanta 1 de starea initiala, apoi cele la distanta 2 si asa mai departe.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** descrie gresit BFS; acesta nu merge mai intai la adancimi mari.
+* **C** descrie cautarea informata, nu BFS simplu.
+* **D** este gresita deoarece BFS nu depinde de costuri negative.
+
+**Concept verificat:** BFS
+**Nivel:** Usor
+
+---
+
+## Intrebarea 4
+
+Pentru un graf neponderat, daca se cauta cel mai scurt drum ca numar de muchii, algoritmul potrivit este:
+
+A) BFS
+B) DFS
+C) Minimax
+D) Perceptron
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Intr-un graf neponderat, BFS gaseste cel mai scurt drum in numar de muchii, deoarece exploreaza nodurile pe niveluri.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece DFS poate cobori pe un drum lung si nu garanteaza drumul minim.
+* **C** este folosit pentru jocuri, nu pentru drum minim in graf neponderat.
+* **D** este un model de clasificare, nu un algoritm de cautare in graf.
+
+**Concept verificat:** Cautare neinformata
+**Nivel:** Usor
+
+---
+
+## Intrebarea 5
+
+Cautarea Greedy Best-First alege urmatorul nod pe baza:
+
+A) Costului acumulat de la start, `g(n)`
+B) Euristicii `h(n)`
+C) Sumei `g(n) + h(n)`
+D) Numarului de muchii parcurse modulo 2
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Greedy Best-First Search alege nodul care pare cel mai apropiat de scop dupa valoarea euristicii `h(n)`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** descrie cautarea dupa cost uniform, nu Greedy Best-First.
+* **C** descrie algoritmul A*.
+* **D** nu are legatura cu algoritmii de cautare informata.
+
+**Concept verificat:** Cautare informata, Greedy Best-First
+**Nivel:** Usor
+
+---
+
+## Intrebarea 6
+
+Algoritmul A* evalueaza un nod `n` folosind functia:
+
+A) `f(n) = h(n)`
+B) `f(n) = g(n)`
+C) `f(n) = g(n) + h(n)`
+D) `f(n) = g(n) - h(n)`
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. In A*, `g(n)` reprezinta costul de la starea initiala pana la nodul `n`, iar `h(n)` estimeaza costul de la `n` pana la scop.
+
+Formula este:
+
+```text id="jxqjpk"
+f(n) = g(n) + h(n)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** descrie Greedy Best-First.
+* **B** descrie cautarea dupa cost uniform.
+* **D** este gresita deoarece A* nu scade euristica din costul acumulat.
+
+**Concept verificat:** Algoritmul A*
+**Nivel:** Usor
+
+---
+
+## Intrebarea 7
+
+Intr-un algoritm A*, daca pentru un nod avem `g(n) = 7` si `h(n) = 4`, atunci `f(n)` este:
+
+A) 3
+B) 4
+C) 7
+D) 11
+
+**Raspuns corect: D**
+
+**Explicatie:**
+
+Varianta **D** este corecta. Aplicam formula A*:
+
+```text id="3iu4dv"
+f(n) = g(n) + h(n) = 7 + 4 = 11
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** ar fi `g(n) - h(n)`, dar aceasta nu este formula A*.
+* **B** este doar euristica.
+* **C** este doar costul acumulat.
+
+**Concept verificat:** A*, calcul numeric
+**Nivel:** Usor
+
+---
+
+## Intrebarea 8
+
+O euristica admisibila pentru A* este o euristica ce:
+
+A) Supraestimeaza mereu costul pana la scop
+B) Nu supraestimeaza niciodata costul real pana la scop
+C) Este mereu egala cu zero doar pentru starea initiala
+D) Are valori negative obligatoriu
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. O euristica admisibila nu supraestimeaza costul real pana la scop. Ea este optimista sau exacta.
+
+Aceasta proprietate este importanta pentru ca A* sa poata garanta gasirea unei solutii optime, in conditiile uzuale.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este opusul admisibilitatii.
+* **C** este gresita; euristica este de obicei zero in starea scop, nu in starea initiala.
+* **D** este gresita deoarece euristicile nu trebuie sa fie negative.
+
+**Concept verificat:** Euristici, A*
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 9
+
+Se considera un graf in care din `S` se poate merge in `A`, `B` si `C`. Valorile euristicii sunt:
+
+```text id="ys8c80"
+h(A) = 5
+h(B) = 2
+h(C) = 4
+```
+
+Folosind Greedy Best-First, ce nod este ales primul dupa `S`?
+
+A) A
+B) B
+C) C
+D) Toate simultan
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Greedy Best-First alege nodul cu valoarea minima a euristicii `h(n)`.
+
+Avem:
+
+```text id="076ois"
+h(A) = 5
+h(B) = 2
+h(C) = 4
+```
+
+Cea mai mica valoare este `2`, deci se alege `B`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** are euristica mai mare decat `B`.
+* **C** are euristica mai mare decat `B`.
+* **D** este gresita deoarece algoritmul alege un nod pentru extindere, nu toate simultan.
+
+**Concept verificat:** Greedy Best-First
+**Nivel:** Usor
+
+---
+
+## Intrebarea 10
+
+Se considera urmatoarele valori pentru doua noduri in A*:
+
+```text id="0quusx"
+Nod A: g(A) = 3, h(A) = 6
+Nod B: g(B) = 5, h(B) = 2
+```
+
+Care nod este preferat de A*?
+
+A) A, deoarece are `g` mai mic
+B) B, deoarece are `h` mai mic
+C) B, deoarece are `f` mai mic
+D) A si B sunt egale
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Calculam:
+
+```text id="8ymjgu"
+f(A) = g(A) + h(A) = 3 + 6 = 9
+f(B) = g(B) + h(B) = 5 + 2 = 7
+```
+
+A* prefera nodul cu `f` mai mic, deci alege `B`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece A* nu foloseste doar `g`.
+* **B** este incompleta; faptul ca `h` este mai mic nu este singurul criteriu, dar aici `f` confirma alegerea.
+* **D** este gresita deoarece valorile `f` nu sunt egale.
+
+**Concept verificat:** A*, comparare noduri
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 11
+
+In jocurile cu doi jucatori, cu mutari alternative si suma zero, algoritmul Minimax presupune ca:
+
+A) Ambii jucatori aleg mutari aleatorii
+B) Jucatorul MAX maximizeaza scorul, iar jucatorul MIN il minimizeaza
+C) Nu exista adversar
+D) Euristica este ignorata complet in orice situatie
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. In Minimax, MAX incearca sa obtina un scor cat mai mare, iar MIN incearca sa reduca scorul lui MAX.
+
+Aceasta modeleaza un adversar rational.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece Minimax presupune decizii rationale, nu aleatoare.
+* **C** este gresita deoarece Minimax este pentru jocuri cu adversar.
+* **D** este gresita deoarece functiile de evaluare sunt folosite cand arborele nu poate fi explorat complet.
+
+**Concept verificat:** Minimax
+**Nivel:** Usor
+
+---
+
+## Intrebarea 12
+
+Intr-un arbore Minimax, un nod de tip MAX are ca fii valori terminale:
+
+```text id="bnb0as"
+3, 8, 5
+```
+
+Ce valoare primeste nodul MAX?
+
+A) 3
+B) 5
+C) 8
+D) 16
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Un nod MAX alege valoarea maxima dintre valorile fiilor.
+
+```text id="kh9sgb"
+max(3, 8, 5) = 8
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** ar fi alegerea unui nod MIN.
+* **B** este o valoare intermediara, dar nu maxima.
+* **D** este suma valorilor, iar Minimax nu insumeaza fiii.
+
+**Concept verificat:** Minimax, nod MAX
+**Nivel:** Usor
+
+---
+
+## Intrebarea 13
+
+Intr-un arbore Minimax, un nod de tip MIN are ca fii valori terminale:
+
+```text id="jnquya"
+4, 9, 2
+```
+
+Ce valoare primeste nodul MIN?
+
+A) 2
+B) 4
+C) 9
+D) 15
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Un nod MIN alege valoarea minima dintre valorile fiilor.
+
+```text id="ex97wf"
+min(4, 9, 2) = 2
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** nu este minima.
+* **C** ar fi alegerea unui nod MAX.
+* **D** este suma valorilor, dar Minimax nu foloseste suma fiilor.
+
+**Concept verificat:** Minimax, nod MIN
+**Nivel:** Usor
+
+---
+
+## Intrebarea 14
+
+Care este rolul algoritmului Alpha-Beta?
+
+A) Sa schimbe valoarea finala calculata de Minimax
+B) Sa reduca numarul de noduri evaluate, fara a schimba decizia Minimax
+C) Sa transforme jocul intr-o problema fara adversar
+D) Sa calculeze distante euclidiene intre exemple
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Alpha-Beta este o optimizare a Minimax. Ea elimina ramuri care nu mai pot influenta decizia finala.
+
+Rezultatul final este acelasi ca la Minimax, dar cu mai putine noduri evaluate.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece Alpha-Beta nu schimba decizia fata de Minimax complet.
+* **C** este gresita deoarece adversarul ramane modelat.
+* **D** descrie idei legate de KNN, nu Alpha-Beta.
+
+**Concept verificat:** Alpha-Beta pruning
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 15
+
+In Alpha-Beta, valoarea `alpha` reprezinta:
+
+A) Cea mai buna valoare garantata pana acum pentru MAX
+B) Cea mai buna valoare garantata pana acum pentru MIN
+C) Numarul total de frunze din arbore
+D) Rata de invatare a perceptronului
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. In Alpha-Beta, `alpha` reprezinta cea mai buna valoare gasita pana acum pentru jucatorul MAX de-a lungul drumului curent.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** descrie `beta`, nu `alpha`.
+* **C** nu are legatura cu semnificatia lui `alpha`.
+* **D** foloseste termenul alpha in alt context, dar nu in Alpha-Beta.
+
+**Concept verificat:** Alpha-Beta
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 16
+
+In Alpha-Beta, valoarea `beta` reprezinta:
+
+A) Cea mai buna valoare garantata pana acum pentru MIN
+B) Cea mai buna valoare garantata pana acum pentru MAX
+C) Numarul de epoci de antrenare
+D) Distanta dintre doi vecini in KNN
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. `beta` reprezinta cea mai buna valoare gasita pana acum pentru jucatorul MIN.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** descrie `alpha`.
+* **C** apartine invatarii automate, nu Alpha-Beta.
+* **D** apartine metodei celor mai apropiati vecini, nu cautarii in jocuri.
+
+**Concept verificat:** Alpha-Beta
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 17
+
+Invatarea supervizata presupune:
+
+A) Date de antrenare etichetate cu raspunsul corect
+B) Lipsa completa a oricaror exemple
+C) Doar cautare in grafuri
+D) Doar jocuri cu doi jucatori
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. In invatarea supervizata, modelul invata din exemple pentru care se cunosc etichetele corecte.
+
+Exemplu: imagini etichetate ca „pisica” sau „caine”.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece invatarea supervizata are nevoie de exemple.
+* **C** se refera la algoritmi de cautare, nu la invatare supervizata.
+* **D** se refera la Minimax, nu la machine learning.
+
+**Concept verificat:** Tipuri de invatare
+**Nivel:** Usor
+
+---
+
+## Intrebarea 18
+
+Invatarea nesupervizata presupune:
+
+A) Date fara etichete explicite, din care algoritmul cauta structuri sau grupuri
+B) Date etichetate obligatoriu manual
+C) Aplicarea exclusiva a algoritmului A*
+D) Folosirea doar a functiei sigmoid
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. In invatarea nesupervizata, datele nu au etichete cunoscute, iar algoritmul incearca sa descopere structuri, grupuri sau tipare.
+
+Un exemplu clasic este clustering-ul.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** descrie invatarea supervizata.
+* **C** este gresita deoarece A* este algoritm de cautare.
+* **D** este gresita deoarece sigmoidul este o functie de activare, nu defineste invatarea nesupervizata.
+
+**Concept verificat:** Tipuri de invatare
+**Nivel:** Usor
+
+---
+
+## Intrebarea 19
+
+In clasificare, scopul este:
+
+A) Prezicerea unei etichete discrete pentru un exemplu
+B) Sortarea alfabetica a datelor
+C) Gasirea drumului minim intr-un graf
+D) Alegerea mutarii optime in sah doar cu Minimax
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Clasificarea este o problema de invatare automata in care iesirea este o clasa discreta.
+
+Exemple:
+
+```text id="2v4f52"
+spam / non-spam
+bolnav / sanatos
+pisica / caine
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** nu este clasificare, ci sortare.
+* **C** este problema de cautare, nu clasificare.
+* **D** este o problema de jocuri, nu clasificare statistica.
+
+**Concept verificat:** Forme canonice ale problemelor de invatare
+**Nivel:** Usor
+
+---
+
+## Intrebarea 20
+
+In regresie, scopul este:
+
+A) Prezicerea unei valori numerice continue
+B) Prezicerea unei etichete discrete
+C) Alegerea nodului cu euristica minima
+D) Taierea ramurilor intr-un arbore Minimax
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Regresia prezice valori numerice continue, cum ar fi pretul unei locuinte, temperatura sau salariul.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** descrie clasificarea.
+* **C** descrie Greedy Best-First.
+* **D** descrie Alpha-Beta pruning.
+
+**Concept verificat:** Clasificare vs regresie
+**Nivel:** Usor
+
+---
+
+## Intrebarea 21
+
+Metoda celor mai apropiati vecini, KNN, clasifica un exemplu nou in functie de:
+
+A) Etichetele celor mai apropiate exemple din setul de antrenare
+B) Ultima stare vizitata de BFS
+C) Valoarea lui alpha din Alpha-Beta
+D) Constructorul clasei din care provine obiectul
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. KNN clasifica un exemplu nou analizand cei mai apropiati `k` vecini din setul de antrenare si alegand de obicei clasa majoritara.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** nu are legatura cu KNN.
+* **C** tine de Alpha-Beta, nu de invatare automata.
+* **D** este din POO, nu din KNN.
+
+**Concept verificat:** KNN
+**Nivel:** Usor
+
+---
+
+## Intrebarea 22
+
+In KNN, daca `k = 3`, iar cei mai apropiati vecini au clasele:
+
+```text id="37fekx"
+A, B, A
+```
+
+Ce clasa va fi atribuita exemplului nou, prin vot majoritar?
+
+A) A
+B) B
+C) A si B in mod egal
+D) Nicio clasa, deoarece k trebuie sa fie par
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Dintre cei 3 vecini, doi au clasa `A`, iar unul are clasa `B`.
+
+Prin vot majoritar:
+
+```text id="rjvzxf"
+A: 2 voturi
+B: 1 vot
+```
+
+Deci exemplul nou este clasificat ca `A`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** are doar un vot.
+* **C** este gresita deoarece nu exista egalitate.
+* **D** este gresita; de obicei se alege `k` impar tocmai pentru a evita egalitatile.
+
+**Concept verificat:** KNN, clasificare
+**Nivel:** Usor
+
+---
+
+## Intrebarea 23
+
+Pentru un clasificator binar, daca avem:
+
+```text id="nkf6mw"
+TP = 40
+FP = 10
+FN = 20
+TN = 30
+```
+
+Care este acuratetea?
+
+A) 0.40
+B) 0.50
+C) 0.70
+D) 0.80
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Acuratetea se calculeaza ca:
+
+```text id="a9603t"
+Accuracy = (TP + TN) / (TP + FP + FN + TN)
+```
+
+Inlocuim:
+
+```text id="q28q11"
+Accuracy = (40 + 30) / (40 + 10 + 20 + 30)
+Accuracy = 70 / 100 = 0.70
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** foloseste doar `TP`, nu toate cazurile.
+* **B** nu corespunde formulei.
+* **D** este prea mare; ar presupune 80 clasificari corecte din 100.
+
+**Concept verificat:** Masuri de performanta
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 24
+
+Perceptronul simplu poate rezolva direct:
+
+A) Probleme liniar separabile
+B) Orice problema XOR fara modificari
+C) Doar probleme nesupervizate
+D) Doar cautari in grafuri neponderate
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Perceptronul simplu este un clasificator liniar. El poate separa corect datele doar daca acestea sunt liniar separabile.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece XOR nu este liniar separabil si nu poate fi rezolvat de un perceptron simplu fara extensii.
+* **C** este gresita deoarece perceptronul este folosit in invatare supervizata.
+* **D** este gresita deoarece perceptronul nu este algoritm de cautare in grafuri.
+
+**Concept verificat:** Perceptron, separabilitate liniara
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 25
+
+Daca rezultatul aplicarii functiei sigmoid este `0.6`, gradientul local al sigmoidului este:
+
+A) 0.16
+B) 0.24
+C) 0.60
+D) 1.00
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Derivata functiei sigmoid se calculeaza folosind formula:
+
+```text id="zj7uwk"
+sigmoid'(x) = sigmoid(x) * (1 - sigmoid(x))
+```
+
+Daca `sigmoid(x) = 0.6`, atunci:
+
+```text id="fyojx7"
+sigmoid'(x) = 0.6 * (1 - 0.6)
+sigmoid'(x) = 0.6 * 0.4
+sigmoid'(x) = 0.24
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** ar rezulta din `0.4 * 0.4`, dar formula foloseste `0.6 * 0.4`.
+* **C** este valoarea sigmoidului, nu gradientul.
+* **D** este gresita deoarece derivata sigmoidului nu este 1 pentru valoarea 0.6.
+
+**Concept verificat:** Retele neuronale, sigmoid, gradient
+**Nivel:** Mediu
+
+---
+
+# Recapitulare raspunsuri IA 1–25
+
+| Intrebare | Raspuns |
+| --------: | :-----: |
+|         1 |    A    |
+|         2 |    A    |
+|         3 |    B    |
+|         4 |    A    |
+|         5 |    B    |
+|         6 |    C    |
+|         7 |    D    |
+|         8 |    B    |
+|         9 |    B    |
+|        10 |    C    |
+|        11 |    B    |
+|        12 |    C    |
+|        13 |    A    |
+|        14 |    B    |
+|        15 |    A    |
+|        16 |    A    |
+|        17 |    A    |
+|        18 |    A    |
+|        19 |    A    |
+|        20 |    A    |
+|        21 |    A    |
+|        22 |    A    |
+|        23 |    C    |
+|        24 |    A    |
+|        25 |    B    |
+# IA – Inteligenta Artificiala
+
+## Set 2: Intrebarile 26–50
+
+---
+
+## Intrebarea 26
+
+Se considera cautarea Greedy Best-First. Avem starea curenta `S`, cu succesori:
+
+```text
+A: h(A) = 6
+B: h(B) = 3
+C: h(C) = 5
+D: h(D) = 3
+```
+
+Daca la egalitate se alege lexicografic, ce nod este expandat primul?
+
+A) A
+B) B
+C) C
+D) D
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Greedy Best-First alege nodul cu cea mai mica valoare a euristicii `h(n)`.
+
+Valorile minime sunt:
+
+```text
+h(B) = 3
+h(D) = 3
+```
+
+Intre `B` si `D`, daca se aplica ordinea lexicografica, se alege `B`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece `h(A) = 6`, mai mare decat `3`.
+* **C** este gresita deoarece `h(C) = 5`, mai mare decat `3`.
+* **D** are aceeasi euristica precum `B`, dar pierde la departajarea lexicografica.
+
+**Concept verificat:** Greedy Best-First, euristica, departajare
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 27
+
+Se considera algoritmul A*. Avem urmatoarele noduri in frontiera:
+
+```text
+A: g(A) = 4, h(A) = 6
+B: g(B) = 7, h(B) = 1
+C: g(C) = 3, h(C) = 7
+D: g(D) = 5, h(D) = 2
+```
+
+Care nod este ales pentru expandare?
+
+A) A
+B) B
+C) C
+D) D
+
+**Raspuns corect: D**
+
+**Explicatie:**
+
+Varianta **D** este corecta. In A* calculam:
+
+```text
+f(n) = g(n) + h(n)
+```
+
+Pentru fiecare nod:
+
+```text
+f(A) = 4 + 6 = 10
+f(B) = 7 + 1 = 8
+f(C) = 3 + 7 = 10
+f(D) = 5 + 2 = 7
+```
+
+Valoarea cea mai mica este `f(D) = 7`, deci se alege `D`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** are `f(A) = 10`, mai mare decat `7`.
+* **B** are `f(B) = 8`, apropiat, dar nu minim.
+* **C** are `f(C) = 10`, mai mare decat `7`.
+
+**Concept verificat:** A*, calculul functiei `f`
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 28
+
+Care afirmatie despre cautarea Greedy Best-First este corecta?
+
+A) Garanteaza intotdeauna drumul optim
+B) Foloseste doar euristica `h(n)` pentru alegerea nodului urmator
+C) Foloseste doar costul acumulat `g(n)`
+D) Este identica cu BFS
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Greedy Best-First alege nodul care pare cel mai aproape de scop conform euristicii `h(n)`.
+
+Ea nu tine cont de costul deja parcurs, ceea ce o poate face rapida, dar nu garanteaza mereu solutia optima.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece Greedy Best-First poate alege un drum aparent bun, dar mai costisitor.
+* **C** descrie cautarea dupa cost uniform.
+* **D** este gresita deoarece BFS exploreaza pe niveluri, nu dupa euristica.
+
+**Concept verificat:** Cautare informata
+**Nivel:** Usor
+
+---
+
+## Intrebarea 29
+
+Care afirmatie despre algoritmul A* este corecta, in conditiile unei euristici admisibile si consistente?
+
+A) Nu foloseste costuri pe muchii
+B) Poate garanta gasirea unui drum optim
+C) Este identic cu DFS
+D) Alege mereu nodul cu `h(n)` maxim
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. A* foloseste functia:
+
+```text
+f(n) = g(n) + h(n)
+```
+
+Daca euristica este admisibila si consistenta, A* poate garanta gasirea unei solutii optime, in conditiile standard ale algoritmului.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece A* foloseste costul acumulat `g(n)`.
+* **C** este gresita deoarece DFS exploreaza in adancime si nu foloseste `f(n)`.
+* **D** este gresita deoarece A* alege nodul cu `f(n)` minim, nu cu `h(n)` maxim.
+
+**Concept verificat:** A*, optimalitate
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 30
+
+In algoritmul A*, daca euristica este `h(n) = 0` pentru toate nodurile, algoritmul devine echivalent cu:
+
+A) Greedy Best-First
+B) Cautarea dupa cost uniform
+C) DFS
+D) Minimax
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Daca `h(n) = 0`, atunci:
+
+```text
+f(n) = g(n) + h(n) = g(n)
+```
+
+A* va alege nodul cu cel mai mic cost acumulat `g(n)`, ceea ce corespunde cautarii dupa cost uniform.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece Greedy Best-First foloseste doar `h(n)`.
+* **C** nu foloseste costuri cumulative.
+* **D** este algoritm pentru jocuri, nu cautare de drum in graf.
+
+**Concept verificat:** A*, caz particular
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 31
+
+Intr-un arbore de joc, un nod MAX are trei copii de tip MIN. Valorile finale calculate pentru acesti copii sunt:
+
+```text
+Copil 1: 4
+Copil 2: 9
+Copil 3: 6
+```
+
+Ce valoare va primi nodul MAX?
+
+A) 4
+B) 6
+C) 9
+D) 19
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Un nod MAX alege cea mai mare valoare dintre copiii sai:
+
+```text
+max(4, 9, 6) = 9
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** ar fi valoarea aleasa de un nod MIN.
+* **B** este valoare intermediara, nu maxima.
+* **D** este suma valorilor, dar Minimax nu insumeaza valorile fiilor.
+
+**Concept verificat:** Minimax, nod MAX
+**Nivel:** Usor
+
+---
+
+## Intrebarea 32
+
+Intr-un arbore de joc, un nod MIN are trei copii cu valorile:
+
+```text
+7, 2, 5
+```
+
+Ce valoare primeste nodul MIN?
+
+A) 2
+B) 5
+C) 7
+D) 14
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Un nod MIN alege valoarea minima dintre copiii sai:
+
+```text
+min(7, 2, 5) = 2
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** nu este valoarea minima.
+* **C** ar fi aleasa de un nod MAX.
+* **D** este suma valorilor, iar Minimax nu foloseste suma.
+
+**Concept verificat:** Minimax, nod MIN
+**Nivel:** Usor
+
+---
+
+## Intrebarea 33
+
+Se considera un arbore Minimax cu radacina MAX. Radacina are doi copii de tip MIN:
+
+```text
+Primul MIN are frunze: 5, 8
+Al doilea MIN are frunze: 3, 10
+```
+
+Ce valoare primeste radacina MAX?
+
+A) 3
+B) 5
+C) 8
+D) 10
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Calculam valorile copiilor de tip MIN:
+
+```text
+Primul MIN: min(5, 8) = 5
+Al doilea MIN: min(3, 10) = 3
+```
+
+Radacina este MAX, deci alege:
+
+```text
+max(5, 3) = 5
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este valoarea celui de-al doilea nod MIN, dar radacina MAX alege maximul dintre 5 si 3.
+* **C** este o frunza, dar nu valoarea minimizata a primului copil.
+* **D** este o frunza, dar MIN ar evita aceasta valoare in al doilea subarbore.
+
+**Concept verificat:** Minimax pe doua niveluri
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 34
+
+In Alpha-Beta pruning, o taiere poate aparea atunci cand:
+
+A) `alpha >= beta`
+B) `alpha < beta` mereu
+C) `h(n) = 0`
+D) `g(n) = h(n)`
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. In Alpha-Beta, cand `alpha >= beta`, ramura curenta nu mai poate influenta decizia finala si poate fi taiata.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece atunci nu avem conditia de taiere.
+* **C** tine de euristica in cautare, nu de Alpha-Beta.
+* **D** este o relatie intre cost si euristica, specifica A*, nu Minimax.
+
+**Concept verificat:** Alpha-Beta pruning
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 35
+
+Care este rolul unei functii de evaluare intr-un joc?
+
+A) Sa estimeze cat de favorabila este o stare pentru un jucator
+B) Sa sorteze alfabetic toate mutarile
+C) Sa calculeze distanta euclidiana intre exemple
+D) Sa verifice daca o baza de date este normalizata
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Functia de evaluare este folosita atunci cand nu putem explora intreg arborele de joc pana la starile finale. Ea estimeaza cat de buna este o stare pentru jucatorul MAX sau pentru jucatorul analizat.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** nu descrie scopul functiei de evaluare.
+* **C** tine de KNN, nu de jocuri.
+* **D** tine de baze de date, nu de inteligenta artificiala.
+
+**Concept verificat:** Jocuri, functie de evaluare
+**Nivel:** Usor
+
+---
+
+## Intrebarea 36
+
+In invatarea automata, setul de antrenare este folosit pentru:
+
+A) A ajusta modelul pe baza exemplelor disponibile
+B) A evalua exclusiv modelul final fara invatare
+C) A sterge datele gresite automat
+D) A construi arborele Minimax
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Setul de antrenare este folosit pentru invatarea parametrilor modelului sau pentru memorarea exemplelor, in functie de algoritm.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** descrie mai degraba setul de test.
+* **C** este gresita deoarece datele nu sunt sterse automat.
+* **D** tine de jocuri, nu de antrenarea unui model de invatare automata.
+
+**Concept verificat:** Invatare automata, set de antrenare
+**Nivel:** Usor
+
+---
+
+## Intrebarea 37
+
+Setul de test este folosit pentru:
+
+A) A evalua performanta modelului pe exemple nefolosite la antrenare
+B) A modifica direct ponderile modelului la fiecare pas
+C) A defini starea initiala in A*
+D) A calcula valoarea `alpha` in Minimax
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Setul de test contine exemple separate de cele de antrenare si este folosit pentru a estima cum se comporta modelul pe date noi.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** descrie folosirea datelor la antrenare, nu la testare.
+* **C** tine de algoritmul A*.
+* **D** tine de Alpha-Beta, nu de evaluarea modelelor ML.
+
+**Concept verificat:** Evaluarea modelelor
+**Nivel:** Usor
+
+---
+
+## Intrebarea 38
+
+Daca un model are performanta foarte buna pe setul de antrenare, dar performanta slaba pe setul de test, fenomenul se numeste:
+
+A) Overfitting
+B) Underflow
+C) Alpha pruning
+D) Backtracking
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Overfitting inseamna ca modelul a invatat prea bine particularitatile setului de antrenare, inclusiv zgomotul, si generalizeaza slab pe date noi.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este un fenomen numeric, nu unul de generalizare.
+* **C** tine de Alpha-Beta.
+* **D** este o tehnica de cautare, nu un fenomen de invatare automata.
+
+**Concept verificat:** Overfitting
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 39
+
+Daca un model este prea simplu si are performanta slaba atat pe setul de antrenare, cat si pe setul de test, fenomenul se numeste:
+
+A) Underfitting
+B) Overfitting
+C) Minimax
+D) Pruning
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Underfitting apare atunci cand modelul nu este suficient de complex pentru a surprinde relatia dintre intrari si iesiri.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** descrie performanta buna pe antrenare si slaba pe test.
+* **C** este algoritm pentru jocuri.
+* **D** inseamna taiere de ramuri sau reducere a complexitatii, dar nu denumeste fenomenul descris.
+
+**Concept verificat:** Underfitting
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 40
+
+In KNN, alegerea unui `k` foarte mic, de exemplu `k = 1`, poate duce mai usor la:
+
+A) Sensibilitate mare la zgomot
+B) Ignorarea completa a datelor de antrenare
+C) Transformarea problemei in Minimax
+D) Eliminarea distantei dintre exemple
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Cu `k = 1`, clasificarea depinde de cel mai apropiat exemplu. Daca acel exemplu este zgomotos sau etichetat gresit, predictia poate fi gresita.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece KNN foloseste direct datele de antrenare.
+* **C** este fara legatura cu KNN.
+* **D** este gresita deoarece KNN se bazeaza pe distante.
+
+**Concept verificat:** KNN, alegerea lui `k`
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 41
+
+In KNN, alegerea unui `k` foarte mare poate duce la:
+
+A) O decizie prea influentata de structura globala, pierzand detalii locale
+B) Imposibilitatea calculului oricarei distante
+C) Transformarea modelului intr-un perceptron
+D) Folosirea functiei A*
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Un `k` foarte mare poate face modelul prea general, deoarece ia in calcul prea multi vecini, inclusiv exemple indepartate.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece distantele se pot calcula in continuare.
+* **C** este gresita deoarece KNN nu devine perceptron.
+* **D** este gresita deoarece A* nu are legatura cu KNN.
+
+**Concept verificat:** KNN, alegerea hiperparametrului `k`
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 42
+
+Pentru doua puncte in plan, `P(1, 2)` si `Q(4, 6)`, distanta euclidiana este:
+
+A) 3
+B) 4
+C) 5
+D) 7
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Distanta euclidiana se calculeaza astfel:
+
+```text
+d(P, Q) = sqrt((4 - 1)^2 + (6 - 2)^2)
+d(P, Q) = sqrt(3^2 + 4^2)
+d(P, Q) = sqrt(9 + 16)
+d(P, Q) = sqrt(25) = 5
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** reprezinta diferenta pe prima coordonata.
+* **B** reprezinta diferenta pe a doua coordonata.
+* **D** este suma diferentelor absolute, nu distanta euclidiana.
+
+**Concept verificat:** KNN, distanta euclidiana
+**Nivel:** Usor
+
+---
+
+## Intrebarea 43
+
+Pentru clasificare binara, precizia, precision, se calculeaza ca:
+
+A) `TP / (TP + FP)`
+B) `TP / (TP + FN)`
+C) `(TP + TN) / total`
+D) `TN / (TN + FP)`
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Precizia arata dintre exemplele prezise ca pozitive cate sunt cu adevarat pozitive.
+
+Formula este:
+
+```text
+Precision = TP / (TP + FP)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este formula pentru recall.
+* **C** este formula pentru acuratete.
+* **D** este specificitatea.
+
+**Concept verificat:** Masuri de performanta
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 44
+
+Pentru clasificare binara, recall-ul se calculeaza ca:
+
+A) `TP / (TP + FP)`
+B) `TP / (TP + FN)`
+C) `FP / (FP + TN)`
+D) `TN / total`
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Recall-ul arata dintre toate exemplele pozitive reale cate au fost gasite corect de model.
+
+Formula este:
+
+```text
+Recall = TP / (TP + FN)
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este precizia.
+* **C** este rata de fals pozitiv.
+* **D** nu reprezinta recall.
+
+**Concept verificat:** Masuri de performanta
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 45
+
+Se considera:
+
+```text
+TP = 30
+FP = 10
+FN = 15
+TN = 45
+```
+
+Care este precizia?
+
+A) 0.50
+B) 0.60
+C) 0.75
+D) 0.90
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Precizia este:
+
+```text
+Precision = TP / (TP + FP)
+Precision = 30 / (30 + 10)
+Precision = 30 / 40 = 0.75
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** nu respecta formula.
+* **B** ar putea aparea prin impartirea lui `TP` la `TP + FN`, dar aceea este recall-ul.
+* **D** este prea mare pentru valorile date.
+
+**Concept verificat:** Precision
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 46
+
+Se considera:
+
+```text
+TP = 30
+FP = 10
+FN = 15
+TN = 45
+```
+
+Care este recall-ul?
+
+A) 0.50
+B) 0.666...
+C) 0.75
+D) 0.90
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Recall-ul este:
+
+```text
+Recall = TP / (TP + FN)
+Recall = 30 / (30 + 15)
+Recall = 30 / 45 = 0.666...
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** nu corespunde formulei.
+* **C** este precizia pentru valorile date.
+* **D** este prea mare pentru raportul calculat.
+
+**Concept verificat:** Recall
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 47
+
+Problema XOR nu poate fi rezolvata de un perceptron simplu deoarece:
+
+A) Clasele nu sunt liniar separabile
+B) Are prea putine exemple pentru a fi reprezentata
+C) Nu are iesiri binare
+D) Nu poate fi scrisa sub forma de tabel
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. XOR este exemplul clasic de problema neliniar separabila. Un perceptron simplu construieste o frontiera de decizie liniara, deci nu poate separa corect clasele XOR.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece problema XOR are suficiente exemple pentru a demonstra limita perceptronului.
+* **C** este gresita deoarece XOR are iesiri binare.
+* **D** este gresita deoarece XOR se reprezinta foarte simplu printr-un tabel de adevar.
+
+**Concept verificat:** Perceptron, XOR
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 48
+
+O solutie pentru problema XOR in retele neuronale este:
+
+A) Folosirea unei retele cu cel putin un strat ascuns si functie de activare neliniara
+B) Folosirea unui singur perceptron fara activare
+C) Sortarea exemplelor dupa eticheta
+D) Aplicarea algoritmului BFS
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Problema XOR poate fi rezolvata cu o retea neuronala care are cel putin un strat ascuns si functii de activare neliniare. Acestea permit construirea unor frontiere de decizie neliniare.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece un singur perceptron simplu nu poate rezolva XOR.
+* **C** nu rezolva problema clasificarii.
+* **D** este algoritm de cautare in grafuri, nu metoda de clasificare pentru XOR.
+
+**Concept verificat:** XOR, retele neuronale
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 49
+
+Functia sigmoid are valori in intervalul:
+
+A) `(-∞, +∞)`
+B) `[0, +∞)`
+C) `(0, 1)`
+D) `{-1, 1}`
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Functia sigmoid este:
+
+```text
+sigma(x) = 1 / (1 + e^(-x))
+```
+
+Ea produce valori intre 0 si 1, fara a atinge exact aceste limite pentru valori finite ale lui `x`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** descrie domeniul de intrare posibil, nu valorile de iesire.
+* **B** este prea larg; sigmoidul nu depaseste 1.
+* **D** descrie mai degraba o functie prag bipolara, nu sigmoid.
+
+**Concept verificat:** Functii de activare
+**Nivel:** Usor
+
+---
+
+## Intrebarea 50
+
+Daca iesirea sigmoidului este `0.8`, derivata locala a sigmoidului este:
+
+A) 0.08
+B) 0.16
+C) 0.20
+D) 0.80
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Derivata sigmoidului se calculeaza cu formula:
+
+```text
+sigma'(x) = sigma(x) * (1 - sigma(x))
+```
+
+Daca `sigma(x) = 0.8`, atunci:
+
+```text
+sigma'(x) = 0.8 * (1 - 0.8)
+sigma'(x) = 0.8 * 0.2
+sigma'(x) = 0.16
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** ar rezulta dintr-un calcul gresit.
+* **C** este doar `1 - 0.8`, nu derivata.
+* **D** este valoarea sigmoidului, nu derivata.
+
+**Concept verificat:** Sigmoid, derivata, backpropagation
+**Nivel:** Mediu
+
+---
+
+# Recapitulare raspunsuri IA 26–50
+
+| Intrebare | Raspuns |
+| --------: | :-----: |
+|        26 |    B    |
+|        27 |    D    |
+|        28 |    B    |
+|        29 |    B    |
+|        30 |    B    |
+|        31 |    C    |
+|        32 |    A    |
+|        33 |    B    |
+|        34 |    A    |
+|        35 |    A    |
+|        36 |    A    |
+|        37 |    A    |
+|        38 |    A    |
+|        39 |    A    |
+|        40 |    A    |
+|        41 |    A    |
+|        42 |    C    |
+|        43 |    A    |
+|        44 |    B    |
+|        45 |    C    |
+|        46 |    B    |
+|        47 |    A    |
+|        48 |    A    |
+|        49 |    C    |
+|        50 |    B    |

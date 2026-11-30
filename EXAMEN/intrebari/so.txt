@@ -1,0 +1,1514 @@
+# SO – Sisteme de Operare
+
+## Set 1: Intrebarile 1–25
+
+---
+
+## Intrebarea 1
+
+Ce este un proces intr-un sistem de operare?
+
+A) Un program aflat in executie
+B) Un fisier text salvat pe disc
+C) O comanda SQL
+D) O variabila globala dintr-un program
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Un proces este o instanta a unui program aflat in executie. El are propriul spatiu de adrese, stare, registri, stiva, heap si resurse asociate.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece un fisier text nu este un proces.
+* **C** tine de baze de date, nu de sisteme de operare.
+* **D** este doar o componenta posibila a unui program, nu un proces.
+
+**Concept verificat:** Procese
+**Nivel:** Usor
+
+---
+
+## Intrebarea 2
+
+Ce este un thread?
+
+A) O unitate de executie in interiorul unui proces
+B) Un fisier executabil aflat pe disc
+C) O tabela dintr-o baza de date
+D) Un algoritm de sortare
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Un thread este o unitate de executie mai usoara decat procesul. Mai multe thread-uri pot exista in acelasi proces si pot partaja acelasi spatiu de adrese.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece un thread nu este un fisier.
+* **C** tine de baze de date.
+* **D** tine de algoritmi, nu de sistemul de operare.
+
+**Concept verificat:** Thread-uri
+**Nivel:** Usor
+
+---
+
+## Intrebarea 3
+
+Care este diferenta principala dintre proces si thread?
+
+A) Procesele partajeaza obligatoriu aceeasi stiva, thread-urile nu
+B) Procesele au de obicei spatii de adrese separate, thread-urile aceluiasi proces partajeaza spatiul de adrese
+C) Thread-urile nu pot rula niciodata in paralel
+D) Procesele nu au stare
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Procesele sunt izolate intre ele prin spatii de adrese separate. Thread-urile aceluiasi proces partajeaza memoria procesului, dar au de obicei propriile stive si contexte de executie.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** inverseaza ideea corecta.
+* **C** este gresita deoarece thread-urile pot rula concurent sau paralel.
+* **D** este gresita deoarece procesele au stari precum ready, running, blocked.
+
+**Concept verificat:** Procese vs thread-uri
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 4
+
+Care este rolul apelului sistem `fork()` in Unix/Linux?
+
+A) Creeaza un proces copil aproape identic cu procesul parinte
+B) Sterge procesul curent
+C) Creeaza automat un fisier pe disc
+D) Opreste planificatorul de procese
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. `fork()` creeaza un proces copil care este o copie a procesului parinte. Dupa apel, exista doua procese care continua executia: parintele si copilul.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece `fork()` nu sterge procesul.
+* **C** este gresita deoarece nu creeaza automat fisiere.
+* **D** este gresita deoarece planificatorul nu este oprit.
+
+**Concept verificat:** Procese, `fork()`
+**Nivel:** Usor
+
+---
+
+## Intrebarea 5
+
+Ce returneaza `fork()` in procesul copil?
+
+A) Un numar pozitiv
+B) 0
+C) -1 intotdeauna
+D) Adresa procesului parinte
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. In procesul copil, `fork()` returneaza `0`. In procesul parinte, `fork()` returneaza PID-ul copilului, iar in caz de eroare returneaza `-1`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** descrie valoarea returnata in parinte.
+* **C** apare doar in caz de eroare.
+* **D** este gresita deoarece `fork()` nu returneaza adresa parintelui.
+
+**Concept verificat:** `fork()`
+**Nivel:** Usor
+
+---
+
+## Intrebarea 6
+
+Ce returneaza `fork()` in procesul parinte, daca apelul reuseste?
+
+A) 0
+B) PID-ul procesului copil
+C) Mereu -1
+D) Numarul total de procese din sistem
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. In parinte, `fork()` returneaza identificatorul procesului copil, adica PID-ul acestuia.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este valoarea returnata in copil.
+* **C** indica eroare, nu succes.
+* **D** nu este returnat de `fork()`.
+
+**Concept verificat:** `fork()`
+**Nivel:** Usor
+
+---
+
+## Intrebarea 7
+
+Ce face apelul `exec()` intr-un proces Unix/Linux?
+
+A) Inlocuieste imaginea procesului curent cu un alt program
+B) Creeaza obligatoriu un proces copil
+C) Dubleaza stiva procesului curent
+D) Blocheaza toate semafoarele
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Familia de apeluri `exec()` inlocuieste codul si datele procesului curent cu un program nou. Procesul ramane acelasi ca PID, dar executa alt program.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece `exec()` nu creeaza proces copil; de obicei se foloseste impreuna cu `fork()`.
+* **C** este gresita deoarece nu dubleaza stiva.
+* **D** nu are legatura cu `exec()`.
+
+**Concept verificat:** Procese, `exec()`
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 8
+
+Ce face apelul `wait()` in procesul parinte?
+
+A) Asteapta terminarea unui proces copil
+B) Creeaza un copil nou
+C) Inlocuieste procesul curent cu alt program
+D) Sterge toate fisierele temporare
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. `wait()` permite procesului parinte sa astepte terminarea unui proces copil si sa preia codul lui de terminare.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** descrie `fork()`.
+* **C** descrie `exec()`.
+* **D** nu este rolul lui `wait()`.
+
+**Concept verificat:** Procese, `wait()`
+**Nivel:** Usor
+
+---
+
+## Intrebarea 9
+
+Ce este un proces zombie?
+
+A) Un proces terminat, dar al carui cod de terminare nu a fost inca preluat de parinte
+B) Un proces care nu a fost niciodata creat
+C) Un proces care ruleaza doar in memoria cache
+D) Un thread care nu are stiva
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Un proces zombie este un proces copil care s-a terminat, dar parintele nu a apelat inca `wait()` pentru a-i prelua statusul de terminare.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece procesul zombie a existat si s-a terminat.
+* **C** nu descrie un concept real de proces zombie.
+* **D** este gresita deoarece zombie se refera la procese, nu la thread-uri fara stiva.
+
+**Concept verificat:** Procese, zombie
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 10
+
+Ce este un semafor in sistemele de operare?
+
+A) Un mecanism de sincronizare folosit pentru controlul accesului la resurse partajate
+B) Un algoritm de sortare
+C) Un tip de memorie secundara
+D) O instructiune SQL pentru grupare
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Un semafor este un mecanism de sincronizare folosit pentru a controla accesul proceselor sau thread-urilor la resurse comune.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** tine de algoritmi, nu de sincronizare.
+* **C** este gresita deoarece semaforul nu este un tip de memorie.
+* **D** tine de baze de date.
+
+**Concept verificat:** Sincronizare, semafoare
+**Nivel:** Usor
+
+---
+
+## Intrebarea 11
+
+Care este rolul unui mutex?
+
+A) Asigura excluderea mutuala la accesarea unei sectiuni critice
+B) Sorteaza procesele dupa PID
+C) Creeaza automat memorie virtuala
+D) Dubleaza numarul de thread-uri
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Un mutex este folosit pentru a permite unui singur thread sau proces sa intre intr-o sectiune critica la un moment dat.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** nu are legatura cu mutexul.
+* **C** tine de gestiunea memoriei.
+* **D** este gresita deoarece mutexul nu creeaza thread-uri.
+
+**Concept verificat:** Mutex, sectiune critica
+**Nivel:** Usor
+
+---
+
+## Intrebarea 12
+
+Ce este o sectiune critica?
+
+A) O portiune de cod care acceseaza resurse partajate si trebuie protejata impotriva accesului simultan necontrolat
+B) O functie care nu poate fi compilata
+C) O zona de disc defecta
+D) O comanda de stergere a proceselor
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Sectiunea critica este partea din program unde se acceseaza resurse comune, precum variabile partajate, fisiere sau structuri de date comune.
+
+Daca mai multe procese/thread-uri intra simultan in sectiunea critica fara sincronizare, pot aparea conditii de cursa.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** nu defineste sectiunea critica.
+* **C** tine de hardware/stocare, nu de sincronizare.
+* **D** nu are legatura cu conceptul.
+
+**Concept verificat:** Sectiune critica
+**Nivel:** Usor
+
+---
+
+## Intrebarea 13
+
+Ce este o conditie de cursa, race condition?
+
+A) O situatie in care rezultatul depinde de ordinea imprevizibila a executiei proceselor/thread-urilor
+B) O metoda de planificare Round-Robin
+C) O eroare care apare doar la compilare
+D) O tehnica de alocare contigua a memoriei
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. O conditie de cursa apare atunci cand mai multe procese sau thread-uri acceseaza date comune, iar rezultatul depinde de ordinea exacta in care se executa operatiile.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este un algoritm de planificare, nu o conditie de cursa.
+* **C** este gresita deoarece race condition apare la executie.
+* **D** tine de gestiunea memoriei.
+
+**Concept verificat:** Sincronizare, race condition
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 14
+
+Ce este comunicarea inter-proces, IPC?
+
+A) Mecanisme prin care procesele pot schimba date sau semnale intre ele
+B) O metoda de normalizare a bazelor de date
+C) O functie de activare din retele neuronale
+D) O structura de date de tip heap
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. IPC inseamna Inter-Process Communication si include mecanisme precum pipe-uri, cozi de mesaje, memorie partajata, socket-uri si semnale.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** tine de baze de date.
+* **C** tine de inteligenta artificiala.
+* **D** tine de structuri de date.
+
+**Concept verificat:** Comunicare intre procese
+**Nivel:** Usor
+
+---
+
+## Intrebarea 15
+
+Care dintre urmatoarele este un mecanism de comunicare intre procese?
+
+A) Pipe
+B) QuickSort
+C) Constructor de copiere
+D) GROUP BY
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Un pipe permite transmiterea unui flux de date intre procese, de obicei de la un proces producator catre un proces consumator.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este algoritm de sortare.
+* **C** tine de POO.
+* **D** tine de SQL.
+
+**Concept verificat:** IPC, pipe
+**Nivel:** Usor
+
+---
+
+## Intrebarea 16
+
+Ce este memoria partajata?
+
+A) O zona de memorie accesibila de mai multe procese pentru schimb rapid de date
+B) O zona privata accesibila doar kernelului si niciodata proceselor
+C) Un algoritm de planificare
+D) O tehnica de sortare a paginilor dupa nume
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Memoria partajata permite mai multor procese sa acceseze aceeasi zona de memorie. Este rapida, dar necesita sincronizare pentru a evita conditii de cursa.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece memoria partajata este tocmai accesibila proceselor implicate.
+* **C** tine de scheduling.
+* **D** nu are legatura cu memoria partajata.
+
+**Concept verificat:** IPC, memorie partajata
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 17
+
+Ce este planificarea proceselor?
+
+A) Alegerea procesului care va primi procesorul la un moment dat
+B) Stergerea tuturor proceselor inactive
+C) Transformarea proceselor in fisiere text
+D) Alocarea cheilor primare in baze de date
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Planificatorul decide ce proces sau thread va rula pe procesor, in functie de algoritmul de planificare folosit.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece planificarea nu inseamna stergere.
+* **C** nu are sens in contextul proceselor.
+* **D** tine de baze de date.
+
+**Concept verificat:** Planificarea proceselor
+**Nivel:** Usor
+
+---
+
+## Intrebarea 18
+
+In algoritmul FCFS, First Come First Served, procesele sunt executate:
+
+A) In ordinea sosirii
+B) In ordinea descrescatoare a prioritatii dinamice
+C) In functie de cea mai mica durata ramasa
+D) In functie de numarul de pagini din memorie
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. FCFS executa procesele in ordinea in care ajung in coada de asteptare.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** descrie planificarea pe prioritati.
+* **C** descrie strategii de tip Shortest Remaining Time.
+* **D** tine de memorie, nu de ordinea FCFS.
+
+**Concept verificat:** Scheduling, FCFS
+**Nivel:** Usor
+
+---
+
+## Intrebarea 19
+
+Care este un dezavantaj al algoritmului FCFS?
+
+A) Poate produce efectul de convoi, cand procese scurte asteapta dupa un proces lung
+B) Nu poate executa niciun proces
+C) Necesita obligatoriu euristica A*
+D) Nu permite folosirea memoriei virtuale
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. In FCFS, daca un proces lung ajunge primul, procesele scurte pot astepta mult timp, ceea ce se numeste efect de convoi.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este evident gresita; FCFS executa procese.
+* **C** tine de inteligenta artificiala.
+* **D** este gresita deoarece memoria virtuala nu depinde direct de FCFS.
+
+**Concept verificat:** FCFS, efect de convoi
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 20
+
+In algoritmul Round-Robin, fiecare proces primeste:
+
+A) Un interval de timp numit cuantum
+B) Toata memoria fizica disponibila
+C) Un fisier nou pe disc
+D) O cheie primara unica
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Round-Robin imparte timpul procesorului in cuante. Fiecare proces primeste procesorul pentru cel mult un cuantum, apoi, daca nu s-a terminat, este pus inapoi in coada.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** nu are legatura cu Round-Robin.
+* **C** este gresita deoarece scheduling-ul nu creeaza fisiere.
+* **D** tine de baze de date.
+
+**Concept verificat:** Round-Robin
+**Nivel:** Usor
+
+---
+
+## Intrebarea 21
+
+Care este avantajul principal al algoritmului Round-Robin?
+
+A) Ofera timp de raspuns bun pentru sisteme interactive
+B) Executa intotdeauna procesele in ordinea duratei minime
+C) Elimina complet schimbarea de context
+D) Nu foloseste coada de procese ready
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Round-Robin este potrivit pentru sisteme interactive deoarece fiecare proces primeste periodic procesorul, evitand monopolizarea CPU de catre un singur proces.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** descrie SJF/SRTF, nu Round-Robin.
+* **C** este gresita deoarece Round-Robin implica schimbari de context.
+* **D** este gresita deoarece foloseste de obicei o coada ready.
+
+**Concept verificat:** Scheduling, Round-Robin
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 22
+
+Daca in Round-Robin cuantumul este foarte mic, ce efect negativ poate aparea?
+
+A) Cresterea supraincarcarii datorate schimbarilor de context
+B) Disparitia tuturor proceselor blocked
+C) Eliminarea completa a timpului de asteptare
+D) Transformarea algoritmului in FCFS fara preemptie
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Un cuantum foarte mic duce la multe schimbari de context. Acestea au cost administrativ, deci prea multe pot reduce eficienta sistemului.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece procesele pot intra in continuare in starea blocked.
+* **C** este gresita deoarece timpul de asteptare nu dispare.
+* **D** este mai apropiat de cazul unui cuantum foarte mare, nu foarte mic.
+
+**Concept verificat:** Round-Robin, cuantum
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 23
+
+Daca in Round-Robin cuantumul este foarte mare, algoritmul se apropie ca comportament de:
+
+A) FCFS
+B) KNN
+C) Alpha-Beta
+D) Paging
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Daca un proces primeste un cuantum foarte mare, este posibil sa se termine inainte de a fi intrerupt. Astfel, algoritmul ajunge sa semene cu FCFS, unde procesele ruleaza mai mult in ordinea sosirii.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** tine de invatare automata.
+* **C** tine de jocuri.
+* **D** tine de gestiunea memoriei, nu scheduling.
+
+**Concept verificat:** Round-Robin, cuantum mare
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 24
+
+Se considera trei procese care sosesc toate la momentul 0:
+
+```text id="xq54nt"
+P1: durata CPU = 4
+P2: durata CPU = 3
+P3: durata CPU = 2
+```
+
+Se foloseste FCFS in ordinea P1, P2, P3. Care este timpul de finalizare al lui P2?
+
+A) 3
+B) 4
+C) 7
+D) 9
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. In FCFS, procesele ruleaza in ordinea sosirii:
+
+```text id="h9vtwm"
+P1 ruleaza de la 0 la 4
+P2 ruleaza de la 4 la 7
+P3 ruleaza de la 7 la 9
+```
+
+Deci P2 se termina la momentul `7`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este doar durata lui P2, nu timpul sau de finalizare.
+* **B** este momentul la care se termina P1.
+* **D** este momentul la care se termina P3.
+
+**Concept verificat:** Scheduling, FCFS
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 25
+
+Se considera doua procese care sosesc la momentul 0:
+
+```text id="50j6am"
+P1: durata CPU = 5
+P2: durata CPU = 5
+```
+
+Se foloseste Round-Robin cu cuantum `q = 2`, fara cost de schimbare de context. Care proces se termina primul daca ordinea initiala este P1, P2?
+
+A) P1
+B) P2
+C) Ambele se termina simultan
+D) Niciunul nu se termina
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Simulam Round-Robin:
+
+```text id="pd4ix6"
+0-2: P1 ruleaza, ramane 3
+2-4: P2 ruleaza, ramane 3
+4-6: P1 ruleaza, ramane 1
+6-8: P2 ruleaza, ramane 1
+8-9: P1 ruleaza si se termina
+9-10: P2 ruleaza si se termina
+```
+
+Primul proces terminat este P1.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece P2 termina dupa P1, la momentul 10.
+* **C** este gresita deoarece nu se termina simultan.
+* **D** este gresita deoarece ambele se termina.
+
+**Concept verificat:** Round-Robin, simulare
+**Nivel:** Mediu
+
+---
+
+# Recapitulare raspunsuri SO 1–25
+
+| Intrebare | Raspuns |
+| --------: | :-----: |
+|         1 |    A    |
+|         2 |    A    |
+|         3 |    B    |
+|         4 |    A    |
+|         5 |    B    |
+|         6 |    B    |
+|         7 |    A    |
+|         8 |    A    |
+|         9 |    A    |
+|        10 |    A    |
+|        11 |    A    |
+|        12 |    A    |
+|        13 |    A    |
+|        14 |    A    |
+|        15 |    A    |
+|        16 |    A    |
+|        17 |    A    |
+|        18 |    A    |
+|        19 |    A    |
+|        20 |    A    |
+|        21 |    A    |
+|        22 |    A    |
+|        23 |    A    |
+|        24 |    C    |
+|        25 |    A    |
+# SO – Sisteme de Operare
+
+## Set 2: Intrebarile 26–50
+
+---
+
+## Intrebarea 26
+
+Se considera doua procese care sosesc la momentul 0:
+
+```text
+P1: durata CPU = 6
+P2: durata CPU = 4
+```
+
+Se foloseste Round-Robin cu cuantum `q = 2`, fara cost de schimbare de context. Care este momentul de finalizare al lui `P2`, daca ordinea initiala este `P1, P2`?
+
+A) 4
+B) 6
+C) 8
+D) 10
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Simulam executia:
+
+```text
+0-2: P1 ruleaza, ramane 4
+2-4: P2 ruleaza, ramane 2
+4-6: P1 ruleaza, ramane 2
+6-8: P2 ruleaza, ramane 0
+```
+
+Deci `P2` se termina la momentul `8`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece la momentul 4, P2 mai are inca 2 unitati CPU.
+* **B** este gresita deoarece intre 4 si 6 ruleaza P1, nu P2.
+* **D** este momentul la care se termina P1, nu P2.
+
+**Concept verificat:** Round-Robin, simulare
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 27
+
+Se considera trei procese care sosesc toate la momentul 0:
+
+```text
+P1: durata CPU = 8
+P2: durata CPU = 4
+P3: durata CPU = 2
+```
+
+Daca se foloseste SJF nepreemptiv, care proces se executa primul?
+
+A) P1
+B) P2
+C) P3
+D) Se alege aleatoriu
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. SJF, Shortest Job First, alege procesul cu durata CPU cea mai mica.
+
+Duratele sunt:
+
+```text
+P1 = 8
+P2 = 4
+P3 = 2
+```
+
+Cel mai scurt este `P3`, deci el se executa primul.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este gresita deoarece `P1` are durata cea mai mare.
+* **B** este gresita deoarece `P2` este mai scurt decat `P1`, dar mai lung decat `P3`.
+* **D** este gresita deoarece SJF are criteriu clar: durata minima.
+
+**Concept verificat:** Planificare SJF
+**Nivel:** Usor
+
+---
+
+## Intrebarea 28
+
+Care este principalul dezavantaj al algoritmului SJF?
+
+A) Poate produce infometare pentru procesele lungi
+B) Nu permite rularea proceselor scurte
+C) Nu poate fi folosit pe un singur procesor
+D) Nu foloseste niciodata informatii despre durata proceselor
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Daca sosesc mereu procese scurte, procesele lungi pot astepta foarte mult. Acest fenomen se numeste **starvation**, adica infometare.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece SJF favorizeaza chiar procesele scurte.
+* **C** este gresita deoarece SJF poate fi folosit pe un singur procesor.
+* **D** este gresita deoarece SJF se bazeaza tocmai pe durata estimata a proceselor.
+
+**Concept verificat:** SJF, starvation
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 29
+
+Ce este preemptia in planificarea proceselor?
+
+A) Posibilitatea sistemului de operare de a intrerupe un proces si de a da procesorul altui proces
+B) Terminarea definitiva a tuturor proceselor
+C) Mutarea fisierelor din RAM pe disc
+D) Alocarea unei chei primare unui proces
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Preemptia permite sistemului de operare sa opreasca temporar un proces aflat in executie si sa planifice alt proces.
+
+Round-Robin este un exemplu de algoritm preemptiv.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece preemptia nu termina procesul, ci doar il intrerupe temporar.
+* **C** tine de memorie, nu de planificare CPU.
+* **D** tine de baze de date, nu de sisteme de operare.
+
+**Concept verificat:** Preemptie
+**Nivel:** Usor
+
+---
+
+## Intrebarea 30
+
+Care dintre urmatorii algoritmi de planificare este preemptiv prin natura sa?
+
+A) FCFS
+B) Round-Robin
+C) SJF nepreemptiv
+D) Planificarea manuala fara intreruperi
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Round-Robin acorda fiecarui proces un cuantum de timp. Daca procesul nu se termina in acel cuantum, este intrerupt si pus inapoi in coada.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este de obicei nepreemptiv.
+* **C** este explicit nepreemptiv.
+* **D** nu descrie un algoritm standard preemptiv.
+
+**Concept verificat:** Round-Robin, preemptie
+**Nivel:** Usor
+
+---
+
+## Intrebarea 31
+
+Ce este schimbarea de context, context switch?
+
+A) Salvarea starii procesului curent si incarcarea starii altui proces
+B) Stergerea memoriei cache dupa fiecare instructiune
+C) Compilarea unui program C
+D) Transformarea unui proces in thread
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. La schimbarea de context, sistemul salveaza informatiile procesului curent, cum ar fi registrii si contorul de program, apoi incarca informatiile procesului urmator.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece nu descrie schimbarea de context.
+* **C** tine de compilare, nu de planificare.
+* **D** este gresita deoarece un proces nu este transformat automat in thread.
+
+**Concept verificat:** Context switch
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 32
+
+Care este un cost asociat schimbarilor dese de context?
+
+A) Timp CPU consumat fara progres direct al proceselor utilizator
+B) Cresterea automata a vitezei procesorului
+C) Eliminarea tuturor deadlock-urilor
+D) Transformarea memoriei virtuale in memorie fizica
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Schimbarea de context consuma timp pentru salvarea si restaurarea starilor proceselor. In acel timp, procesorul nu executa efectiv instructiuni utile ale aplicatiilor.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece schimbarea de context nu creste viteza procesorului.
+* **C** este gresita deoarece nu elimina deadlock-urile.
+* **D** este gresita deoarece nu are legatura cu conversia memoriei virtuale in fizica.
+
+**Concept verificat:** Context switch, overhead
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 33
+
+Ce este interblocarea, deadlock?
+
+A) O situatie in care procesele asteapta unele dupa altele resurse si niciunul nu mai poate continua
+B) O situatie in care toate procesele se termina imediat
+C) Un algoritm de sortare a proceselor dupa prioritate
+D) O metoda de accelerare a memoriei virtuale
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Deadlock-ul apare atunci cand un grup de procese se blocheaza reciproc, fiecare asteptand o resursa detinuta de alt proces din grup.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este opusul unei blocari.
+* **C** tine de scheduling, nu de deadlock.
+* **D** tine de gestiunea memoriei, nu de interblocare.
+
+**Concept verificat:** Deadlock
+**Nivel:** Usor
+
+---
+
+## Intrebarea 34
+
+Care dintre urmatoarele este una dintre conditiile necesare pentru aparitia deadlock-ului?
+
+A) Excluderea mutuala
+B) Lipsa oricarei resurse partajate
+C) Toate procesele ruleaza secvential fara asteptare
+D) Toate resursele sunt infinite
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Una dintre conditiile Coffman pentru deadlock este excluderea mutuala: cel putin o resursa nu poate fi folosita simultan de mai multe procese.
+
+Cele patru conditii clasice sunt:
+
+```text
+1. excludere mutuala
+2. hold and wait
+3. fara preemptie asupra resurselor
+4. asteptare circulara
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece fara resurse partajate nu apare deadlock.
+* **C** este gresita deoarece deadlock presupune asteptare.
+* **D** este gresita deoarece resursele infinite ar elimina competitia pentru resurse.
+
+**Concept verificat:** Conditii deadlock
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 35
+
+Conditia „hold and wait” inseamna ca:
+
+A) Un proces detine deja o resursa si asteapta alta resursa
+B) Un proces nu detine nicio resursa si nu asteapta nimic
+C) Toate procesele elibereaza imediat toate resursele
+D) Resursele pot fi folosite de oricate procese simultan
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. „Hold and wait” apare cand un proces tine una sau mai multe resurse si, in acelasi timp, asteapta alte resurse.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** nu descrie o situatie de risc pentru deadlock.
+* **C** ar preveni deadlock-ul, nu l-ar produce.
+* **D** elimina excluderea mutuala, deci reduce riscul de deadlock.
+
+**Concept verificat:** Deadlock, hold and wait
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 36
+
+Conditia de asteptare circulara inseamna ca:
+
+A) Exista un lant circular de procese, fiecare asteptand o resursa detinuta de urmatorul
+B) Procesele ruleaza mereu in cerc pe procesor
+C) Memoria este impartita circular in pagini
+D) Coada ready este implementata circular
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Asteptarea circulara apare, de exemplu, cand:
+
+```text
+P1 asteapta o resursa detinuta de P2
+P2 asteapta o resursa detinuta de P3
+P3 asteapta o resursa detinuta de P1
+```
+
+Aceasta situatie poate duce la deadlock.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** confunda scheduling-ul cu deadlock-ul.
+* **C** tine de memorie, nu de asteptarea circulara.
+* **D** poate fi adevarat tehnic pentru unele cozi, dar nu defineste deadlock-ul.
+
+**Concept verificat:** Deadlock, asteptare circulara
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 37
+
+O metoda de prevenire a deadlock-ului este:
+
+A) Eliminarea uneia dintre conditiile necesare deadlock-ului
+B) Cresterea numarului de deadlock-uri permise
+C) Dezactivarea tuturor proceselor utilizator
+D) Ignorarea completa a resurselor
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Pentru a preveni deadlock-ul, se poate impiedica aparitia uneia dintre conditiile necesare, de exemplu asteptarea circulara sau hold and wait.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece nu dorim cresterea deadlock-urilor.
+* **C** nu este o solutie practica.
+* **D** este gresita deoarece resursele sunt tocmai cauza problemei.
+
+**Concept verificat:** Prevenire deadlock
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 38
+
+Ce este memoria virtuala?
+
+A) O abstractizare prin care procesele vad un spatiu de adrese propriu, posibil mai mare decat memoria fizica disponibila
+B) O memorie care nu exista in niciun fel
+C) O metoda de criptare a proceselor
+D) Un algoritm de planificare CPU
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Memoria virtuala permite fiecarui proces sa aiba impresia ca dispune de un spatiu de adrese propriu. Sistemul de operare si hardware-ul traduc adresele virtuale in adrese fizice.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** este gresita deoarece memoria virtuala este o abstractizare reala implementata de sistem.
+* **C** nu descrie memoria virtuala.
+* **D** tine de scheduling.
+
+**Concept verificat:** Memorie virtuala
+**Nivel:** Usor
+
+---
+
+## Intrebarea 39
+
+Ce este paginarea, paging?
+
+A) Impartirea memoriei virtuale in pagini si a memoriei fizice in cadre
+B) Sortarea proceselor dupa durata CPU
+C) Sincronizarea proceselor cu un mutex
+D) Crearea unui proces copil
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Paging-ul imparte spatiul virtual in pagini si memoria fizica in cadre de aceeasi dimensiune. Sistemul de operare mentine tabele de pagini pentru traducerea adreselor.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** tine de planificarea proceselor.
+* **C** tine de sincronizare.
+* **D** descrie `fork()`.
+
+**Concept verificat:** Paging
+**Nivel:** Usor
+
+---
+
+## Intrebarea 40
+
+Intr-un sistem cu paginare, tabela de pagini este folosita pentru:
+
+A) Traducerea paginilor virtuale in cadre fizice
+B) Stocarea parolelor utilizatorilor
+C) Planificarea proceselor dupa prioritate
+D) Calcularea timpului de asteptare in Round-Robin
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Tabela de pagini contine maparea dintre paginile virtuale ale unui proces si cadrele fizice din memoria RAM.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** nu este rolul tabelei de pagini.
+* **C** tine de scheduler.
+* **D** tine de analiza planificarii proceselor.
+
+**Concept verificat:** Tabela de pagini
+**Nivel:** Usor
+
+---
+
+## Intrebarea 41
+
+Daca dimensiunea paginii este `4 KB`, iar o adresa virtuala este `8196`, care este numarul paginii virtuale? Presupunem adresare de la 0.
+
+A) 0
+B) 1
+C) 2
+D) 4
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. `4 KB = 4096` octeti.
+
+Calculam numarul paginii:
+
+```text
+8196 div 4096 = 2
+```
+
+Deci adresa se afla in pagina virtuala `2`.
+
+Observatie: offset-ul ar fi:
+
+```text
+8196 mod 4096 = 4
+```
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** ar corespunde adreselor 0-4095.
+* **B** ar corespunde adreselor 4096-8191.
+* **D** este gresita deoarece 8196 nu ajunge in pagina 4.
+
+**Concept verificat:** Paging, pagina si offset
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 42
+
+Daca dimensiunea paginii este `1024` octeti, pentru adresa virtuala `2500`, offset-ul este:
+
+A) 2500
+B) 1024
+C) 452
+D) 2
+
+**Raspuns corect: C**
+
+**Explicatie:**
+
+Varianta **C** este corecta. Offset-ul se calculeaza ca restul impartirii adresei la dimensiunea paginii:
+
+```text
+2500 mod 1024 = 452
+```
+
+Numarul paginii ar fi:
+
+```text
+2500 div 1024 = 2
+```
+
+Dar intrebarea cere offset-ul, deci raspunsul este `452`.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este adresa completa, nu offset-ul.
+* **B** este dimensiunea paginii.
+* **D** este numarul paginii, nu offset-ul.
+
+**Concept verificat:** Paging, calcul offset
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 43
+
+Ce este un page fault?
+
+A) O situatie in care pagina ceruta nu se afla in memoria fizica si trebuie adusa din memorie secundara
+B) O eroare de sintaxa in programul C
+C) O intrerupere cauzata de finalizarea unui proces copil
+D) O metoda de alegere a procesului urmator in Round-Robin
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Page fault-ul apare cand procesul acceseaza o pagina care nu este incarcata in memoria fizica. Sistemul de operare trebuie sa o aduca, de exemplu, de pe disc.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** tine de compilare, nu de gestiunea memoriei.
+* **C** nu descrie page fault-ul.
+* **D** tine de scheduling.
+
+**Concept verificat:** Page fault
+**Nivel:** Usor
+
+---
+
+## Intrebarea 44
+
+Care este rolul algoritmilor de inlocuire a paginilor?
+
+A) Aleg pagina care va fi eliminata din memoria fizica atunci cand trebuie adusa o pagina noua
+B) Aleg procesul care primeste CPU
+C) Creeaza procese copil
+D) Previn toate exceptiile dintr-un program
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Cand apare un page fault si memoria fizica nu are cadre libere, sistemul trebuie sa aleaga o pagina care va fi evacuata. Aceasta alegere este facuta de un algoritm de inlocuire a paginilor.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** descrie planificarea proceselor.
+* **C** descrie `fork()`.
+* **D** este gresita deoarece algoritmii de paginare nu previn exceptiile programului.
+
+**Concept verificat:** Inlocuirea paginilor
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 45
+
+Algoritmul FIFO de inlocuire a paginilor elimina:
+
+A) Pagina care a fost incarcata prima in memorie
+B) Pagina folosita cel mai recent
+C) Pagina cu cel mai mare PID
+D) Pagina cu offset-ul cel mai mic
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. FIFO, First In First Out, elimina pagina care se afla de cel mai mult timp in memorie, adica prima incarcata.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** descrie opusul unei idei de tip LRU.
+* **C** este gresita deoarece paginile nu sunt alese dupa PID.
+* **D** este gresita deoarece offset-ul nu determina pagina eliminata.
+
+**Concept verificat:** Inlocuirea paginilor, FIFO
+**Nivel:** Usor
+
+---
+
+## Intrebarea 46
+
+Algoritmul LRU de inlocuire a paginilor elimina:
+
+A) Pagina folosita cel mai putin recent
+B) Pagina incarcata prima, indiferent de folosire
+C) Pagina cu cea mai mare adresa virtuala
+D) Pagina procesului cu prioritatea cea mai mica
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. LRU inseamna Least Recently Used. Algoritmul elimina pagina care nu a mai fost folosita de cel mai mult timp.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** descrie FIFO, nu LRU.
+* **C** este gresita deoarece adresa virtuala nu este criteriul LRU.
+* **D** tine de prioritati ale proceselor, nu de inlocuirea paginilor.
+
+**Concept verificat:** Inlocuirea paginilor, LRU
+**Nivel:** Usor
+
+---
+
+## Intrebarea 47
+
+Se considera un sistem cu 3 cadre de pagina si algoritm FIFO. Sirul de referinte este:
+
+```text
+1, 2, 3, 4
+```
+
+Cate page fault-uri apar, pornind cu memoria goala?
+
+A) 1
+B) 2
+C) 3
+D) 4
+
+**Raspuns corect: D**
+
+**Explicatie:**
+
+Varianta **D** este corecta. Simulam:
+
+```text
+Referinta 1: fault, incarcam 1
+Referinta 2: fault, incarcam 2
+Referinta 3: fault, incarcam 3
+Referinta 4: fault, memoria e plina, eliminam 1 si incarcam 4
+```
+
+Fiecare referinta produce page fault, deci avem `4` fault-uri.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A**, **B** si **C** subestimeaza numarul de fault-uri.
+* Chiar daca avem 3 cadre, referinta `4` nu este in memorie si produce un fault suplimentar.
+
+**Concept verificat:** Page fault, FIFO
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 48
+
+Se considera un sistem cu 3 cadre de pagina si sirul de referinte:
+
+```text
+1, 2, 3, 2
+```
+
+Cate page fault-uri apar, indiferent de algoritmul de inlocuire, pornind cu memoria goala?
+
+A) 2
+B) 3
+C) 4
+D) 5
+
+**Raspuns corect: B**
+
+**Explicatie:**
+
+Varianta **B** este corecta. Simulam:
+
+```text
+1: fault, incarcam 1
+2: fault, incarcam 2
+3: fault, incarcam 3
+2: hit, pagina 2 este deja in memorie
+```
+
+Avem `3` page fault-uri.
+
+**De ce celelalte variante sunt gresite?**
+
+* **A** este prea mic deoarece primele trei pagini distincte trebuie incarcate.
+* **C** este gresita deoarece ultima referinta la `2` este hit.
+* **D** este imposibil pentru doar 4 referinte.
+
+**Concept verificat:** Page fault, hit
+**Nivel:** Usor
+
+---
+
+## Intrebarea 49
+
+Ce este segmentarea memoriei?
+
+A) Impartirea memoriei unui proces in segmente logice, precum cod, date, stiva
+B) Impartirea memoriei exclusiv in pagini de dimensiune fixa
+C) Planificarea proceselor in functie de prioritate
+D) Blocarea proceselor prin mutex
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. Segmentarea imparte spatiul de adrese in unitati logice de dimensiuni variabile, cum ar fi segment de cod, segment de date, heap si stiva.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** descrie paginarea, nu segmentarea.
+* **C** tine de scheduling.
+* **D** tine de sincronizare.
+
+**Concept verificat:** Segmentare
+**Nivel:** Mediu
+
+---
+
+## Intrebarea 50
+
+Care este diferenta principala dintre paginare si segmentare?
+
+A) Paginarea foloseste blocuri de dimensiune fixa, segmentarea foloseste unitati logice de dimensiune variabila
+B) Segmentarea foloseste doar blocuri fixe, paginarea doar blocuri variabile
+C) Paginarea este folosita doar pentru procese zombie
+D) Segmentarea este un algoritm de planificare CPU
+
+**Raspuns corect: A**
+
+**Explicatie:**
+
+Varianta **A** este corecta. In paginare, memoria este impartita in pagini si cadre de dimensiune fixa. In segmentare, memoria este impartita in segmente logice, de obicei cu dimensiuni variabile.
+
+**De ce celelalte variante sunt gresite?**
+
+* **B** inverseaza conceptele.
+* **C** este gresita deoarece paginarea nu are legatura speciala cu procesele zombie.
+* **D** este gresita deoarece segmentarea tine de gestiunea memoriei, nu de planificarea procesorului.
+
+**Concept verificat:** Paginare vs segmentare
+**Nivel:** Mediu
+
+---
+
+# Recapitulare raspunsuri SO 26–50
+
+| Intrebare | Raspuns |
+| --------: | :-----: |
+|        26 |    C    |
+|        27 |    C    |
+|        28 |    A    |
+|        29 |    A    |
+|        30 |    B    |
+|        31 |    A    |
+|        32 |    A    |
+|        33 |    A    |
+|        34 |    A    |
+|        35 |    A    |
+|        36 |    A    |
+|        37 |    A    |
+|        38 |    A    |
+|        39 |    A    |
+|        40 |    A    |
+|        41 |    C    |
+|        42 |    C    |
+|        43 |    A    |
+|        44 |    A    |
+|        45 |    A    |
+|        46 |    A    |
+|        47 |    D    |
+|        48 |    B    |
+|        49 |    A    |
+|        50 |    A    |
